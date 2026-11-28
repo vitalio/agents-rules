@@ -3,6 +3,8 @@ rule vitalio/todo-md
 
 if todo_md.role!=
     let role={todo_md.role:}
+else if todo_md.status=REVIEW
+    let role=review
 else if todo_md.prefix=D
     let role=design
 else if todo_md.prefix=L

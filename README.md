@@ -23,7 +23,8 @@ Activate any operating role (`design`, `plan`, `work`, `review`, `law`) on
 demand via `role=<name>` or automatically through `adapters/todo-md`:
 
 ```bash
-todo <ID> | context | run
+todo <ID> -B | context | run
+todo REVIEW -B | context | run
 context role=law | run
 context --list
 ```
@@ -43,12 +44,13 @@ and `adapters/*`. Set a role explicitly (`context role=<name>`) or let
   task decomposition, cohesive consolidation, role routing, and
   dependency-chain wiring without modifying project deliverables (auto-selected
   for `NEW`, `QUESTION`, and `HOLD` tasks, and for piped backlog views such as
-  `todo | context | run`).
+  `todo -B | context | run`).
 - `work` (Worker) — focused, low-chatter root-cause delivery, offline unit
   testing, and 5-point pre-commit code audit strictly within agreed task scope
   (auto-selected for `WIP` and `NEXT` deliverable tasks).
 - `review` (Reviewer) — two-stage objective compliance gate and principal-level
-  code/test evaluation without modifying project deliverables.
+  code/test evaluation without modifying project deliverables (auto-selected
+  for `REVIEW` tasks and `todo REVIEW -B | context | run`).
 - `law` (Legislative Counsel) — authoring, auditing, refactoring, and
   tailoring agent rules, bundles, and `AGENTS.md` instructions without
   modifying project deliverables (auto-selected for `L*` tasks).
