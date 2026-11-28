@@ -1,3 +1,10 @@
+# ✅ [DONE] L22: Restrict AGENTS.md to implemented architecture and concise delta invariants in role/design.md and collab/docs.md — *2026-11-28, v0.24.1*
+
+- Bump: `PATCH`
+- Refine `agents/role/design.md` and `agents/collab/docs.md` so `AGENTS.md` across repositories stays a concise guide to current implemented architecture rather than a dump of unimplemented design specs or private helpers:
+  - `agents/role/design.md`: specify that `role=design` records target feature specifications, acceptance criteria, and module-level requirements in downstream `F*` task bodies in `TODO.md` (and multi-component rationale or protocol trade-offs in `docs/adr/NNNN-<slug>.md`), never writing unimplemented feature descriptions into `AGENTS.md` ahead of `role=work` implementation (update `AGENTS.md` in `role=design` only for permanent architectural boundaries or negative constraints that hold immediately).
+  - `agents/collab/docs.md`: reinforce that `AGENTS.md` must stay a concise delta guide covering current implemented module boundaries (~1-3 lines per module), cross-file invariants, and negative constraints, without private helper inventories, CLI `-h`/`--help` or `README.md` duplication, or unimplemented backlog feature specs.
+
 # ✅ [DONE] L21: Update adapters/todo-md for REVIEW status role mapping and todo --<cmd> CLI contract — *2026-11-28*
 
 - Depends on: L20

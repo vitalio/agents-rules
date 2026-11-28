@@ -2,11 +2,12 @@
 - Documentation split (`README.md` vs `AGENTS.md`): Separate human-facing
   project reference from internal agent instructions. Use `README.md` for
   purpose, architecture or public interfaces, installation or entry points,
-  configuration, and usage examples. Keep `AGENTS.md` a concise internal guide
-  covering repository-specific delta knowledge an agent cannot infer from the
-  file tree (component boundaries, cross-file invariants, negative constraints,
-  and verification steps), never duplicating `README.md` tutorials or reference
-  tables inside `AGENTS.md`.
+  configuration, and usage examples. Keep `AGENTS.md` a concise internal delta
+  guide covering current implemented module boundaries (~1-3 lines per module),
+  cross-file invariants, negative constraints, and verification steps that an
+  agent cannot infer from the file tree — without private helper inventories,
+  CLI `-h`/`--help` or `README.md` tutorial/reference-table duplication, or
+  unimplemented backlog feature specs.
 - `README.md` progressive disclosure: Open `README.md` with a one-line purpose
   tagline and a concise high-level overview (plus a directory map in
   multi-component repositories) before presenting primary entry points or
