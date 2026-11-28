@@ -76,6 +76,9 @@ defaults dynamically):
   the standard-library-only dependency constraint.
 - `single_file_build` (`release`, default `0`) — set `single_file_build=1` to
   enable single-file executable build and verification rules.
+- `lifecycle` (`cli`, default `1`) — set `lifecycle=0` to omit the standalone
+  CLI self-update (`--update [--check | --force]`), uninstallation
+  (`--uninstall [--purge]`), and `install.sh` lifecycle contract.
 - `readme` (`cli`, default `1`) — set `readme=0` to omit the standalone CLI
   `README.md` reference layout requirement.
 

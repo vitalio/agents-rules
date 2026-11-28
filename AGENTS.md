@@ -32,8 +32,9 @@ agents. Universal workflow, locale, Git, legislative authoring
   - `agents/lang/` — language- and runtime-specific subtrees
     (`agents/lang/python/`, and future language bundles such as
     `agents/lang/js/`).
-  - `agents/cli/` — command-line interface contracts (`-h`/`--help` hygiene
-    and standalone CLI `README.md` reference layout).
+  - `agents/cli/` — command-line interface contracts (`-h`/`--help` hygiene,
+    standalone CLI self-update/uninstall/`install.sh` lifecycle, and
+    `README.md` reference layout).
   - `agents/adapters/` — tool-specific variable mappings and lifecycle rules
     (`agents/adapters/<tool>.bundle` and `agents/adapters/<tool>/*.md`),
     keeping general rules and roles decoupled from specific external CLIs.

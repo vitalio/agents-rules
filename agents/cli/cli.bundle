@@ -1,9 +1,12 @@
-# Description: CLI rules (-h/--help layout and unified column alignment, plus optional standalone CLI README reference layout)
+# Description: CLI rules (-h/--help layout, standalone CLI lifecycle contract, and README reference layout)
+let lifecycle=1
 let readme=1
 
 if role=work,review
     rule cli/help
 
 if role=work,design,review
+    if lifecycle=1
+        rule cli/lifecycle
     if readme=1
         rule cli/docs
