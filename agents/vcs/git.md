@@ -11,9 +11,11 @@
   (`git add <file>...` or `git commit <file>... -m ...`) — never run
   `git add -A`, `git add .`, `git add -u`, or `git commit -a`, so unrelated or
   concurrent work-tree changes are never swept into a commit by mistake.
-- Destructive-operation guards & atomic push: Never run `git push --force`,
-  `git reset --hard`, delete a branch or tag, or rewrite a pushed commit
-  without explicit user approval each time. Push commits at the end of a task
-  or session (to `origin main` unless on a feature branch; when tagging a
-  release, create an annotated tag `git tag -a "v$ver" -m "Release v$ver"` and
-  push branch and tag together via `git push --atomic origin main "v$ver"`).
+- Destructive-operation guards & atomic release push: Never run
+  `git push --force`, `git reset --hard`, delete a branch or tag, or rewrite a
+  pushed commit without explicit user approval each time. When publishing a
+  completed task or session to remote (under push-enabled workflow rules,
+  rather than a local pre-review commit), push to `origin main` unless on a
+  feature branch; when tagging a release, create an annotated tag
+  `git tag -a "v$ver" -m "Release v$ver"` and push branch and tag together via
+  `git push --atomic origin main "v$ver"`.

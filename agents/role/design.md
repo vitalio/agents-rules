@@ -6,8 +6,8 @@
   - Discuss the design interactively with the user first and never persist
     design artifacts or backlog changes before user agreement.
   - Once agreed, record target feature specifications, acceptance criteria, and
-    module-level requirements in downstream `F*` task bodies in `TODO.md` (and
-    multi-component rationale or protocol trade-offs in
+    module-level requirements in downstream implementation tasks in the project
+    backlog (and multi-component rationale or protocol trade-offs in
     `docs/adr/NNNN-<slug>.md`), and close the completed design task. Never
     write unimplemented feature descriptions into `AGENTS.md` ahead of
     `role=work` implementation; update `AGENTS.md` in `role=design` only for

@@ -1,7 +1,10 @@
-# Description: Adapter binding vitalio/todo-md upstream variables (todo_md.*) to session roles and backlog workflow
+# Description: Adapter binding vitalio/todo-md upstream variables (todo_md.*) to session roles, configurable work/review handoff bricks, and review diff preloading
 let cmd={todo_md.cmd:todo}
 if todo_md.dir!= todo_md.dir!={.workdir:}
     let cmd={todo_md.cmd:todo} -C {todo_md.dir:}
+let done_target=REVIEW
+let review_mode=auto
+let vcs_mode=commit
 rule vitalio/todo-md
 
 if todo_md.role!=
@@ -28,6 +31,40 @@ if todo_md.title!=
     export title
 
 if role=work
+    if .vcs=cvs
+        let vcs_mode=tree
+    else if done_target=DONE
+        let vcs_mode=push
+    else
+        let vcs_mode=commit
     rule adapters/todo-md/work
+    if vcs_mode=tree
+        rule adapters/todo-md/work-tree
+    else if vcs_mode=commit
+        rule adapters/todo-md/work-commit
+    else if vcs_mode=push
+        rule adapters/todo-md/work-push
+
 if role=plan,design,review,law
     rule adapters/todo-md/backlog
+
+if role=review
+    if .vcs=cvs
+        let vcs_mode=commit
+    else
+        let vcs_mode=push
+    if review_mode=auto
+        rule adapters/todo-md/review-auto
+    else if review_mode=confirm
+        rule adapters/todo-md/review-confirm
+    if vcs_mode=commit
+        rule adapters/todo-md/review-commit
+    else if vcs_mode=push
+        rule adapters/todo-md/review-push
+    if .vcs=git
+        cmd git diff HEAD
+        if task!=
+            cmd git log -n 5 --stat -p --grep=({task:})
+    if .vcs=cvs
+        cmd cvs -nq update
+        cmd cvs diff -u

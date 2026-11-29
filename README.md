@@ -48,9 +48,10 @@ and `adapters/*`. Set a role explicitly (`context role=<name>`) or let
 - `work` (Worker) — focused, low-chatter root-cause delivery, offline unit
   testing, and 5-point pre-commit code audit strictly within agreed task scope
   (auto-selected for `WIP` and `NEXT` deliverable tasks).
-- `review` (Reviewer) — two-stage objective compliance gate and principal-level
-  code/test evaluation without modifying project deliverables (auto-selected
-  for `REVIEW` tasks and `todo REVIEW -B | context | run`).
+- `review` (Reviewer) — two-stage objective compliance gate, holistic
+  project/rule drift auditing, and principal-level code/test evaluation without
+  modifying project deliverables (auto-selected for `REVIEW` tasks and
+  `todo REVIEW -B | context | run`).
 - `law` (Legislative Counsel) — authoring, auditing, refactoring, and
   tailoring agent rules, bundles, and `AGENTS.md` instructions without
   modifying project deliverables (auto-selected for `L*` tasks).
@@ -83,6 +84,15 @@ defaults dynamically):
   (`--uninstall [--purge]`), and `install.sh` lifecycle contract.
 - `readme` (`cli`, default `1`) — set `readme=0` to omit the standalone CLI
   `README.md` reference layout requirement.
+- `done_target` (`adapters/todo-md`, default `REVIEW`) — target status for
+  completed `role=work` tasks (`REVIEW` or `DONE`).
+- `review_mode` (`adapters/todo-md`, default `auto`) — review disposition mode
+  (`auto` executes `todo` mutations immediately after the two-stage audit;
+  `confirm` presents findings and waits for user confirmation first).
+- `vcs_mode` (`adapters/todo-md`, role- and VCS-aware default: `tree` on CVS in
+  `role=work`, `push` when `done_target=DONE` in `role=work` or on Git in
+  `role=review`, `commit` otherwise) — VCS handoff authority (`tree`, `commit`,
+  or `push`).
 
 ## Taxonomic Structure
 
@@ -100,10 +110,11 @@ defaults dynamically):
 - `agents/adapters/` — tool-to-role adapter bundles and lifecycle rules
   (`adapters/todo-md.bundle`).
 - `agents/collab/`, `agents/os/`, `agents/vcs/`, `agents/release/`,
-  `agents/bootstrap/` — collaboration and opt-in repository conventions
-  (`collab/commits.md`, `collab/docs.md`), POSIX platform, version control,
-  release (`release.bundle`), greenfield bootstrap (`bootstrap.bundle`), and
-  multi-repo orchestration (`orchestrator.bundle`) rules.
+  `agents/bootstrap/` — opt-in repository and multi-repository collaboration
+  conventions (`collab/commits.md`, `collab/docs.md`, `collab/multi-repo.md`),
+  POSIX platform, version control, release (`release.bundle`), greenfield
+  bootstrap (`bootstrap.bundle`), and multi-repo orchestration
+  (`orchestrator.bundle`) rules.
 
 ## License
 

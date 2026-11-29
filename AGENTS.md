@@ -39,9 +39,10 @@ agents. Universal workflow, locale, Git, legislative authoring
     (`agents/adapters/<tool>.bundle` and `agents/adapters/<tool>/*.md`),
     keeping general rules and roles decoupled from specific external CLIs.
   - `agents/collab/`, `agents/os/`, `agents/vcs/`, `agents/release/`,
-    `agents/bootstrap/` — communication boundaries and opt-in repository
-    conventions (`collab/commits.md`, `collab/docs.md`), POSIX OS specifics,
-    version control, release workflows, and greenfield repository scaffolding.
+    `agents/bootstrap/` — opt-in repository and multi-repository collaboration
+    conventions (`collab/commits.md`, `collab/docs.md`, `collab/multi-repo.md`),
+    POSIX OS specifics, version control, release workflows, and greenfield
+    repository scaffolding.
 - Composable role postures & role gating: Gate role-specific architecture,
   testing, mutation, and diff-review rules by `role` inside `.bundle` files
   (`if role=work,law`, `if role=work,review`, `if role=work,design,review`,

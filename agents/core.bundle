@@ -23,7 +23,7 @@ if .vcs=git
 if .vcs=cvs
     rule vcs/cvs
 
-rule collab/external
+rule core/external
 rule core/end
 
 if role!=

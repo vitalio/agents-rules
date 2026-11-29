@@ -18,9 +18,6 @@
   (`lambda obj, short=True: unittest.util.safe_repr(obj, short=short)`) so
   failed `assertIn` and `assertNotIn` calls truncate large container
   representations instead of dumping entire files or buffers with
-  `short=False`. When checking for a snippet inside a large source file or
-  buffer, prefer `self.assertEqual(src.count(needle), 1)` or slice the target
-  function or block rather than calling `assertIn(needle, full_text)`. Pass
-  `msg=proc.stderr` (or captured output) on subprocess assertions and wrap
-  parameterized checks in `with self.subTest(...):` (omitting redundant `msg=`
-  on plain value assertions).
+  `short=False`. Pass `msg=proc.stderr` (or captured output) on subprocess
+  assertions and wrap parameterized checks in `with self.subTest(...):`
+  (omitting redundant `msg=` on plain value assertions).
