@@ -44,3 +44,6 @@
     - In `agents/core/start.md`, specify that uncommitted working-tree changes belonging to the active session task (such as uncommitted deliverables under review or rework) are expected in-scope state and must be audited or continued directly without stopping to ask the user.
     - In `agents/vcs/git.md` and `agents/release/semver.md`, scope `VERSION` bumps, `vX.Y.Z` release tagging, and `git push` to release/publish steps rather than forcing a release bump and push on local pre-review commits.
   - Verify `.github/workflows/ci.yml` catalog validation passes with zero orphaned rules or undeclared template variables.
+
+- **Direct chat replies without leaked internal thinking (`agents/collab/text.md`)**:
+    - Add a concise rule in `agents/collab/text.md` instructing the agent to keep internal reasoning inside the model's thinking channel, never leak self-talk ("Let's explain to the user...") or duplicate reasoning into visible chat messages, and answer directly and concisely to the point.
