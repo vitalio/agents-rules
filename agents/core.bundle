@@ -11,16 +11,16 @@ rule core/plan
 rule core/ssot
 rule core/composability
 
-if os=linux,macos
+if .os=linux,macos
     rule os/posix
-if os=linux
+if .os=linux
     rule os/linux
-if os=macos
+if .os=macos
     rule os/macos
 
-if vcs=git
+if .vcs=git
     rule vcs/git
-if vcs=cvs
+if .vcs=cvs
     rule vcs/cvs
 
 rule collab/external

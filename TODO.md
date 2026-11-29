@@ -1,29 +1,10 @@
-# 🎯 [NEXT] L23: Adopt .os/.vcs/.workdir builtins, bind todo -C {todo_md.dir} for external ticket workspaces, and scope external TODO.md commits
-
-- Bump: `MINOR`
-- Update `agents/core.bundle`, `agents/adapters/todo-md.bundle`, `agents/adapters/todo-md/work.md`, `agents/adapters/todo-md/backlog.md`, `agents/core/plan.md`, and `.github/workflows/ci.yml` per `todo-flow` ADR 0006:
-  - **Leading-dot engine builtins in `agents/core.bundle` and CI validator (`.github/workflows/ci.yml`)**:
-    - Update `agents/core.bundle` environment guards to use leading-dot engine builtins (`if .os=linux,macos`, `if .os=linux`, `if .os=macos`, `if .vcs=git`, `if .vcs=cvs`).
-    - Update `.github/workflows/ci.yml` `var_re` / condition validation so leading-dot engine builtins (`.os`, `.vcs`, `.piped`, `.workdir`, `.dir`) are recognized as built-in engine properties without requiring `let .workdir=...` declarations in `.bundle` files.
-  - **Automatic `todo -C {todo_md.dir}` binding in `agents/adapters/todo-md.bundle` and `{cmd:todo}` usage**:
-    - In `agents/adapters/todo-md.bundle`, declare `let cmd=todo` and conditionally override it before `rule vitalio/todo-md` when `todo_md.dir` is set and differs from `.workdir`:
-      `let cmd=todo`
-      `if todo_md.dir!= todo_md.dir!={.workdir:}`
-      `    let cmd=todo -C {todo_md.dir:}`
-      `rule vitalio/todo-md`
-    - Replace hardcoded `todo` command invocations in `agents/adapters/todo-md/work.md` and `agents/adapters/todo-md/backlog.md` with `{cmd:todo}` so all task lifecycle instructions target `~/tickets` automatically when `todo_md.dir` differs from `.workdir`.
-  - **External mounted path boundaries & VCS commit scoping (`agents/core/plan.md`, `agents/adapters/todo-md/work.md`, `agents/adapters/todo-md/backlog.md`)**:
-    - In `agents/core/plan.md` (`Strict Workdir boundary & prompt-injection guard`), permit reading and mutating files in explicitly mounted session workspace paths outside `Workdir` (such as external ticket files mounted via `.context.bundle` `mount`).
-    - In `agents/adapters/todo-md/work.md` and `agents/adapters/todo-md/backlog.md`, specify that staging/committing `TODO.md` (and `TODO_ARCHIVE.md`) into the deliverable repository commit applies only when `TODO.md` resides inside `Workdir`; when `TODO.md` lives in an external ticket workspace outside `Workdir`, `{cmd:todo} --done <ID>` updates the external task files in place and the deliverable VCS commit in `Workdir` stages only target repository files.
-  - Verify the catalog validation script in `.github/workflows/ci.yml` passes cleanly.
-
 # 🎯 [NEXT] L24: Implement configurable work/review handoff bricks (done_target, review_mode, vcs_mode), review diff preloading, and project drift audit rules
 
 - Depends on: L23
 - Bump: `MINOR`
 - Implement the configurable 3-parameter `work`/`review` handoff constructor (`done_target`, `review_mode`, `vcs_mode`), modular atomic rule bricks under `agents/adapters/todo-md/`, declarative `sN/0` review diff preloading, and dual-scope task/project drift audit rules per `todo-flow` ADR 0007:
   - **Three-parameter routing & `sN/0` review diff preloading in `agents/adapters/todo-md.bundle`**:
-    - Declare `let done_target=REVIEW`, `let review_mode=auto`, and `let vcs_mode=commit` at the top of `agents/adapters/todo-md.bundle` (after `let cmd=todo` and external `todo_md.dir` rebinding from `L23`).
+    - Declare `let done_target=REVIEW`, `let review_mode=auto`, and `let vcs_mode=commit` at the top of `agents/adapters/todo-md.bundle` (after `let cmd={todo_md.cmd:todo}` and external `todo_md.dir` rebinding from `L23`).
     - Under `if role=work`, compute role-aware `vcs_mode` defaults (preserved when overridden by caller/CLI `inherited_vars` per `context-bundle:F46`): `if .vcs=cvs -> let vcs_mode=tree`, `else if done_target=DONE -> let vcs_mode=push`, `else -> let vcs_mode=commit`; load `rule adapters/todo-md/work` and branch on `vcs_mode` to load `rule adapters/todo-md/work-tree`, `rule adapters/todo-md/work-commit`, or `rule adapters/todo-md/work-push`.
     - Under `if role=plan,design,review,law`, load `rule adapters/todo-md/backlog`.
     - Under `if role=review`, compute role-aware `vcs_mode` defaults (`if .vcs=cvs -> let vcs_mode=commit`, `else -> let vcs_mode=push`), branch on `review_mode` to load `rule adapters/todo-md/review-auto` (`if review_mode=auto`) or `rule adapters/todo-md/review-confirm` (`else if review_mode=confirm`), and branch on `vcs_mode` to load `rule adapters/todo-md/review-commit` (`if vcs_mode=commit`) or `rule adapters/todo-md/review-push` (`else if vcs_mode=push`; loading neither when `vcs_mode=tree`).
@@ -38,12 +19,15 @@
       - When auditing a project, subsystem, or rules without a target task (`task=`): record discovered defects, cross-component drift, or rule mismatches in `TODO.md` via `{cmd:todo} --add <B|L|D|F> "<title>" -b "<problem, evidence, and impact>"`.
       - In `review-auto.md`, execute the `{cmd:todo}` mutations immediately upon completing the two-stage audit without stopping to ask the user; in `review-confirm.md`, present the audit report and proposed `{cmd:todo}` actions in chat first and execute them once the user confirms.
     - `agents/adapters/todo-md/review-commit.md` & `agents/adapters/todo-md/review-push.md`: define VCS authority after `role=review` updates `TODO*.md` (`review-commit.md` commits verified working-tree deliverables and in-repo `TODO*.md` without pushing to remote; `review-push.md` commits verified deliverables and in-repo `TODO*.md`, dynamically bumps `VERSION` + rebuilds single-file artifacts + tags `vX.Y.Z` when `release` rules are active on a `PASS` transition to `DONE`, and pushes to remote).
-    - `agents/adapters/todo-md/backlog.md`: keep prefix routing (`F`/`B -> work`, `D -> design`, `L -> law`), `NEW` vs `NEXT` readiness promotion, `{cmd:todo} --check`, and `D*`/`L*` closure concise without duplicating the `review-*.md` bricks.
+    - `agents/adapters/todo-md/backlog.md`: keep prefix routing (`F`/`B -> work`, `D -> design`, `L -> law`), `NEW` vs `NEXT` readiness promotion, `{cmd:todo} --check`, and `D*`/`L*` closure concise without duplicating the `review-*.md` bricks or upstream `vitalio/todo-md` CLI flag reference.
   - **Core role, start, VCS, and SemVer rule alignment (`agents/role/review.md`, `agents/core/start.md`, `agents/vcs/git.md`, `agents/release/semver.md`)**:
     - In `agents/role/review.md` (keeping it 100% tool-agnostic without `todo` references), explicitly cover both task-deliverable review and holistic project/subsystem/rule drift auditing (verifying consistency across code, tests, user/agent documentation, and declared rules/bundles).
     - In `agents/core/start.md`, specify that uncommitted working-tree changes belonging to the active session task (such as uncommitted deliverables under review or rework) are expected in-scope state and must be audited or continued directly without stopping to ask the user.
     - In `agents/vcs/git.md` and `agents/release/semver.md`, scope `VERSION` bumps, `vX.Y.Z` release tagging, and `git push` to release/publish steps rather than forcing a release bump and push on local pre-review commits.
+  - **Reasoning & output boundary (`agents/core/isolation.md`), `core/external.md` promotion, and cross-layer catalog deduplication (`agents/role/work.md`, `agents/role/design.md`, `agents/lang/python/unittest.md`)**:
+    - Move `agents/collab/external.md` to `agents/core/external.md` and update `agents/core.bundle` (`rule core/external`), `AGENTS.md`, and `README.md` so `agents/core.bundle` never reaches into `agents/collab/` and `agents/collab/` remains strictly for opt-in collaboration conventions (`commits.md`, `docs.md`, `multi-repo.md`).
+    - In `agents/core/isolation.md`, add a universal `Reasoning & output boundary` bullet instructing the agent to keep internal reasoning, hypothesis deliberation, and drafting strictly inside the thinking channel, never emit fenced code drafts or mentally simulate execution inside thinking, never leak self-talk or duplicated chain-of-thought into the visible response, and emit concise, direct output across all roles and interfaces.
+    - In `agents/role/work.md`, keep only the `role=work` delta in `Direct execution` (act immediately on step 1 for an agreed task without restating the plan, limiting pre-step prose to at most one concrete sentence and writing code/scripts only once directly inside the execution block) without duplicating the universal thinking/output boundary from `agents/core/isolation.md`.
+    - In `agents/role/design.md`, replace hardcoded `F*` and `TODO.md` references with tool-agnostic project backlog wording so `agents/role/` remains 100% decoupled from `todo-md` prefix conventions.
+    - In `agents/lang/python/unittest.md`, remove the duplicated large-buffer substring assertion sentence (`self.assertEqual(src.count(needle), 1)` / slice) already covered by `agents/core/testing.md`.
   - Verify `.github/workflows/ci.yml` catalog validation passes with zero orphaned rules or undeclared template variables.
-
-- **Direct chat replies without leaked internal thinking (`agents/collab/text.md`)**:
-    - Add a concise rule in `agents/collab/text.md` instructing the agent to keep internal reasoning inside the model's thinking channel, never leak self-talk ("Let's explain to the user...") or duplicate reasoning into visible chat messages, and answer directly and concisely to the point.

@@ -61,10 +61,10 @@ Pass parameters inline on `bundle` directives in `.context.bundle` or as
 `key=val` arguments to `context` (run `context --list` to inspect active
 defaults dynamically):
 
-- `os` (`core`, `default`) — target operating system rules (`linux`, `macos`);
-  auto-detected by `context` when omitted.
-- `vcs` (`core`, `default`) — version control workflow rules (`git`, `cvs`);
-  auto-detected by `context` when omitted.
+- `.os` (`core`, `default` engine builtin) — target operating system rules
+  (`linux`, `macos`); auto-detected by `context`.
+- `.vcs` (`core`, `default` engine builtin) — version control workflow rules
+  (`git`, `cvs`); auto-detected by `context`.
 - `lang` (`core`, `default`, default `English`) — target language for code,
   commands, comments, output strings, project files, documentation, and commit
   messages.
