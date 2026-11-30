@@ -8,12 +8,14 @@
   roots requiring `role=plan` as `NEW`, and setting or promoting
   (`{cmd:todo} --promote <ID>`) fully scoped, user-agreed tasks with concrete
   acceptance criteria and wired dependencies directly to `NEXT`.
-- `plan`/`design`/`law` backlog closure: In `role=design` and `role=law`, close
-  the active `D*` or `L*` task with `{cmd:todo} --done <ID>` in the final
-  guarded commit step together with the agreed documentation or rule changes
-  (staging `TODO.md` and `TODO_ARCHIVE.md` into the commit only when `TODO.md`
-  resides inside `Workdir`, bumping `VERSION` and tagging `vX.Y.Z` when
-  `release` rules apply, and pushing to remote on Git when a remote is
-  configured). In `role=plan`, commit (and push on Git when a remote is
-  configured) updated in-repo `TODO.md` / `TODO_ARCHIVE.md` files once the user
-  agrees on the task breakdown.
+- `plan`/`design`/`law` backlog closure: In `role=law`, close the active `L*`
+  task with `{cmd:todo} --done <ID>` in the final guarded commit step together
+  with the agreed rule or documentation changes (staging `TODO.md` and
+  `TODO_ARCHIVE.md` into the commit only when `TODO.md` resides inside
+  `Workdir`, bumping `VERSION` and tagging `vX.Y.Z` when `release` rules apply,
+  and pushing to remote on Git when a remote is configured). In `role=design`
+  and `role=plan`, once the user agrees on the design or task breakdown, close
+  any active `D*` task with `{cmd:todo} --done <ID>` and commit (and push on
+  Git when a remote is configured) any agreed `docs/adr/`, `AGENTS.md`, or
+  in-repo `TODO.md` / `TODO_ARCHIVE.md` updates without bumping `VERSION` or
+  tagging a release.

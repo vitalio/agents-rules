@@ -1,3 +1,11 @@
+# ✅ [DONE] L25: Crystallize AGENTS.md delta and align design/release rule boundaries — *2026-11-30, crystallized AGENTS.md delta and aligned design/release rule boundaries*
+
+- Remove duplicated `role/law.md` and `README.md` instructions from `AGENTS.md`.
+- Separate `role=law` release-bumping closure from `role=design`/`role=plan` backlog commits in `agents/adapters/todo-md/backlog.md`.
+- Expose `agents/lang/python/stdlib.md` to `role=design` in `agents/lang/python/python.bundle`.
+- Replace Python-specific `os.replace` with language-agnostic `atomic rename` in `agents/cli/lifecycle.md`.
+- Align single-file artifact rebuild allowance on dynamic `VERSION` bumps across `agents/core/diff-review.md` and `agents/adapters/todo-md/work-push.md`. (PATCH)
+
 # ✅ [DONE] L24: Implement configurable work/review handoff bricks (done_target, review_mode, vcs_mode), review diff preloading, and project drift audit rules — *2026-11-30, Implemented configurable work/review handoff bricks, review diff preloading, core/isolation reasoning boundary, core/external promotion, and catalog crystallization*
 
 - Depends on: L23

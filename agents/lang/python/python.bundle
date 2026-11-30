@@ -5,6 +5,7 @@ let stdlib_only=1
 if role=work,review
     rule lang/python/syntax
     rule lang/python/unittest
-    if stdlib_only=1
-        rule lang/python/stdlib
     rule lang/python/annotations
+
+if role=work,design,review stdlib_only=1
+    rule lang/python/stdlib

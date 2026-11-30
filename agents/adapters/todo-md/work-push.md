@@ -4,6 +4,6 @@
   `{cmd:todo} --done <ID> -m "<summary>"` (adding `--archive` when
   `{done_target:REVIEW}` is `DONE`), commit the target deliverable files
   (staging `TODO.md` and `TODO_ARCHIVE.md` only when `TODO.md` resides inside
-  `Workdir`), bump `VERSION` and create the annotated release tag `vX.Y.Z`
-  when `release` rules are active and the task transitions to `DONE`, and push
-  to remote.
+  `Workdir`), dynamically bump `VERSION`, rebuild any configured single-file
+  artifacts, and create the annotated release tag `vX.Y.Z` when `release`
+  rules are active and the task transitions to `DONE`, and push to remote.

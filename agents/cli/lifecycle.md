@@ -4,7 +4,8 @@
   `--check-update` / `check-update` commands or `--self-update` aliases. Verify
   the downloaded script's `# <repo>-repo: <owner>/<repo>` marker and syntax
   before atomically replacing the binary via a sibling temporary file (`0755`,
-  `os.replace`), and support overriding the remote URL via `<TOOL>_UPDATE_URL`.
+  atomic rename), and support overriding the remote URL via
+  `<TOOL>_UPDATE_URL`.
 - Safe uninstallation (`--uninstall [--purge]`): Verify
   `# <repo>-repo: <owner>/<repo>` repository marker ownership before unlinking
   the installed binary (never deleting a source checkout or foreign binary).

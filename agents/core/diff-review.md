@@ -22,7 +22,7 @@
     asking the user for confirmation.
 - Guarded commit & closure steps (no file edits): A step that closes a task,
   commits, or publishes changes must never modify target deliverable or rule
-  files (only task-backlog closure and dynamic release-version bumps are
-  permitted). Enable fail-fast mode and re-run project verification checks
-  immediately before the commit or closure command so any failure aborts
-  execution before committing.
+  files (only task-backlog closure, dynamic release-version bumps, and any
+  configured single-file artifact rebuild are permitted). Enable fail-fast mode
+  and re-run project verification checks immediately before the commit or
+  closure command so any failure aborts execution before committing.
