@@ -3,11 +3,12 @@
   project reference from internal agent instructions. Use `README.md` for
   purpose, architecture or public interfaces, installation or entry points,
   configuration, and usage examples. Keep `AGENTS.md` a concise internal delta
-  guide covering current implemented module boundaries (~1-3 lines per module),
+  guide covering the project's core product and architectural philosophy,
   cross-file invariants, negative constraints, and verification steps that an
-  agent cannot infer from the file tree — without private helper inventories,
-  CLI `-h`/`--help` or `README.md` tutorial/reference-table duplication, or
-  unimplemented backlog feature specs.
+  agent cannot infer from `context --tree` or `-h`/`--help` — without per-file
+  `src/` or `tests/` inventories, private helper lists, CLI `-h`/`--help` or
+  `README.md` tutorial/reference-table duplication, or unimplemented backlog
+  feature specs.
 - `README.md` progressive disclosure: Open `README.md` with a one-line purpose
   tagline and a concise high-level overview (plus a directory map in
   multi-component repositories) before presenting primary entry points or

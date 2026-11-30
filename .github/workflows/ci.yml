@@ -126,15 +126,31 @@ jobs:
           for b in all_bundles:
               let_vars = set()
               referenced_rules = []
+              expect_block_indent = None
               for lineno, raw in enumerate(b.read_text(encoding="utf-8").splitlines(), 1):
                   line = raw.strip()
                   if not line or line.startswith("#"):
                       continue
+                  indent = len(raw) - len(raw.lstrip(" "))
+                  if indent % 4 != 0:
+                      sys.exit(f"error: {b}:{lineno}: indentation {indent} is not a multiple of 4 spaces")
+                  if expect_block_indent is not None:
+                      if indent != expect_block_indent:
+                          sys.exit(f"error: {b}:{lineno}: expected indented block at {expect_block_indent} spaces")
+                      expect_block_indent = None
                   tokens = line.split()
                   directives = ("if", "elif", "else", "let", "export", "rule", "bundle", "file", "cmd", "prompt", "workdir", "mount")
                   while tokens and tokens[0] in ("if", "elif", "else"):
                       if tokens[0] == "else":
                           tokens = tokens[1:]
+                          if tokens and tokens[0] == "if":
+                              tokens = tokens[1:]
+                              cond_count = 0
+                              while tokens and tokens[0] not in directives and "=" in tokens[0]:
+                                  cond_count += 1
+                                  tokens = tokens[1:]
+                              if cond_count == 0:
+                                  sys.exit(f"error: {b}:{lineno}: invalid else if directive")
                       else:
                           tokens = tokens[1:]
                           cond_count = 0
@@ -144,6 +160,7 @@ jobs:
                           if cond_count == 0:
                               sys.exit(f"error: {b}:{lineno}: invalid if/elif directive")
                   if not tokens:
+                      expect_block_indent = indent + 4
                       continue
                   kw = tokens[0]
                   if kw not in ("let", "export", "rule", "bundle", "file", "cmd", "prompt", "workdir", "mount"):
@@ -178,7 +195,7 @@ jobs:
                   for rpath in rpaths:
                       seen_rule_files.add(rpath)
                       for vname, _vdef in var_re.findall(rpath.read_text(encoding="utf-8")):
-                          if vname not in let_vars and vname not in builtin_vars and not vname.startswith("todo_md."):
+                          if vname not in let_vars and vname not in builtin_vars and not ("." in vname and not vname.startswith(".")):
                               sys.exit(f"error: {b}:{lineno}: rule {tok} ({rpath}) uses {{{vname}:...}} but {b} has no let {vname}=...")
 
           orphaned_rules = sorted(set(rule_files) - seen_rule_files)

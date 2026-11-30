@@ -1,6 +1,6 @@
 # Description: todo-md user-confirmed review disposition (review_mode=confirm) for task review and project drift audits
-- Task review disposition (`task!=`, `{task:}`): Claim the active review in the
-  first step via
+- Task review disposition (`task!=`, `{task:<ID>}`): Claim the active review in
+  the first step via
   `{cmd:todo} --status <ID> REVIEW -m "reviewing: <existing_note>"` batched
   with project verification checks. Upon completing the two-stage audit,
   present the audit report and proposed `{cmd:todo}` actions in the reply first
