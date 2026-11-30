@@ -5,7 +5,6 @@
   `- Review (... — changes requested):` section (or existing in-scope commit or
   working-tree state for `<ID>`), preserve the `Delivered & verified` work and
   execute the `To fix` remediation checklist rather than redoing completed
-  work from scratch.
-- Out-of-scope backlog items: Record out-of-scope findings via
-  `{cmd:todo} --add <PREFIX> "<title>" -b "<problem and impact>"` (as `NEW`
-  without `--depends`).
+  work from scratch. Record any out-of-scope findings as `NEW` (without
+  `--depends`) via
+  `{cmd:todo} --add <PREFIX> "<title>" -b "<problem and impact>"`.

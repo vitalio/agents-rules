@@ -6,7 +6,8 @@
   `1` (without `-q`, `-v`, `-b`/`--buffer`, or custom `verbosity=0` wrappers).
 - Python in-process capture, fixtures & resource hygiene: Capture in-process
   CLI `stdout`/`stderr` via `contextlib.redirect_stdout`/`redirect_stderr` and
-  exit codes via `SystemExit` (reserving `subprocess.run(..., capture_output=True)`
+  exit codes via `SystemExit` (reserving
+  `subprocess.run(..., capture_output=True)`
   for non-Python binaries or single process-boundary smoke tests). Use
   `setUpClass()` with `cls.addClassCleanup` and
   `shutil.copytree(..., symlinks=True)` for cloned directory fixtures,

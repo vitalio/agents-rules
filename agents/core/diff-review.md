@@ -13,14 +13,16 @@
     previews) are satisfied; and (3) hunk accuracy — each modified block is
     free of copy-paste errors, formatting glitches, broken line continuations,
     unused content, or stale references across the repository.
-  - Strict separation of fix steps and commit steps: If the diff audit reveals
-    any defect (even a one-line typo, spacing glitch, or missing doc sync),
-    emit a dedicated fix-and-diff step (`edit + verification + full diff`)
-    without committing, and re-audit the new diff. Once the printed diff passes
-    all three gates with zero defects, emit the commit step immediately in that
-    reply without asking the user for confirmation.
-- Guarded commit steps (no file edits): A step that commits or publishes
-  changes must never modify target deliverable or rule files (only task-backlog
-  closure and dynamic release-version bumps are permitted). Enable fail-fast
-  mode and re-run project verification checks immediately before the commit
-  command so any failure aborts execution before committing.
+  - Strict separation of fix steps and commit/closure steps: If the diff audit
+    reveals any defect (even a one-line typo, spacing glitch, or missing doc
+    sync), emit a dedicated fix-and-diff step
+    (`edit + verification + full diff`) without committing, and re-audit the
+    new diff. Once the printed diff passes all three gates with zero defects,
+    emit the commit or task-closure step immediately in that reply without
+    asking the user for confirmation.
+- Guarded commit & closure steps (no file edits): A step that closes a task,
+  commits, or publishes changes must never modify target deliverable or rule
+  files (only task-backlog closure and dynamic release-version bumps are
+  permitted). Enable fail-fast mode and re-run project verification checks
+  immediately before the commit or closure command so any failure aborts
+  execution before committing.

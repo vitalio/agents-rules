@@ -1,5 +1,6 @@
 # Description: Standalone CLI self-update (--update [--check | --force]), uninstallation (--uninstall [--purge]), and install.sh lifecycle contract
-- Unified self-update (`--update [--check | --force]` or `update [--check | --force]`):
+- Unified self-update (`--update [--check | --force]` or
+  `update [--check | --force]`):
   Fold update checking into `--check` and force-reinstall into `--force`
   without separate `--check-update` / `check-update` commands or `--self-update`
   aliases. Verify the downloaded script's `# <repo>-repo: <owner>/<repo>`

@@ -44,6 +44,10 @@ jobs:
               lines = p.read_text(encoding="utf-8").splitlines()
               if not lines or not lines[0].startswith("# Description: ") or not lines[0][15:].strip():
                   sys.exit(f"error: {p}: missing # Description: <summary> on line 1")
+              if p in rule_files:
+                  for lineno, line in enumerate(lines[1:], 2):
+                      if len(line) > 80:
+                          sys.exit(f"error: {p}:{lineno}: line length {len(line)} exceeds 80 columns")
 
           fence = chr(96) * 3
           for p in rule_files + agents_md_files:
@@ -127,8 +131,8 @@ jobs:
                   if not line or line.startswith("#"):
                       continue
                   tokens = line.split()
-                  directives = ("if", "else", "let", "export", "rule", "bundle", "file", "cmd")
-                  while tokens and tokens[0] in ("if", "else"):
+                  directives = ("if", "elif", "else", "let", "export", "rule", "bundle", "file", "cmd", "prompt", "workdir", "mount")
+                  while tokens and tokens[0] in ("if", "elif", "else"):
                       if tokens[0] == "else":
                           tokens = tokens[1:]
                       else:
@@ -138,11 +142,11 @@ jobs:
                               cond_count += 1
                               tokens = tokens[1:]
                           if cond_count == 0:
-                              sys.exit(f"error: {b}:{lineno}: invalid if directive")
+                              sys.exit(f"error: {b}:{lineno}: invalid if/elif directive")
                   if not tokens:
                       continue
                   kw = tokens[0]
-                  if kw not in ("let", "export", "rule", "bundle", "file", "cmd"):
+                  if kw not in ("let", "export", "rule", "bundle", "file", "cmd", "prompt", "workdir", "mount"):
                       sys.exit(f"error: {b}:{lineno}: unknown bundle directive {kw!r}")
                   if kw == "let":
                       assign = " ".join(tokens[1:]).strip()

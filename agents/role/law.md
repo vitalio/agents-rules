@@ -8,8 +8,11 @@
   ad-hoc heuristics or new contract primitives when existing mechanisms or a
   strict invariant suffice — filter out over-engineered ideas before replying.
   Inspect active session rules together with `.context.bundle`, `AGENTS.md`,
-  and `agents/` to verify: (1) universal vs. local boundary (`AGENTS.md` for
-  repository-specific delta, catalog rules for reusable norms); (2) core-first
+  and `agents/` to verify: (1) universal vs. tool vs. local boundary
+  (`AGENTS.md` for repository-specific delta, tool-exported `agents/<tool>.md`
+  strictly for in-session agent invocation/protocol of that tool without host
+  pre-launch pipeline flags or general cognitive/workflow rules, and catalog
+  rules for reusable norms); (2) core-first
   SSOT (`core` is always loaded first, so optional bundles and `AGENTS.md`
   contribute only their delta with zero duplicated or conflicting
   instructions); (3) prompt-cache prefix stability (contiguous role-invariant

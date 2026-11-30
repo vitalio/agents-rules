@@ -4,5 +4,5 @@ let single_file_build=0
 rule release/semver
 rule release/github-ci
 
-if single_file_build=1
+if role=work,review single_file_build=1
     rule release/single-file-build

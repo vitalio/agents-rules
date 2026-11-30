@@ -8,14 +8,11 @@
   roots requiring `role=plan` as `NEW`, and setting or promoting
   (`{cmd:todo} --promote <ID>`) fully scoped, user-agreed tasks with concrete
   acceptance criteria and wired dependencies directly to `NEXT`.
-- Backlog integrity & `plan`/`design`/`law` closure: Run `{cmd:todo} --check`
-  before committing backlog updates. In `role=design` and `role=law`, close the
-  active `D*` or `L*` task with `{cmd:todo} --done <ID>` in the final guarded
-  commit step together with the agreed documentation or rule changes (staging
-  `TODO.md` and `TODO_ARCHIVE.md` into the repository commit only when
-  `TODO.md` resides inside `Workdir`; when `TODO.md` lives in an external
-  ticket workspace outside `Workdir`, `{cmd:todo} --done <ID>` updates the
-  external task files in place and the deliverable VCS commit in `Workdir`
-  stages only target repository files). In `role=plan`, commit and push updated
-  in-repo `TODO.md` / `TODO_ARCHIVE.md` files once the user agrees on the task
-  breakdown.
+- `plan`/`design`/`law` backlog closure: In `role=design` and `role=law`, close
+  the active `D*` or `L*` task with `{cmd:todo} --done <ID>` in the final
+  guarded commit step together with the agreed documentation or rule changes
+  (staging `TODO.md` and `TODO_ARCHIVE.md` into the commit only when `TODO.md`
+  resides inside `Workdir`, bumping `VERSION` and tagging `vX.Y.Z` when
+  `release` rules apply, and pushing to remote). In `role=plan`, commit and
+  push updated in-repo `TODO.md` / `TODO_ARCHIVE.md` files once the user agrees
+  on the task breakdown.

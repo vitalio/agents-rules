@@ -1,12 +1,14 @@
 # Description: todo-md automatic review disposition (review_mode=auto) for task review and project drift audits
 - Task review disposition (`task!=`, `{task:}`): Claim the active review in the
-  first step via `{cmd:todo} --status <ID> REVIEW -m "reviewing: <existing_note>"`
-  batched with project verification checks. Execute the `{cmd:todo}` disposition
+  first step via
+  `{cmd:todo} --status <ID> REVIEW -m "reviewing: <existing_note>"` batched
+  with project verification checks. Execute the `{cmd:todo}` disposition
   immediately upon completing the two-stage audit without stopping to ask the
   user:
   - Pass (all in-scope Stage 1 and Stage 2 criteria satisfied): Archive the
-    verified task as `✅ [DONE]` via `{cmd:todo} --done <ID> -m "<review summary>"`
-    (recording any out-of-scope findings as `NEW` via
+    verified task as `✅ [DONE]` via
+    `{cmd:todo} --done <ID> -m "<review summary>"` (recording any out-of-scope
+    findings as `NEW` via
     `{cmd:todo} --add <PREFIX> "<title>" -b "<problem and impact>"`).
   - Fail (any in-scope defect or unfulfilled acceptance criterion): Never
     archive the task as `DONE` or spawn separate bug tickets for in-scope
