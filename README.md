@@ -70,7 +70,7 @@ defaults dynamically):
   piped `stdin` carries prompt text or prompt fragments (defaults piped backlog
   views to `role=plan`).
 - `.workdir` (`adapters/todo-md` engine builtin) — canonical resolved target
-  `Workdir` path (binds `{cmd:todo} -C {todo_md.dir:}` when `todo_md.dir`
+  `Workdir` path (binds `{{cmd:todo}} -C {{todo_md.dir}}` when `todo_md.dir`
   differs from `.workdir`).
 - `.dir` (engine builtin) — canonical resolved directory containing the root
   `.context.bundle`.
@@ -92,9 +92,9 @@ defaults dynamically):
   (`--uninstall [--purge]`), and `install.sh` lifecycle contract.
 - `readme` (`cli`, default `1`) — set `readme=0` to omit the standalone CLI
   `README.md` reference layout requirement.
-- `cmd` (`adapters/todo-md`, default `{todo_md.cmd:todo}`, or
-  `{todo_md.cmd:todo} -C {todo_md.dir:}` when `todo_md.dir` differs from
-  `.workdir`) — command prefix substituted into `{cmd:todo}` rule templates.
+- `cmd` (`adapters/todo-md`, default `{{todo_md.cmd:todo}}`, or
+  `{{todo_md.cmd:todo}} -C {{todo_md.dir}}` when `todo_md.dir` differs from
+  `.workdir`) — command prefix substituted into `{{cmd:todo}}` rule templates.
 - `done_target` (`adapters/todo-md`, default `REVIEW`) — target status for
   completed `role=work` tasks (`REVIEW` or `DONE`).
 - `review_mode` (`adapters/todo-md`, default `auto`) — review disposition mode

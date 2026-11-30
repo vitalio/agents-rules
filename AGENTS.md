@@ -48,7 +48,7 @@ agents. Universal workflow, locale, Git, legislative authoring
   `bundle`, and `file` targets across `agents/**/*.bundle` and
   `.context.bundle` (including chained `if`/`else` guards and all target files
   of parameterized rules), and declare `let <var>=<default>` in every `.bundle`
-  for all `{var:default}` placeholders used by its rules.
+  for all `{{var}}` / `{{var:default}}` placeholders used by its rules.
 - Dynamic discovery & scoped vertical catalog audit: Never list directory
   contents or static file inventories inside `AGENTS.md` or `README.md`
   (inspect the rule catalog dynamically via `context --list` and

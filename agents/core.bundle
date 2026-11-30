@@ -27,7 +27,7 @@ rule core/external
 rule core/end
 
 if role!=
-    rule role/{role:}
+    rule role/{{role}}
     export role
 
 if role=work,design,review

@@ -115,7 +115,7 @@ jobs:
               sys.exit(f"error: bundle {target} did not resolve under agents/")
 
           builtin_vars = {".os", ".vcs", ".piped", ".workdir", ".dir"}
-          var_re = re.compile(r"\{(\.?[A-Za-z_][A-Za-z0-9_.]*):([^{}]*)\}")
+          var_re = re.compile(r"\{\{(\.?[A-Za-z_][A-Za-z0-9_.]*)(?::([^{}]*))?\}\}")
           root_bundle = root / ".context.bundle"
           all_bundles = bundle_files + ([root_bundle] if root_bundle.is_file() else [])
           allowed_nested_bundles = {
@@ -196,7 +196,7 @@ jobs:
                       seen_rule_files.add(rpath)
                       for vname, _vdef in var_re.findall(rpath.read_text(encoding="utf-8")):
                           if vname not in let_vars and vname not in builtin_vars and not ("." in vname and not vname.startswith(".")):
-                              sys.exit(f"error: {b}:{lineno}: rule {tok} ({rpath}) uses {{{vname}:...}} but {b} has no let {vname}=...")
+                              sys.exit(f"error: {b}:{lineno}: rule {tok} ({rpath}) uses {{{{{vname}}}}} / {{{{{vname}:...}}}} but {b} has no let {vname}=...")
 
           orphaned_rules = sorted(set(rule_files) - seen_rule_files)
           if orphaned_rules:

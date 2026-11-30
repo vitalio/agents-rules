@@ -1,14 +1,14 @@
 # Description: Adapter binding vitalio/todo-md upstream variables (todo_md.*) to session roles, configurable work/review handoff bricks, and review diff preloading
-let cmd={todo_md.cmd:todo}
-if todo_md.dir!= todo_md.dir!={.workdir:}
-    let cmd={todo_md.cmd:todo} -C {todo_md.dir:}
+let cmd={{todo_md.cmd:todo}}
+if todo_md.dir!= todo_md.dir!={{.workdir}}
+    let cmd={{todo_md.cmd:todo}} -C {{todo_md.dir}}
 let done_target=REVIEW
 let review_mode=auto
 let vcs_mode=commit
 rule vitalio/todo-md
 
 if todo_md.role!=
-    let role={todo_md.role:}
+    let role={{todo_md.role}}
 else if todo_md.status=REVIEW
     let role=review
 else if todo_md.prefix=D
@@ -24,10 +24,10 @@ else if .piped=1
 export role
 
 if todo_md.task!=
-    let task={todo_md.task:}
+    let task={{todo_md.task}}
     export task
 if todo_md.title!=
-    let title={todo_md.title:}
+    let title={{todo_md.title}}
     export title
 
 if role=work
@@ -64,7 +64,7 @@ if role=review
     if .vcs=git
         cmd git diff HEAD
         if task!=
-            cmd git log -n 5 --stat -p --grep=({task:})
+            cmd git log -n 5 --stat -p --grep=({{task}})
     if .vcs=cvs
         cmd cvs -nq update
         cmd cvs diff -u
