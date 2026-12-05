@@ -1,0 +1,39 @@
+# Description: Lightweight single-role todo-md adapter for local or non-code repositories (defaults to role=work, done_target=DONE, local commit)
+let cmd={{todo_md.cmd:todo}}
+if todo_md.dir!= todo_md.dir!={{.workdir}}
+    let cmd={{todo_md.cmd:todo}} -C {{todo_md.dir}}
+let role=work
+let done_target=DONE
+let vcs_mode=
+rule vitalio/todo-md
+
+if todo_md.role!=
+    let role={{todo_md.role}}
+export role
+
+if todo_md.task!=
+    let task={{todo_md.task}}
+    export task
+if todo_md.title!=
+    let title={{todo_md.title}}
+    export title
+
+if vcs_mode=
+    if .vcs=cvs
+        let vcs_mode=tree
+    else
+        let vcs_mode=commit
+
+if role=work
+    rule adapters/todo-md/work
+    rule adapters/todo-md/hygiene
+    if vcs_mode=tree
+        rule adapters/todo-md/work-tree
+    else if vcs_mode=commit
+        rule adapters/todo-md/work-commit
+    else if vcs_mode=push
+        rule adapters/todo-md/work-push
+
+if role=plan,design,review,law
+    rule adapters/todo-md/hygiene
+    rule adapters/todo-md/backlog

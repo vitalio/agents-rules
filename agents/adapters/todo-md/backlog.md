@@ -1,13 +1,8 @@
-# Description: todo-md backlog governance for planning, design, review, and legislative sessions
-- `todo` role-prefix routing & status readiness (`NEW` vs `NEXT`): Map task
-  prefixes to roles (`F` for features and `B` for bugfixes under `role=work`,
-  `D` for design tasks under `role=design`, and `L` for standalone rule or
-  bundle tasks under `role=law`). Never ask the user to choose between `NEW`
-  and `NEXT`: create or update tasks via `{{cmd:todo}} --add` and
-  `{{cmd:todo}} --edit`, keeping unscoped ideas, drafts, or future milestone
-  roots requiring `role=plan` as `NEW`, and setting or promoting
-  (`{{cmd:todo}} --promote <ID>`) fully scoped, user-agreed tasks with concrete
-  acceptance criteria and wired dependencies directly to `NEXT`.
+# Description: todo-md multi-role prefix routing and closure rules for planning, design, review, and legislative sessions
+- `todo` role-prefix routing: Map task prefixes to roles (`F` for features and
+  `B` for bugfixes under `role=work`, `D` for design tasks under
+  `role=design`, and `L` for standalone rule or bundle tasks under
+  `role=law`).
 - `plan`/`design`/`law` backlog closure: In `role=law`, close the active `L*`
   task with `{{cmd:todo}} --done <ID>` in the final guarded commit step together
   with the agreed rule or documentation changes (staging `TODO.md` and

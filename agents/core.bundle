@@ -2,6 +2,7 @@
 let lang=English
 let chat_lang=the language the user writes in
 let chat_date_fmt=DD/MM/YYYY
+let code=1
 
 rule core/isolation
 rule core/secrets
@@ -30,10 +31,10 @@ if role!=
     rule role/{{role}}
     export role
 
-if role=work,design,review
+if role=work,design,review code=1
     rule core/architecture
 
-if role=work,review
+if role=work,review code=1
     rule core/testing
 
 if role=work,law

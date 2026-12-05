@@ -4,7 +4,7 @@ if todo_md.dir!= todo_md.dir!={{.workdir}}
     let cmd={{todo_md.cmd:todo}} -C {{todo_md.dir}}
 let done_target=REVIEW
 let review_mode=auto
-let vcs_mode=commit
+let vcs_mode=
 rule vitalio/todo-md
 
 if todo_md.role!=
@@ -31,12 +31,13 @@ if todo_md.title!=
     export title
 
 if role=work
-    if .vcs=cvs
-        let vcs_mode=tree
-    else if done_target=DONE
-        let vcs_mode=push
-    else
-        let vcs_mode=commit
+    if vcs_mode=
+        if .vcs=cvs
+            let vcs_mode=tree
+        else if done_target=DONE
+            let vcs_mode=push
+        else
+            let vcs_mode=commit
     rule adapters/todo-md/work
     if vcs_mode=tree
         rule adapters/todo-md/work-tree
@@ -46,13 +47,15 @@ if role=work
         rule adapters/todo-md/work-push
 
 if role=plan,design,review,law
+    rule adapters/todo-md/hygiene
     rule adapters/todo-md/backlog
 
 if role=review
-    if .vcs=cvs
-        let vcs_mode=commit
-    else
-        let vcs_mode=push
+    if vcs_mode=
+        if .vcs=cvs
+            let vcs_mode=commit
+        else
+            let vcs_mode=push
     if review_mode=auto
         rule adapters/todo-md/review-auto
     else if review_mode=confirm

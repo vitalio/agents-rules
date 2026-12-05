@@ -19,6 +19,18 @@ rule vitalio/agents-rules:collab/docs
 file AGENTS.md
 ```
 
+For infrastructure, documentation, or local single-role repositories without
+multi-role review gates or software-engineering module/test rules:
+
+```text
+bundle vitalio/agents-rules:core code=0
+bundle vitalio/agents-rules:adapters/todo-md-lite
+rule vitalio/agents-rules:collab/commits
+rule vitalio/agents-rules:collab/docs
+
+file AGENTS.md
+```
+
 Activate any operating role (`design`, `plan`, `work`, `review`, `law`) on
 demand via `role=<name>` or automatically through `adapters/todo-md`:
 
@@ -81,6 +93,10 @@ defaults dynamically):
   target language for chat prose to the user.
 - `chat_date_fmt` (`core`, `default`, default `DD/MM/YYYY`) — date format used
   when formatting dates to the user in chat.
+- `code` (`core`, `default`, default `1`) — set `code=0` to omit software
+  architecture (`core/architecture`) and mirrored unit-test (`core/testing`)
+  rules in non-code repositories while keeping `core/edit` and
+  `core/diff-review` active.
 - `py_min` (`lang/python`, default `3.9`) — minimum target Python version
   injected into type-annotation and syntax rules.
 - `stdlib_only` (`lang/python`, default `1`) — set `stdlib_only=0` to omit
@@ -92,18 +108,21 @@ defaults dynamically):
   (`--uninstall [--purge]`), and `install.sh` lifecycle contract.
 - `readme` (`cli`, default `1`) — set `readme=0` to omit the standalone CLI
   `README.md` reference layout requirement.
-- `cmd` (`adapters/todo-md`, default `{{todo_md.cmd:todo}}`, or
-  `{{todo_md.cmd:todo}} -C {{todo_md.dir}}` when `todo_md.dir` differs from
-  `.workdir`) — command prefix substituted into `{{cmd:todo}}` rule templates.
-- `done_target` (`adapters/todo-md`, default `REVIEW`) — target status for
-  completed `role=work` tasks (`REVIEW` or `DONE`).
+- `cmd` (`adapters/todo-md`, `adapters/todo-md-lite`, default
+  `{{todo_md.cmd:todo}}`, or `{{todo_md.cmd:todo}} -C {{todo_md.dir}}` when
+  `todo_md.dir` differs from `.workdir`) — command prefix substituted into
+  `{{cmd:todo}}` rule templates.
+- `done_target` (`adapters/todo-md` default `REVIEW`, `adapters/todo-md-lite`
+  default `DONE`) — target status for completed `role=work` tasks (`REVIEW` or
+  `DONE`).
 - `review_mode` (`adapters/todo-md`, default `auto`) — review disposition mode
   (`auto` executes `todo` mutations immediately after the two-stage audit;
   `confirm` presents findings and waits for user confirmation first).
-- `vcs_mode` (`adapters/todo-md`, role- and VCS-aware default: `tree` on CVS in
-  `role=work`, `push` when `done_target=DONE` in `role=work` or on Git in
-  `role=review`, `commit` otherwise) — VCS handoff authority (`tree`, `commit`,
-  or `push`).
+- `vcs_mode` (`adapters/todo-md`, `adapters/todo-md-lite`, role- and VCS-aware
+  default: `tree` on CVS in `role=work`, `push` when `done_target=DONE` in
+  `role=work` under `adapters/todo-md` or on Git in `role=review`, `commit`
+  otherwise; explicit `vcs_mode` overrides are preserved) — VCS handoff
+  authority (`tree`, `commit`, or `push`).
 
 ## Taxonomic Structure
 
@@ -119,7 +138,7 @@ defaults dynamically):
   (`lang/python/python.bundle`).
 - `agents/cli/` — command-line interface contracts (`cli/cli.bundle`).
 - `agents/adapters/` — tool-to-role adapter bundles and lifecycle rules
-  (`adapters/todo-md.bundle`).
+  (`adapters/todo-md.bundle`, `adapters/todo-md-lite.bundle`).
 - `agents/collab/`, `agents/os/`, `agents/vcs/`, `agents/release/`,
   `agents/bootstrap/` — opt-in repository and multi-repository collaboration
   conventions (`collab/commits.md`, `collab/docs.md`, `collab/multi-repo.md`),

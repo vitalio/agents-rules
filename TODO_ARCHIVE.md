@@ -1,3 +1,13 @@
+# ✅ [DONE] L27: Decouple code-heavy core rules and split lightweight todo-md bricks for non-code repositories — *2026-12-05, Add code=0 gate in core.bundle and lightweight adapters/todo-md-lite bundle*
+
+- Problem:
+  - `core.bundle` unconditionally loads software-engineering rules (`core/architecture.md` for 300-800 line modules and `core/testing.md` for mirrored unit-test suites) under `role=work,design,review`, adding noise for infrastructure, ops, and documentation repositories.
+  - `adapters/todo-md.bundle` assumes a multi-role `plan -> work -> review -> release` lifecycle: setting `done_target=DONE` under `role=work` forces `vcs_mode=push` (requiring manual overrides for local-only git repos), while forcing `todo_md.role=work` hides `adapters/todo-md/backlog.md` so the worker lacks backlog promotion/hygiene rules and repeatedly shells out to `todo -h`.
+- Legislative options for `role=law` evaluation:
+  - Core software-engineering gating: compare gating `core/architecture.md` and `core/testing.md` behind a boolean `let code=1` default (disabled via `let code=0`) versus extracting a flat `engineering` (or `code`) bundle, while keeping `core/edit.md` and `core/diff-review.md` active for all repositories.
+  - Single-role `todo-md` adapter brick: evaluate introducing a flat `adapters/todo-md-lite.bundle` (defaulting to `role=work`, `done_target=DONE`, `vcs_mode=commit`, loading `vitalio/todo-md`, `adapters/todo-md/work`, `work-commit`/`work-tree`, and a lightweight backlog hygiene brick without `REVIEW` or release tagging) versus parameterizing `adapters/todo-md.bundle` without over-engineering.
+  - Document the lightweight non-code / single-role recipe in `README.md` and verify `.github/workflows/ci.yml` catalog checks pass.
+
 # ✅ [DONE] L25: Crystallize AGENTS.md delta and align design/release rule boundaries — *2026-11-30, crystallized AGENTS.md delta and aligned design/release rule boundaries*
 
 - Remove duplicated `role/law.md` and `README.md` instructions from `AGENTS.md`.
