@@ -1,3 +1,12 @@
+# 🎯 [NEXT] L29: Document intermediate WIP progress persistence in adapters/todo-md/work
+
+- Bump: `PATCH`
+- Update `agents/adapters/todo-md/work.md` (included by both `adapters/todo-md` and `adapters/todo-md-lite`) to cover saving intermediate progress when a session ends before a multi-step `WIP` task is ready to close:
+  - When pausing or finishing a session while the active task remains in progress, record intermediate progress on the `WIP` task via `{{cmd:todo}} --status <ID> WIP -m "<progress>"` (and update the task body via `{{cmd:todo}} --edit <ID> -b ...` or `{{cmd:todo}} --append <ID> -b ...` after reading `{{cmd:todo}} <ID>` when task details changed) instead of calling `{{cmd:todo}} --done <ID>`.
+  - Keep the rule agnostic to project-specific task body formatting (checklists, bullets, or prose).
+- Acceptance criteria:
+  - `agents/adapters/todo-md/work.md` remains concise (`<= 80` columns, no decorative `**`) and passes `.github/workflows/ci.yml` catalog verification checks.
+
 # 🎯 [NEXT] L28: Require English in tests, fixtures, and examples in core/locale
 
 - Bump: `PATCH`
