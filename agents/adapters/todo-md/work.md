@@ -1,4 +1,4 @@
-# Description: todo-md worker task activation, review remediation preservation, and out-of-scope backlog recording
+# Description: todo-md worker task activation, intermediate WIP progress persistence, review remediation, and out-of-scope backlog recording
 - `todo` worker activation & review remediation: Start the active task with
   `{{cmd:todo}} --status <ID> WIP` in the first execution step when it is not
   already `WIP`. When the task card contains a
@@ -8,3 +8,10 @@
   work from scratch. Record any out-of-scope findings as `NEW` (without
   `--depends`) via
   `{{cmd:todo}} --add <PREFIX> "<title>" -b "<problem and impact>"`.
+- Intermediate `WIP` progress persistence: When pausing or ending a session
+  while a multi-step `WIP` task remains incomplete, persist progress via
+  `{{cmd:todo}} --status <ID> WIP -m "<progress>"` — and when task details
+  changed, read `{{cmd:todo}} <ID>` and update the body via
+  `{{cmd:todo}} --edit <ID> -b ...` or `{{cmd:todo}} --append <ID> -b ...`
+  preserving its existing formatting — instead of calling
+  `{{cmd:todo}} --done <ID>`.

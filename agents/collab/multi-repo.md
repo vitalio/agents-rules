@@ -6,13 +6,15 @@
   specific internal files in the follow-up step.
 - Owning-repository backlog, ADR & mutation boundary: Never mutate child
   repository files directly from an orchestrator session — record tasks in the
-  owning child repository's backlog instead. Keep detailed task specifications,
-  acceptance criteria, and file-level context in the backlog of the repository
-  that owns the target files, never in an unrelated or coordinating repository.
-  Keep single-repository ADRs inside that owning child repository's `docs/adr/`
-  so it remains self-contained, and place cross-repository ADRs covering
-  inter-project protocols or orchestration standards in the coordinating
-  orchestrator repository's `docs/adr/`.
+  owning child repository's backlog instead. Keep child repository task bodies
+  100% self-contained within the child repository's `Workdir`: inline all
+  specifications, acceptance criteria, file-level context, and contract
+  details directly into the child task, and never reference orchestrator or
+  sibling repository names, paths, tasks, or `docs/adr/*.md` files inside a
+  child repository's `TODO.md` prose. Keep single-repository ADRs inside that
+  owning child repository's `docs/adr/`, and place cross-repository ADRs and
+  their `TODO.md` references exclusively in the coordinating orchestrator
+  repository.
 - Orchestrator parent tracking & one-way dependency boundaries: When an
   initiative spans multiple repositories, record a parent task in the
   coordinating repository's backlog that links target child tasks and tracks

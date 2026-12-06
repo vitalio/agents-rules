@@ -17,4 +17,5 @@
   complex protocols, trade-offs, or multi-component rationale too detailed for
   `AGENTS.md`, record a concise ADR in `docs/adr/NNNN-<slug>.md` (context,
   decision, rejected alternatives, consequences) and reference relevant
-  `docs/adr/*.md` paths in backticks in downstream tasks.
+  `docs/adr/*.md` paths in backticks in downstream tasks of the same
+  repository.
