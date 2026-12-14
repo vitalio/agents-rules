@@ -16,7 +16,7 @@ agents. Universal workflow, locale, Git, legislative authoring
   flat bricks composed directly of atomic `rule` directives (no nested `bundle`
   inside `.bundle`, except `agents/default.bundle` as a thin package-shorthand
   alias for `core` and `agents/bootstrap/bootstrap.bundle` as a standalone
-  greenfield entrypoint before `.context.bundle` exists) so projects compose
+  bootstrap entrypoint before `.context.bundle` exists) so projects compose
   orthogonal bundles at depth 1 from their root `.context.bundle`.
 - Abstraction promotion & category boundaries (least-specific ancestor): Place
   each rule at the highest level of the tree where it holds unconditionally.

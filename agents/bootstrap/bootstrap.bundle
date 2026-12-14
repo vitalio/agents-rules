@@ -1,4 +1,4 @@
-# Description: On-demand greenfield project and CI/Release bootstrap entrypoint bundle (defaults to role=design with core)
+# Description: On-demand greenfield or existing-repository context-bundle and CI/Release bootstrap entrypoint bundle (defaults to role=design with core)
 let role=design
 
 bundle core

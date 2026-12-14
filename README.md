@@ -142,7 +142,7 @@ defaults dynamically):
 - `agents/collab/`, `agents/os/`, `agents/vcs/`, `agents/release/`,
   `agents/bootstrap/` — opt-in repository and multi-repository collaboration
   conventions (`collab/commits.md`, `collab/docs.md`, `collab/multi-repo.md`),
-  POSIX platform, version control, release (`release.bundle`), greenfield
+  POSIX platform, version control, release (`release.bundle`), repository
   bootstrap (`bootstrap.bundle`), and multi-repo orchestration
   (`orchestrator.bundle`) rules.
 
