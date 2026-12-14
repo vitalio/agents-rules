@@ -1,15 +1,13 @@
-# Description: Repository initialization, dynamic .context.bundle assembly, and compiled-dump prohibition for greenfield and existing repositories
-- Dynamic `.context.bundle` assembly vs `--compile`: Configure root
-  `.context.bundle` to compose `vitalio/agents-rules` bundles and rules
-  dynamically (`bundle vitalio/agents-rules:core` first, agreed domain/adapter
-  bundles and rules, and `file AGENTS.md`). Never run `context --compile` to
-  dump compiled catalog rules into `AGENTS.md` or local `agents/*.md` (use
-  `--compile` only when the user explicitly requests a standalone static
-  export).
-- Greenfield or existing-repository scaffold: Once the bootstrap structure is
-  agreed with the user, create the target directory and initialize version
-  control, `VERSION` (`0.1.0`), backlog, and CI/release workflows for
-  greenfield projects, or preserve existing history and deliverables in an
-  existing repository while writing only the agreed `.context.bundle`, concise
-  `AGENTS.md`, local `agents/*` rules, and missing scaffold files before
-  committing.
+# Description: Repository initialization, dynamic .context.bundle assembly, and AGENTS.md boundaries for greenfield and existing repositories
+- Greenfield & existing-repository scaffold: Once the bootstrap questionnaire
+  is agreed with the user, initialize version control and missing project
+  files (`VERSION` at `0.1.0`, task backlog, and agreed CI/release workflows)
+  in `Workdir` without overwriting existing repository files, and scaffold
+  `.context.bundle`, `AGENTS.md`, and any agreed local `agents/*` files
+  before committing.
+- Dynamic `.context.bundle` assembly & `AGENTS.md` boundaries: Compose
+  `vitalio/agents-rules` bundles and rules dynamically in `.context.bundle`
+  (ending with `file AGENTS.md`) rather than running `context --compile` into
+  `AGENTS.md` by default. Keep `AGENTS.md` and any local `agents/*.md` rules
+  strictly limited to concise project-specific rules and constraints — never
+  compiled package dumps.
