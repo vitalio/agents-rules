@@ -2,10 +2,10 @@
 let lifecycle=1
 let readme=1
 
-if role=work,review
+if role=work|review
     rule cli/help
 
-if role=work,design,review
+if role=work|design|review
     if lifecycle=1
         rule cli/lifecycle
     if readme=1

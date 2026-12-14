@@ -2,10 +2,10 @@
 let py_min=3.9
 let stdlib_only=1
 
-if role=work,review
+if role=work|review
     rule lang/python/syntax
     rule lang/python/unittest
     rule lang/python/annotations
 
-if role=work,design,review stdlib_only=1
+if role=work|design|review and stdlib_only=1
     rule lang/python/stdlib

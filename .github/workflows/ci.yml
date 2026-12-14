@@ -122,6 +122,31 @@ jobs:
               agents_dir / "default.bundle",
               agents_dir / "bootstrap" / "bootstrap.bundle",
           }
+          directives = ("if", "elif", "else", "let", "export", "rule", "bundle", "file", "cmd", "prompt", "workdir", "mount", "header")
+          key_re = re.compile(r"^\.?[A-Za-z_][A-Za-z0-9_.]*$")
+          unary_re = re.compile(r"^!?\.?[A-Za-z_][A-Za-z0-9_.]*$")
+
+          def consume_cond(b, lineno, toks, label):
+              cond_toks = []
+              while toks and toks[0] not in directives:
+                  cond_toks.append(toks.pop(0))
+              if not cond_toks or len(cond_toks) % 2 == 0:
+                  sys.exit(f"error: {b}:{lineno}: invalid {label} directive")
+              for idx, ctok in enumerate(cond_toks):
+                  if idx % 2 == 1:
+                      if ctok not in ("and", "or"):
+                          sys.exit(f"error: {b}:{lineno}: expected 'and'/'or' in {label}, got {ctok!r}")
+                  else:
+                      if ctok in ("and", "or") or "," in ctok or ctok.endswith("="):
+                          sys.exit(f"error: {b}:{lineno}: non-canonical condition predicate {ctok!r} in {label}")
+                      if "!=" in ctok or "=" in ctok:
+                          op = "!=" if "!=" in ctok else "="
+                          k, v = ctok.split(op, 1)
+                          if not key_re.match(k) or not v or "" in v.split("|"):
+                              sys.exit(f"error: {b}:{lineno}: invalid comparison {ctok!r} in {label}")
+                      elif not unary_re.match(ctok):
+                          sys.exit(f"error: {b}:{lineno}: invalid unary predicate {ctok!r} in {label}")
+
           seen_rule_files = set()
           for b in all_bundles:
               let_vars = set()
@@ -139,26 +164,15 @@ jobs:
                           sys.exit(f"error: {b}:{lineno}: expected indented block at {expect_block_indent} spaces")
                       expect_block_indent = None
                   tokens = line.split()
-                  directives = ("if", "elif", "else", "let", "export", "rule", "bundle", "file", "cmd", "prompt", "workdir", "mount")
                   while tokens and tokens[0] in ("if", "elif", "else"):
                       if tokens[0] == "else":
                           tokens = tokens[1:]
                           if tokens and tokens[0] == "if":
                               tokens = tokens[1:]
-                              cond_count = 0
-                              while tokens and tokens[0] not in directives and "=" in tokens[0]:
-                                  cond_count += 1
-                                  tokens = tokens[1:]
-                              if cond_count == 0:
-                                  sys.exit(f"error: {b}:{lineno}: invalid else if directive")
+                              consume_cond(b, lineno, tokens, "else if")
                       else:
-                          tokens = tokens[1:]
-                          cond_count = 0
-                          while tokens and tokens[0] not in directives and "=" in tokens[0]:
-                              cond_count += 1
-                              tokens = tokens[1:]
-                          if cond_count == 0:
-                              sys.exit(f"error: {b}:{lineno}: invalid if/elif directive")
+                          kw_cond = tokens.pop(0)
+                          consume_cond(b, lineno, tokens, kw_cond)
                   if not tokens:
                       expect_block_indent = indent + 4
                       continue

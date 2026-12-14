@@ -29,7 +29,7 @@ agents. Universal workflow, locale, Git, legislative authoring
   and norms specific to the `agents-rules` catalog itself here in `AGENTS.md`.
 - Composable role postures & role gating: Gate role-specific architecture,
   testing, mutation, and diff-review rules by `role` inside `.bundle` files
-  (`if role=work,law`, `if role=work,review`, `if role=work,design,review`,
+  (`if role=work|law`, `if role=work|review`, `if role=work|design|review`,
   etc.), keeping each operating role consolidated in a single file under
   `agents/role/<role>.md`.
 - Orthogonal facets & subtree branching: Each leaf rule file (`.md`) must
@@ -47,8 +47,10 @@ agents. Universal workflow, locale, Git, legislative authoring
   unreferenced `.md` rule files under `agents/`, resolve all referenced `rule`,
   `bundle`, and `file` targets across `agents/**/*.bundle` and
   `.context.bundle` (including chained `if`/`else` guards and all target files
-  of parameterized rules), and declare `let <var>=<default>` in every `.bundle`
-  for all `{{var}}` / `{{var:default}}` placeholders used by its rules.
+  of parameterized rules), enforce canonical `|`, `and`/`or`, and unary
+  `<key>`/`!<key>` condition syntax in `if`/`elif` guards, and declare
+  `let <var>=<default>` in every `.bundle` for all `{{var}}` /
+  `{{var:default}}` placeholders used by its rules.
 - Dynamic discovery & scoped vertical catalog audit: Never list directory
   contents or static file inventories inside `AGENTS.md` or `README.md`
   (inspect the rule catalog dynamically via `context --list` and

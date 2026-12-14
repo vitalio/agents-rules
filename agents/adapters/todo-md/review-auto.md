@@ -1,5 +1,5 @@
 # Description: todo-md automatic review disposition (review_mode=auto) for task review and project drift audits
-- Task review disposition (`task!=`, `{{task:<ID>}}`): Claim the active review
+- Task review disposition (`task`, `{{task:<ID>}}`): Claim the active review
   in the first step via
   `{{cmd:todo}} --status <ID> REVIEW -m "reviewing: <existing_note>"` batched
   with project verification checks. Execute the `{{cmd:todo}}` disposition
@@ -20,7 +20,7 @@
     `<short_sha>` or the working tree and must be preserved) and `To fix:`
     (numbered remediation checklist with backticked file paths, symbols,
     evidence, and acceptance criteria).
-- Holistic project or rule drift audit (`task=`): When auditing a project,
+- Holistic project or rule drift audit (`!task`): When auditing a project,
   subsystem, or rule catalog without a target task ID, execute
   `{{cmd:todo}} --add <B|L|D|F> "<title>" -b "<problem, evidence, and impact>"`
   immediately upon completing the audit to record discovered defects,

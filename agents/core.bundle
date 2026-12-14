@@ -12,7 +12,7 @@ rule core/plan
 rule core/ssot
 rule core/composability
 
-if .os=linux,macos
+if .os=linux|macos
     rule os/posix
 if .os=linux
     rule os/linux
@@ -27,16 +27,16 @@ if .vcs=cvs
 rule core/external
 rule core/end
 
-if role!=
+if role
     rule role/{{role}}
     export role
 
-if role=work,design,review code=1
+if role=work|design|review and code=1
     rule core/architecture
 
-if role=work,review code=1
+if role=work|review and code=1
     rule core/testing
 
-if role=work,law
+if role=work|law
     rule core/edit
     rule core/diff-review

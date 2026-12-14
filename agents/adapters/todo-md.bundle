@@ -1,13 +1,13 @@
 # Description: Adapter binding vitalio/todo-md upstream variables (todo_md.*) to session roles, configurable work/review handoff bricks, and review diff preloading
 let cmd={{todo_md.cmd:todo}}
-if todo_md.dir!= todo_md.dir!={{.workdir}}
+if todo_md.dir and todo_md.dir!={{.workdir}}
     let cmd={{todo_md.cmd:todo}} -C {{todo_md.dir}}
 let done_target=REVIEW
 let review_mode=auto
 let vcs_mode=
 rule vitalio/todo-md
 
-if todo_md.role!=
+if todo_md.role
     let role={{todo_md.role}}
 else if todo_md.status=REVIEW
     let role=review
@@ -15,23 +15,23 @@ else if todo_md.prefix=D
     let role=design
 else if todo_md.prefix=L
     let role=law
-else if todo_md.status=WIP,NEXT
+else if todo_md.status=WIP|NEXT
     let role=work
-else if todo_md.status=NEW,QUESTION,HOLD
+else if todo_md.status=NEW|QUESTION|HOLD
     let role=plan
-else if .piped=1
+else if .piped
     let role=plan
 export role
 
-if todo_md.task!=
+if todo_md.task
     let task={{todo_md.task}}
     export task
-if todo_md.title!=
+if todo_md.title
     let title={{todo_md.title}}
     export title
 
 if role=work
-    if vcs_mode=
+    if !vcs_mode
         if .vcs=cvs
             let vcs_mode=tree
         else if done_target=DONE
@@ -46,12 +46,12 @@ if role=work
     else if vcs_mode=push
         rule adapters/todo-md/work-push
 
-if role=plan,design,review,law
+if role=plan|design|review|law
     rule adapters/todo-md/hygiene
     rule adapters/todo-md/backlog
 
 if role=review
-    if vcs_mode=
+    if !vcs_mode
         if .vcs=cvs
             let vcs_mode=commit
         else
@@ -66,7 +66,7 @@ if role=review
         rule adapters/todo-md/review-push
     if .vcs=git
         cmd git diff HEAD
-        if task!=
+        if task
             cmd git log -n 5 --stat -p --grep=({{task}})
     if .vcs=cvs
         cmd cvs -nq update
