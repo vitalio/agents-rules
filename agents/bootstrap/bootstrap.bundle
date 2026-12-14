@@ -2,5 +2,8 @@
 let role=design
 
 bundle core
+if role!=work,law
+    rule core/edit
+    rule core/diff-review
 rule bootstrap/questionnaire
 rule bootstrap/scaffold

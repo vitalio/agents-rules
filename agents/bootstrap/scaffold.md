@@ -1,14 +1,19 @@
-# Description: Repository initialization, dynamic .context.bundle assembly, and AGENTS.md boundaries for greenfield and existing repositories
-- Dynamic `.context.bundle` assembly & `AGENTS.md` boundary: Configure root
-  `.context.bundle` to compose `vitalio/agents-rules` bundles and rules
-  dynamically (`bundle vitalio/agents-rules:core`, domain bundles/rules, and
-  `file AGENTS.md`) rather than running `context --compile` into `AGENTS.md` by
-  default. Keep `AGENTS.md` (and any agreed local `agents/*.md` rules) limited
-  to concise project-specific rules, architecture, and constraints — never dump
-  compiled catalog rules into `AGENTS.md`.
-- Greenfield or existing-repository scaffold: Once the bootstrap structure is
-  agreed with the user, create the target directory and initialize version
-  control for greenfield projects (or preserve existing history and files in an
-  existing repository), write `.context.bundle`, concise `AGENTS.md` (and any
-  agreed local `agents/*` rules), `VERSION` (`0.1.0` if absent), and any agreed
-  task backlog or CI/release workflows before committing.
+# Description: Repository initialization, dynamic .context.bundle assembly, and AGENTS.md delta boundaries for greenfield and existing repositories
+- Dynamic `.context.bundle` assembly vs `--compile`: Place
+  `bundle vitalio/agents-rules:core` first in root `.context.bundle`, followed
+  by agreed domain, adapter, and release bundles/rules and `file AGENTS.md`.
+  Always assemble `.context.bundle` dynamically by referencing catalog bundles
+  and rules — never run `context --compile` to dump compiled rules into
+  `AGENTS.md` (use `--compile` only when the user explicitly requests a
+  standalone static export).
+- `AGENTS.md` & local `agents/` delta boundary: Keep `AGENTS.md` (and any
+  agreed local `agents/*.md` rules) strictly limited to concise
+  repository-specific philosophy, architectural invariants, negative
+  constraints, and verification commands — with zero duplication of `core`,
+  imported catalog bundles, or `README.md`.
+- Greenfield or existing-repository scaffold: Once the bootstrap plan is agreed
+  with the user, initialize the directory, version control, `VERSION`
+  (`0.1.0`), backlog, and CI/release workflows for greenfield projects, or
+  preserve existing history and deliverables untouched in an existing
+  repository while writing only the agreed `.context.bundle`, `AGENTS.md`,
+  local `agents/*` rules, and missing scaffold files before committing.
