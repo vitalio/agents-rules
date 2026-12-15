@@ -67,7 +67,7 @@ if role=review
     if .vcs=git
         cmd git diff HEAD
         if task
-            cmd git log -n 5 --stat -p --grep=({{task}})
+            cmd git log -n 5 --stat -p --grep="({{task}})"
     if .vcs=cvs
         cmd cvs -nq update
         cmd cvs diff -u
