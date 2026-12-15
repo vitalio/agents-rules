@@ -3,7 +3,8 @@
 `agents-rules` is a tool-agnostic encyclopedia of composable axioms,
 operational rules, roles, language/interface bundles, and adapters for AI
 agents. Universal workflow, locale, Git, legislative authoring
-(`agents/role/law.md`), and release rules are loaded via `.context.bundle`.
+(`agents/role/law.md` and `vitalio/context-bundle:bundle` under `role=law`), and
+release rules are loaded via `.context.bundle`.
 
 ## Taxonomic Design Principles
 

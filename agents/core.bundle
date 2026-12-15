@@ -40,3 +40,6 @@ if role=work|review and code=1
 if role=work|law
     rule core/edit
     rule core/diff-review
+
+if role=law
+    rule vitalio/context-bundle:bundle

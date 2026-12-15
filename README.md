@@ -66,7 +66,8 @@ and `adapters/*`. Set a role explicitly (`context role=<name>`) or let
   `todo REVIEW -B | context | run`).
 - `law` (Legislative Counsel) — authoring, auditing, refactoring, and
   tailoring agent rules, bundles, and `AGENTS.md` instructions without
-  modifying project deliverables (auto-selected for `L*` tasks).
+  modifying project deliverables (auto-selected for `L*` tasks; loads
+  `vitalio/context-bundle:bundle`).
 
 ## Bundle Parameters
 
@@ -129,7 +130,8 @@ defaults dynamically):
 - `agents/core.bundle` (`agents/default.bundle`) — foundational flat bundle of
   universal axioms, POSIX OS (`linux`, `macos`) and VCS (`git`, `cvs`) rules,
   active operating role posture, modular architecture and test-suite
-  invariants, and role-gated editing and diff-review rules.
+  invariants, role-gated editing and diff-review rules, and
+  `vitalio/context-bundle:bundle` when `role=law`.
 - `agents/core/` — universal axioms, modular architecture, test-suite
   invariants, and editing/diff-review rules.
 - `agents/role/` — unified operating roles (`design`, `plan`, `work`, `review`,
@@ -143,8 +145,8 @@ defaults dynamically):
   `agents/bootstrap/` — opt-in repository and multi-repository collaboration
   conventions (`collab/commits.md`, `collab/docs.md`, `collab/multi-repo.md`),
   POSIX platform, version control, release (`release.bundle`), repository
-  bootstrap (`bootstrap.bundle`), and multi-repo orchestration
-  (`orchestrator.bundle`) rules.
+  bootstrap (`bootstrap.bundle`, including `vitalio/context-bundle:bundle`), and
+  multi-repo orchestration (`orchestrator.bundle`) rules.
 
 ## License
 

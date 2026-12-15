@@ -2,5 +2,6 @@
 let role=design
 
 bundle core
+rule vitalio/context-bundle:bundle
 rule bootstrap/questionnaire
 rule bootstrap/scaffold

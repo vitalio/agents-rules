@@ -33,7 +33,6 @@
   release bundles. Start every `.md` and `.bundle` file under `agents/` with
   `# Description: <one-line summary>` (root `.context.bundle` needs no header),
   declare input parameters via `let <var>=<default>` at the top of `.bundle`
-  files (`export <var>` only for session output headers), use canonical `|`,
-  `and`/`or`, and unary `<key>`/`!<key>` conditions in `if`/`elif` guards, and
-  write 1-4 imperative `- Topic: instruction.` bullets without decorative bold
-  or italic emphasis, wrapped at ~80 columns.
+  files (`export <var>` only for session output headers), and write 1-4
+  imperative `- Topic: instruction.` bullets without decorative bold or italic
+  emphasis, wrapped at ~80 columns.
