@@ -1,4 +1,4 @@
-# Description: Cross-repository discovery, task decomposition, ADR and mutation boundaries, and one-way dependency rules
+# Description: Cross-repository discovery, task decomposition, ADR and mutation boundaries, child backlog commits, and one-way dependency rules
 - Two-phase child-repository discovery: When a target or child repository's
   file tree is not yet present in session context, never guess internal file or
   rule paths — inspect the child repository's file tree, `<repo_dir>/AGENTS.md`,
@@ -25,6 +25,12 @@
   repository's own backlog (referencing only the target child milestone in the
   orchestrator task rather than duplicating intra-project sequential edges
   inside cross-repository dependency lists).
-- Cross-repository execution order: Complete and verify prerequisite child
-  repository tasks before advancing or closing dependent downstream tasks or
-  the coordinating parent task.
+- Child-repository backlog commits, workspace status audit & execution order:
+  Whenever an orchestrator session records or updates tasks in child repository
+  backlogs (`TODO.md` / `TODO_ARCHIVE.md`), commit (and push when a remote is
+  configured) those backlog file changes in each modified child repository
+  before committing the orchestrator repository's own backlog, and verify clean
+  work-tree status across all orchestrated repositories before ending the
+  session. Complete and verify prerequisite child repository tasks before
+  advancing or closing dependent downstream tasks or the coordinating parent
+  task.
