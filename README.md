@@ -119,6 +119,15 @@ defaults dynamically):
 - `review_mode` (`adapters/todo-md`, default `auto`) — review disposition mode
   (`auto` executes `todo` mutations immediately after the two-stage audit;
   `confirm` presents findings and waits for user confirmation first).
+- `review_diff` (`adapters/todo-md`, default `auto`) — preloaded VCS diff mode
+  in `role=review` (`auto` preloads bounded diffs and task commit patches;
+  `stat` preloads `--stat` or status summaries only; `full` disables token
+  truncation by rebinding `review_max_tokens=0`; `none` disables review diff
+  preloading).
+- `review_max_tokens` (`adapters/todo-md`, default `16000`, or `0` when
+  `review_diff=full` unless explicitly overridden) — per-command `max_tokens`
+  cap applied to preloaded VCS diff and log commands in `role=review` (`0` =
+  unlimited; empty `git diff` output is omitted via `nonempty=1`).
 - `vcs_mode` (`adapters/todo-md`, `adapters/todo-md-lite`, role- and VCS-aware
   default: `tree` on CVS in `role=work`, `push` when `done_target=DONE` in
   `role=work` under `adapters/todo-md` or on Git in `role=review`, `commit`

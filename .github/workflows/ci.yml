@@ -124,18 +124,43 @@ jobs:
           }
           directives = ("if", "elif", "else", "let", "export", "rule", "bundle", "file", "cmd", "prompt", "workdir", "mount", "header")
           key_re = re.compile(r"^\.?[A-Za-z_][A-Za-z0-9_.]*$")
+          ident_re = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
           unary_re = re.compile(r"^!?\.?[A-Za-z_][A-Za-z0-9_.]*$")
+          cmd_opt_keys = {"max_tokens", "max_lines", "nonempty"}
 
-          def consume_cond(b, lineno, toks, label):
+          def is_directive_tok(tok: str) -> bool:
+              return tok in directives or tok.startswith("cmd(")
+
+          def is_allowed_var(vname: str, declared: set, cond_vars: set) -> bool:
+              return (
+                  vname in declared
+                  or vname in cond_vars
+                  or vname in builtin_vars
+                  or ("." in vname and not vname.startswith("."))
+              )
+
+          def check_placeholder_syntax_and_vars(b, lineno, text: str, declared: set, cond_vars: set, ctx: str):
+              stripped = var_re.sub("", text)
+              if "{{" in stripped or "}}" in stripped:
+                  sys.exit(f"error: {b}:{lineno}: malformed placeholder in {ctx}")
+              for vname, _vdef in var_re.findall(text):
+                  if not is_allowed_var(vname, declared, cond_vars):
+                      sys.exit(f"error: {b}:{lineno}: {ctx} uses {{{{{vname}}}}} / {{{{{vname}:...}}}} without let {vname}=...")
+
+          def consume_cond(b, lineno, matches, idx: int, label: str):
               cond_toks = []
-              while toks and toks[0] not in directives:
-                  cond_toks.append(toks.pop(0))
+              while idx < len(matches) and not is_directive_tok(matches[idx].group(0)):
+                  cond_toks.append(matches[idx].group(0))
+                  idx += 1
               if not cond_toks or len(cond_toks) % 2 == 0:
                   sys.exit(f"error: {b}:{lineno}: invalid {label} directive")
-              for idx, ctok in enumerate(cond_toks):
-                  if idx % 2 == 1:
+              clauses = [[]]
+              for cidx, ctok in enumerate(cond_toks):
+                  if cidx % 2 == 1:
                       if ctok not in ("and", "or"):
-                          sys.exit(f"error: {b}:{lineno}: expected 'and'/'or' in {label}, got {ctok!r}")
+                          sys.exit(f"error: {b}:{lineno}: expected and/or in {label}, got {ctok!r}")
+                      if ctok == "or":
+                          clauses.append([])
                   else:
                       if ctok in ("and", "or") or "," in ctok or ctok.endswith("="):
                           sys.exit(f"error: {b}:{lineno}: non-canonical condition predicate {ctok!r} in {label}")
@@ -146,10 +171,68 @@ jobs:
                               sys.exit(f"error: {b}:{lineno}: invalid comparison {ctok!r} in {label}")
                       elif not unary_re.match(ctok):
                           sys.exit(f"error: {b}:{lineno}: invalid unary predicate {ctok!r} in {label}")
+                      clauses[-1].append(ctok)
+              clause_pos = []
+              for cl in clauses:
+                  pos = set()
+                  for ctok in cl:
+                      if "!=" in ctok:
+                          continue
+                      if "=" in ctok:
+                          pos.add(ctok.split("=", 1)[0])
+                      elif not ctok.startswith("!"):
+                          pos.add(ctok)
+                  clause_pos.append(pos)
+              return idx, (set.intersection(*clause_pos) if clause_pos else set())
+
+          def validate_cmd_stmt(b, lineno, stmt: str):
+              if stmt == "cmd" or stmt.startswith(("cmd ", "cmd\t")):
+                  if not stmt[3:].strip():
+                      sys.exit(f"error: {b}:{lineno}: empty shell command in cmd directive")
+                  return
+              close_idx = stmt.find(")")
+              if close_idx == -1:
+                  sys.exit(f"error: {b}:{lineno}: unclosed cmd(...) options")
+              opts_raw = stmt[4:close_idx]
+              if "(" in opts_raw:
+                  sys.exit(f"error: {b}:{lineno}: malformed cmd(...) options {opts_raw!r}")
+              after_opts = stmt[close_idx + 1:]
+              if not after_opts or not after_opts[0].isspace() or not after_opts.strip():
+                  sys.exit(f"error: {b}:{lineno}: cmd(...) requires whitespace and a non-empty shell command")
+              opts_stripped = opts_raw.strip()
+              if not opts_stripped:
+                  sys.exit(f"error: {b}:{lineno}: empty cmd() options")
+              opt_tokens = []
+              if "," in opts_stripped:
+                  for part in opts_stripped.split(","):
+                      p = part.strip()
+                      if not p:
+                          sys.exit(f"error: {b}:{lineno}: empty option segment in cmd({opts_raw})")
+                      opt_tokens.extend(p.split())
+              else:
+                  opt_tokens = opts_stripped.split()
+              seen_opts = set()
+              for otok in opt_tokens:
+                  if "=" not in otok:
+                      sys.exit(f"error: {b}:{lineno}: invalid cmd(...) option {otok!r} (expected k=v)")
+                  ok, ov = otok.split("=", 1)
+                  if not ident_re.match(ok) or not ov:
+                      sys.exit(f"error: {b}:{lineno}: invalid cmd(...) option {otok!r}")
+                  if ok not in cmd_opt_keys:
+                      sys.exit(f"error: {b}:{lineno}: unknown cmd(...) option key {ok!r}")
+                  if ok in seen_opts:
+                      sys.exit(f"error: {b}:{lineno}: duplicate cmd(...) option key {ok!r}")
+                  seen_opts.add(ok)
+                  ov_resolved = var_re.sub("0", ov)
+                  if ok == "nonempty" and ov_resolved not in ("0", "1"):
+                      sys.exit(f"error: {b}:{lineno}: cmd(...) nonempty must be 0 or 1, got {ov!r}")
+                  if ok in ("max_tokens", "max_lines") and not ov_resolved.isdigit():
+                      sys.exit(f"error: {b}:{lineno}: cmd(...) {ok} must be a non-negative integer, got {ov!r}")
 
           seen_rule_files = set()
           for b in all_bundles:
               let_vars = set()
+              cond_stack = []
               referenced_rules = []
               expect_block_indent = None
               for lineno, raw in enumerate(b.read_text(encoding="utf-8").splitlines(), 1):
@@ -163,48 +246,81 @@ jobs:
                       if indent != expect_block_indent:
                           sys.exit(f"error: {b}:{lineno}: expected indented block at {expect_block_indent} spaces")
                       expect_block_indent = None
-                  tokens = line.split()
-                  while tokens and tokens[0] in ("if", "elif", "else"):
-                      if tokens[0] == "else":
-                          tokens = tokens[1:]
-                          if tokens and tokens[0] == "if":
-                              tokens = tokens[1:]
-                              consume_cond(b, lineno, tokens, "else if")
+                  while cond_stack and cond_stack[-1][0] >= indent:
+                      cond_stack.pop()
+                  enclosing_cond_vars = set().union(*(cv for _, cv in cond_stack))
+                  tok_matches = list(re.finditer(r"\S+", line))
+                  idx = 0
+                  line_cond_vars = None
+                  while idx < len(tok_matches) and tok_matches[idx].group(0) in ("if", "elif", "else"):
+                      kw_cond = tok_matches[idx].group(0)
+                      idx += 1
+                      if kw_cond == "else":
+                          if idx < len(tok_matches) and tok_matches[idx].group(0) == "if":
+                              idx += 1
+                              idx, cvars = consume_cond(b, lineno, tok_matches, idx, "else if")
+                              line_cond_vars = cvars if line_cond_vars is None else (line_cond_vars | cvars)
+                          else:
+                              line_cond_vars = set() if line_cond_vars is None else line_cond_vars
                       else:
-                          kw_cond = tokens.pop(0)
-                          consume_cond(b, lineno, tokens, kw_cond)
-                  if not tokens:
+                          idx, cvars = consume_cond(b, lineno, tok_matches, idx, kw_cond)
+                          line_cond_vars = cvars if line_cond_vars is None else (line_cond_vars | cvars)
+                  stmt_start = tok_matches[idx].start() if idx < len(tok_matches) else len(line)
+                  if stmt_start > 0:
+                      check_placeholder_syntax_and_vars(b, lineno, line[:stmt_start], let_vars, enclosing_cond_vars, "condition")
+                  if idx >= len(tok_matches):
+                      cond_stack.append((indent, line_cond_vars if line_cond_vars is not None else set()))
                       expect_block_indent = indent + 4
                       continue
-                  kw = tokens[0]
-                  if kw not in ("let", "export", "rule", "bundle", "file", "cmd", "prompt", "workdir", "mount"):
-                      sys.exit(f"error: {b}:{lineno}: unknown bundle directive {kw!r}")
+                  active_cond_vars = enclosing_cond_vars | (line_cond_vars or set())
+                  stmt = line[stmt_start:]
+                  first_tok = tok_matches[idx].group(0)
+                  tokens = [m.group(0) for m in tok_matches[idx:]]
+                  kw = "cmd" if first_tok.startswith("cmd(") else first_tok
+                  if kw not in ("let", "export", "rule", "bundle", "file", "cmd", "prompt", "workdir", "mount", "header"):
+                      sys.exit(f"error: {b}:{lineno}: unknown bundle directive {first_tok!r}")
+                  if kw in ("workdir", "mount", "header") and b != root_bundle:
+                      sys.exit(f"error: {b}:{lineno}: root-only directive {kw!r} forbidden in {b}")
                   if kw == "let":
-                      assign = " ".join(tokens[1:]).strip()
+                      assign = stmt[3:].strip()
                       if "=" not in assign:
                           sys.exit(f"error: {b}:{lineno}: invalid let directive")
-                      let_vars.add(assign.split("=", 1)[0].strip())
-                  elif kw == "rule":
-                      for tok in tokens[1:]:
-                          if "=" in tok:
-                              break
-                          referenced_rules.append((lineno, tok, resolve_rule(tok)))
-                  elif kw == "bundle":
-                      if len(tokens) < 2:
-                          sys.exit(f"error: {b}:{lineno}: invalid bundle directive")
-                      if b in bundle_files and b not in allowed_nested_bundles:
-                          sys.exit(f"error: {b}:{lineno}: nested bundle directive forbidden in flat domain bundle")
-                      resolve_bundle(tokens[1])
-                  elif kw == "file":
-                      if len(tokens) < 2:
-                          sys.exit(f"error: {b}:{lineno}: invalid file directive")
-                      for tok in tokens[1:]:
-                          fpart = tok.split(":", 1)[0]
-                          if any(ch in fpart for ch in "*?["):
-                              if not list(root.glob(fpart)):
-                                  sys.exit(f"error: {b}:{lineno}: file glob {tok} matched no files")
-                          elif not (root / fpart).exists():
-                              sys.exit(f"error: {b}:{lineno}: file {tok} does not exist")
+                      lhs, rhs = assign.split("=", 1)
+                      lhs = lhs.strip()
+                      if not ident_re.match(lhs):
+                          sys.exit(f"error: {b}:{lineno}: invalid let variable name {lhs!r}")
+                      check_placeholder_syntax_and_vars(b, lineno, rhs, let_vars, active_cond_vars, "let directive")
+                      let_vars.add(lhs)
+                  else:
+                      check_placeholder_syntax_and_vars(b, lineno, stmt, let_vars, active_cond_vars, f"{kw} directive")
+                      if kw == "cmd":
+                          validate_cmd_stmt(b, lineno, stmt)
+                      elif kw == "export":
+                          if len(tokens) < 2:
+                              sys.exit(f"error: {b}:{lineno}: invalid export directive")
+                      elif kw == "rule":
+                          if len(tokens) < 2:
+                              sys.exit(f"error: {b}:{lineno}: invalid rule directive")
+                          for tok in tokens[1:]:
+                              if "=" in tok:
+                                  break
+                              referenced_rules.append((lineno, tok, resolve_rule(tok)))
+                      elif kw == "bundle":
+                          if len(tokens) < 2:
+                              sys.exit(f"error: {b}:{lineno}: invalid bundle directive")
+                          if b in bundle_files and b not in allowed_nested_bundles:
+                              sys.exit(f"error: {b}:{lineno}: nested bundle directive forbidden in flat domain bundle")
+                          resolve_bundle(tokens[1])
+                      elif kw == "file":
+                          if len(tokens) < 2:
+                              sys.exit(f"error: {b}:{lineno}: invalid file directive")
+                          for tok in tokens[1:]:
+                              fpart = tok.split(":", 1)[0]
+                              if any(ch in fpart for ch in "*?["):
+                                  if not list(root.glob(fpart)):
+                                      sys.exit(f"error: {b}:{lineno}: file glob {tok} matched no files")
+                              elif not (root / fpart).exists():
+                                  sys.exit(f"error: {b}:{lineno}: file {tok} does not exist")
               for lineno, tok, rpaths in referenced_rules:
                   for rpath in rpaths:
                       seen_rule_files.add(rpath)

@@ -1,9 +1,11 @@
-# Description: Adapter binding vitalio/todo-md upstream variables (todo_md.*) to session roles, configurable work/review handoff bricks, and review diff preloading
+# Description: Adapter binding vitalio/todo-md upstream variables (todo_md.*) to session roles, configurable work/review handoff bricks, and bounded review diff preloading
 let cmd={{todo_md.cmd:todo}}
 if todo_md.dir and todo_md.dir!={{.workdir}}
     let cmd={{todo_md.cmd:todo}} -C {{todo_md.dir}}
 let done_target=REVIEW
 let review_mode=auto
+let review_diff=auto
+let review_max_tokens=16000
 let vcs_mode=
 rule vitalio/todo-md
 
@@ -64,10 +66,19 @@ if role=review
         rule adapters/todo-md/review-commit
     else if vcs_mode=push
         rule adapters/todo-md/review-push
-    if .vcs=git
-        cmd git diff HEAD
+    if review_diff=full
+        let review_max_tokens=0
+    if .vcs=git and review_diff!=none
+        if review_diff=stat
+            cmd(nonempty=1, max_tokens={{review_max_tokens}}) git diff --stat HEAD
+        else
+            cmd(nonempty=1, max_tokens={{review_max_tokens}}) git diff HEAD
         if task
-            cmd git log -n 5 --stat -p --grep="({{task}})"
-    if .vcs=cvs
-        cmd cvs -nq update
-        cmd cvs diff -u
+            if review_diff=stat
+                cmd(max_tokens={{review_max_tokens}}) git log -n 5 --stat --grep="({{task}})"
+            else
+                cmd(max_tokens={{review_max_tokens}}) git log -n 5 --stat -p --grep="({{task}})"
+    if .vcs=cvs and review_diff!=none
+        cmd(max_tokens={{review_max_tokens}}) cvs -nq update
+        if review_diff!=stat
+            cmd(max_tokens={{review_max_tokens}}) cvs diff -u
