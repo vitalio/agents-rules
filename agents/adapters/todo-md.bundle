@@ -1,4 +1,4 @@
-# Description: Adapter binding vitalio/todo-md upstream variables (todo_md.*) to session roles, configurable work/review handoff bricks, and bounded review diff preloading
+# Description: Adapter binding vitalio/todo-md upstream variables (todo_md.*) to session roles, configurable work/law/review handoff bricks, and bounded review diff preloading
 let cmd={{todo_md.cmd:todo}}
 if todo_md.dir and todo_md.dir!={{.workdir}}
     let cmd={{todo_md.cmd:todo}} -C {{todo_md.dir}}
@@ -15,7 +15,7 @@ else if todo_md.status=REVIEW
     let role=review
 else if todo_md.prefix=D
     let role=design
-else if todo_md.prefix=L
+else if todo_md.status=WIP|NEXT and todo_md.prefix=L
     let role=law
 else if todo_md.status=WIP|NEXT
     let role=work
@@ -32,7 +32,7 @@ if todo_md.title
     let title={{todo_md.title}}
     export title
 
-if role=work
+if role=work|law
     if !vcs_mode
         if .vcs=cvs
             let vcs_mode=tree

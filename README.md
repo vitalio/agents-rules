@@ -55,8 +55,8 @@ and `adapters/*`. Set a role explicitly (`context role=<name>`) or let
 - `plan` (Planner) — workspace analysis, backlog triage, architectural-seam
   task decomposition, cohesive consolidation, role routing, and
   dependency-chain wiring without modifying project deliverables (auto-selected
-  for `NEW`, `QUESTION`, and `HOLD` tasks, and for piped backlog views such as
-  `todo -B | context | run`).
+  for non-`D*` `NEW`, `QUESTION`, and `HOLD` tasks, including `L*` tasks, and
+  for piped backlog views such as `todo -B | context | run`).
 - `work` (Worker) — focused, low-chatter root-cause delivery, offline unit
   testing, and 5-point pre-commit code audit strictly within agreed task scope
   (auto-selected for `WIP` and `NEXT` deliverable tasks).
@@ -66,8 +66,8 @@ and `adapters/*`. Set a role explicitly (`context role=<name>`) or let
   `todo REVIEW -B | context | run`).
 - `law` (Legislative Counsel) — authoring, auditing, refactoring, and
   tailoring agent rules, bundles, and `AGENTS.md` instructions without
-  modifying project deliverables (auto-selected for `L*` tasks; loads
-  `vitalio/context-bundle:bundle`).
+  modifying project deliverables (auto-selected for `WIP` and `NEXT` `L*`
+  tasks; loads `vitalio/context-bundle:bundle`).
 
 ## Bundle Parameters
 
@@ -114,8 +114,8 @@ defaults dynamically):
   `todo_md.dir` differs from `.workdir`) — command prefix substituted into
   `{{cmd:todo}}` rule templates.
 - `done_target` (`adapters/todo-md` default `REVIEW`, `adapters/todo-md-lite`
-  default `DONE`) — target status for completed `role=work` tasks (`REVIEW` or
-  `DONE`).
+  default `DONE`) — target status for completed `role=work` and `role=law`
+  tasks (`REVIEW` or `DONE`).
 - `review_mode` (`adapters/todo-md`, default `auto`) — review disposition mode
   (`auto` executes `todo` mutations immediately after the two-stage audit;
   `confirm` presents findings and waits for user confirmation first).
@@ -129,10 +129,10 @@ defaults dynamically):
   cap applied to preloaded VCS diff and log commands in `role=review` (`0` =
   unlimited; empty `git diff` output is omitted via `nonempty=1`).
 - `vcs_mode` (`adapters/todo-md`, `adapters/todo-md-lite`, role- and VCS-aware
-  default: `tree` on CVS in `role=work`, `push` when `done_target=DONE` in
-  `role=work` under `adapters/todo-md` or on Git in `role=review`, `commit`
-  otherwise; explicit `vcs_mode` overrides are preserved) — VCS handoff
-  authority (`tree`, `commit`, or `push`).
+  default: `tree` on CVS in `role=work` and `role=law`, `push` when
+  `done_target=DONE` in `role=work` or `role=law` under `adapters/todo-md` or
+  on Git in `role=review`, `commit` otherwise; explicit `vcs_mode` overrides
+  are preserved) — VCS handoff authority (`tree`, `commit`, or `push`).
 
 ## Taxonomic Structure
 

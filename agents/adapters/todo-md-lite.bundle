@@ -24,15 +24,17 @@ if !vcs_mode
     else
         let vcs_mode=commit
 
-if role=work
+if role=work|law
     rule adapters/todo-md/work
-    rule adapters/todo-md/hygiene
     if vcs_mode=tree
         rule adapters/todo-md/work-tree
     else if vcs_mode=commit
         rule adapters/todo-md/work-commit
     else if vcs_mode=push
         rule adapters/todo-md/work-push
+
+if role=work
+    rule adapters/todo-md/hygiene
 
 if role=plan|design|review|law
     rule adapters/todo-md/hygiene

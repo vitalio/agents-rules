@@ -1,6 +1,7 @@
-# Description: todo-md worker task activation, intermediate WIP progress persistence, review remediation, and out-of-scope backlog recording
-- `todo` worker activation & review remediation: Start the active task with
-  `{{cmd:todo}} --status <ID> WIP` in the first execution step when it is not
+# Description: todo-md work/law task activation, intermediate WIP progress persistence, review remediation, and out-of-scope backlog recording
+- `todo` `work`/`law` activation & review remediation: When executing an
+  active task `<ID>` in `role=work` or `role=law`, mark it `WIP` via
+  `{{cmd:todo}} --status <ID> WIP` in the first execution step if it is not
   already `WIP`. When the task card contains a
   `- Review (... — changes requested):` section (or existing in-scope commit or
   working-tree state for `<ID>`), preserve the `Delivered & verified` work and

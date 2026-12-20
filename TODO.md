@@ -1,4 +1,6 @@
-### 🎯 [NEXT] L37: Route L* tasks through plan, law, and pre-push REVIEW handoff bricks
+### 🔎 [REVIEW] L37: Route L* tasks through plan, law, and pre-push REVIEW handoff bricks
+
+> - **Note:** Routed L* tasks through plan, law, and configurable work/law handoff bricks
 
 - Update role resolution in `agents/adapters/todo-md.bundle` so `NEW`, `QUESTION`, and `HOLD` `L*` tasks route to `role=plan`, `WIP` and `NEXT` `L*` tasks route to `role=law`, and `REVIEW` `L*` tasks route to `role=review`:
   - Order the chain as: `if todo_md.role` -> `else if todo_md.status=REVIEW` (`role=review`) -> `else if todo_md.prefix=D` (`role=design`) -> `else if todo_md.status=WIP|NEXT and todo_md.prefix=L` (`role=law`) -> `else if todo_md.status=WIP|NEXT` (`role=work`) -> `else if todo_md.status=NEW|QUESTION|HOLD` (`role=plan`) -> `else if .piped` (`role=plan`).
