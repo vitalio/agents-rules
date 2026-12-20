@@ -1,3 +1,17 @@
+### ✅ [DONE] L37: Route L* tasks through plan, law, and pre-push REVIEW handoff bricks
+
+> - **Note:** 2026-12-21, Verified L* plan/law/review role routing, configurable work/law handoff bricks, backlog closure split, and README sync
+
+- Update role resolution in `agents/adapters/todo-md.bundle` so `NEW`, `QUESTION`, and `HOLD` `L*` tasks route to `role=plan`, `WIP` and `NEXT` `L*` tasks route to `role=law`, and `REVIEW` `L*` tasks route to `role=review`:
+  - Order the chain as: `if todo_md.role` -> `else if todo_md.status=REVIEW` (`role=review`) -> `else if todo_md.prefix=D` (`role=design`) -> `else if todo_md.status=WIP|NEXT and todo_md.prefix=L` (`role=law`) -> `else if todo_md.status=WIP|NEXT` (`role=work`) -> `else if todo_md.status=NEW|QUESTION|HOLD` (`role=plan`) -> `else if .piped` (`role=plan`).
+- Extend the configurable `done_target` / `vcs_mode` handoff block in `agents/adapters/todo-md.bundle` (and `agents/adapters/todo-md-lite.bundle`) from `if role=work` to `if role=work|law` so `role=law` shares `vcs_mode` resolution (`tree` on `.vcs=cvs`, `push` when `done_target=DONE`, `commit` otherwise) and loads `adapters/todo-md/work` plus `adapters/todo-md/work-{tree,commit,push}` while keeping `adapters/todo-md/hygiene` and `adapters/todo-md/backlog` active for `if role=plan|design|review|law`.
+- Remove the single-step `role=law` direct-archive, `VERSION` bump, tag, and push sentence from `agents/adapters/todo-md/backlog.md`, scoping that closure rule strictly to `role=design` and `role=plan` (`D*` task closure and agreed `docs/adr/`, `AGENTS.md`, and `TODO*.md` updates), and refine `# Description:` and wording in `agents/adapters/todo-md/work.md`, `work-commit.md`, `work-push.md`, and `work-tree.md` to cover both `role=work` and `role=law` (preserving `<= 80` columns and zero decorative `**` outside inline code).
+- Sync `README.md` (`Operating Roles` auto-selection descriptions for `plan` and `law`, and `Bundle Parameters` descriptions for `done_target` and `vcs_mode` covering `role=work` and `role=law`).
+- Run the CI catalog validator from `.github/workflows/ci.yml`, `context --list`, and `todo --check`; close this task via the pre-review handoff (`todo --done <ID>` to `🔎 [REVIEW]` + local commit without `VERSION` bump, tag, or `git push`) so `role=review` performs the review gate and release.
+- Bump: `MINOR`
+
+---
+
 ### ✅ [DONE] L38: Deduplicate README layout rules between collab/docs and cli/docs
 
 > - **Note:** 2026-12-20
@@ -317,20 +331,7 @@
 
 ---
 
-### ✅ [DONE] L18: Refine agents/cli/help.md with grouped subcommands, {prog}-free command rows, and left-column width budget
-
-> - **Note:** 2026-11-26, Refined CLI -h/--help layout, grouped commands, and left-column width budget in agents/cli/help.md
-
-- Update `agents/cli/help.md` to tighten the CLI `-h`/`--help` layout and column-balance contract across ecosystem tools:
-  - Separate top-level `Usage:` invocation templates (1-4 syntax lines prefixed with `{prog}`, without a right-hand description column) from tabular command sections.
-  - Omit the repeated `{prog}` prefix on subcommand rows inside `Commands:` or grouped `<Category> Commands:` sections (keeping `{prog}` only on bare default invocation or `<command> | {prog}` pipeline rows) so subcommand names align cleanly at the left edge.
-  - Group subcommands into 2-4 thematic `<Category> Commands:` sections whenever a CLI exposes more than ~10 commands/modes, keeping smaller CLIs in a single `Commands:` section.
-  - Keep left-column command signatures concise (`<command> [args] [opts]`) within a compact left-column budget (targeting description column `col <= 36-40` so the right-hand description column retains `>= 60` columns within the `<= 100` display-column limit), listing command-specific flags in the right-hand description (`Options: ...` or parenthesized) and wrapping/breaking overlong left labels cleanly when a custom `{prog}` or signature exceeds the column budget.
-  - Place `-V, --version` and `-h, --help` at the end of the primary `Options:` / `Global options:` section (never as `{prog} -V` command rows) and name the environment variable section `Environment:` consistently.
-- Run the `agents-rules` catalog verification checks (`.github/workflows/ci.yml` validation script) to confirm header descriptions, formatting, and bundle references pass cleanly.
-
----
-
+- ✅ [DONE] L18: Refine agents/cli/help.md with grouped subcommands, {prog}-free command rows, and left-column width budget — *2026-11-26, Refined CLI -h/--help layout, grouped commands, and left-column width budget in agents/cli/help.md*
 - ✅ [DONE] L17: Consolidate role rules, fold coding into core, reorganize language/interface bundles, and sync workspace .context.bundle files — *2026-11-26*
 - ✅ [DONE] L16: Bound worker pre-step prose and internal reasoning against self-priming analysis dumps and mental simulation — *2026-11-26, Decouple software-engineering terms from role/work.md and deduplicate pre-commit diff-audit timing across layers.*
 - ✅ [DONE] L13: Include unconditional rule vitalio/todo-md in adapters/todo-md and place core first in .context.bundle — *2026-11-26* · depends: `L9`
