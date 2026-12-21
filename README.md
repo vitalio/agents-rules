@@ -31,6 +31,21 @@ rule vitalio/agents-rules:collab/docs
 file AGENTS.md
 ```
 
+For pure multi-repository orchestrator repositories without in-repo application
+code or release tags:
+
+```text
+bundle vitalio/agents-rules:core code=0
+bundle vitalio/agents-rules:orchestrator
+bundle vitalio/agents-rules:adapters/todo-md done_target=DONE
+rule vitalio/agents-rules:collab/commits
+rule vitalio/agents-rules:collab/docs
+
+file AGENTS.md
+cmd todo --projects
+cmd git status -sb
+```
+
 Activate any operating role (`design`, `plan`, `work`, `review`, `law`) on
 demand via `role=<name>` or automatically through `adapters/todo-md`:
 

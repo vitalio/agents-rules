@@ -6,11 +6,15 @@
   `- Review (... — changes requested):` section (or existing in-scope commit or
   working-tree state for `<ID>`), preserve the `Delivered & verified` work and
   execute the `To fix` remediation checklist rather than redoing completed
-  work from scratch. Record any out-of-scope findings as `NEW` (without
-  `--depends`) via
-  `{{cmd:todo}} --add <PREFIX> "<title>" -b "<problem and impact>"`.
+  work from scratch. Record unrelated out-of-scope findings as unlinked `NEW`
+  tasks (without `--depends`) via
+  `{{cmd:todo}} --add <PREFIX> "<title>" -b "<problem and impact>"` (whereas
+  newly discovered child prerequisite tasks during orchestrator milestone
+  verification are wired into the coordinating parent task via `--depends` and
+  reset from `WIP` to `NEXT` so the parent returns to a blocked state).
 - Intermediate `WIP` progress persistence: When pausing or ending a session
-  while a multi-step `WIP` task remains incomplete, persist progress via
+  while a multi-step `WIP` task remains incomplete (and not returned to a
+  blocked state), persist progress via
   `{{cmd:todo}} --status <ID> WIP -m "<progress>"` — and when task details
   changed, read `{{cmd:todo}} <ID>` and update the body via
   `{{cmd:todo}} --edit <ID> -b ...` or `{{cmd:todo}} --append <ID> -b ...`

@@ -1,4 +1,6 @@
-### 🎯 [NEXT] L39: Align orchestrator milestone acceptance, work hygiene, and non-code orchestrator defaults
+### 🔎 [REVIEW] L39: Align orchestrator milestone acceptance, work hygiene, and non-code orchestrator defaults
+
+> - **Note:** Aligned orchestrator milestone acceptance, work hygiene loading, and non-code orchestrator defaults
 
 - Update `agents/collab/multi-repo.md`:
   - Under `Orchestrator parent tracking & one-way dependency boundaries`, clarify that when an existing parent or downstream task in the coordinating repository already carries the cross-repository dependency chain and no separate orchestrator-level integration or documentation action is needed, avoid creating a redundant intermediate wrapper task.

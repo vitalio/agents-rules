@@ -33,9 +33,8 @@ if role=work|law
     else if vcs_mode=push
         rule adapters/todo-md/work-push
 
-if role=work
+if role=work|plan|design|review|law
     rule adapters/todo-md/hygiene
 
 if role=plan|design|review|law
-    rule adapters/todo-md/hygiene
     rule adapters/todo-md/backlog

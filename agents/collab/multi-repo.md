@@ -1,4 +1,4 @@
-# Description: Cross-repository discovery, task decomposition, ADR and mutation boundaries, child backlog commits, and one-way dependency rules
+# Description: Cross-repository discovery, task decomposition, ADR and mutation boundaries, child backlog commits, one-way dependencies, and milestone acceptance
 - Two-phase child-repository discovery: When a target or child repository's
   file tree is not yet present in session context, never guess internal file or
   rule paths — inspect the child repository's file tree, `<repo_dir>/AGENTS.md`,
@@ -18,7 +18,11 @@
 - Orchestrator parent tracking & one-way dependency boundaries: When an
   initiative spans multiple repositories, record a parent task in the
   coordinating repository's backlog that links target child tasks and tracks
-  overall integration and sequencing. Keep cross-repository dependency edges
+  overall integration and sequencing — avoiding a redundant intermediate
+  wrapper task when an existing parent or downstream task in the coordinating
+  repository already carries the cross-repository dependency chain and no
+  separate orchestrator-level integration or documentation action is needed.
+  Keep cross-repository dependency edges
   confined to the coordinating repository (standalone child repositories must
   remain self-contained without dependency references to sibling or parent
   repositories), and keep intra-project dependency chains inside the child
@@ -33,4 +37,15 @@
   work-tree status across all orchestrated repositories before ending the
   session. Complete and verify prerequisite child repository tasks before
   advancing or closing dependent downstream tasks or the coordinating parent
-  task.
+  task: once prerequisite child repository tasks reach `DONE` (each having
+  already passed its owning repository's pre-push review and release gate),
+  executing the unblocked coordinating parent task verifies cross-repository
+  integration (refreshing local package caches or command trust state when
+  affected, running backlog checks, and syncing coordinating docs/ADRs); if
+  integration verification uncovers a child-repository defect, record a
+  follow-up task in the owning child repository's backlog, wire it into the
+  parent task's dependencies so the parent returns to a blocked state, and
+  commit (and push when a remote is configured) the child and coordinating
+  backlogs rather than mutating child files directly; otherwise archive the
+  coordinating parent task directly to `DONE` (`done_target=DONE`) without a
+  second `REVIEW` stage.
