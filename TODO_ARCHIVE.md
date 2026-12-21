@@ -1,3 +1,17 @@
+### ✅ [DONE] L39: Align orchestrator milestone acceptance, work hygiene, and non-code orchestrator defaults
+
+> - **Note:** 2026-12-21, verified: orchestrator milestone acceptance, work hygiene loading across todo-md bundles, and non-code orchestrator defaults pass CI and cross-role checks
+
+- Update `agents/collab/multi-repo.md`:
+  - Under `Orchestrator parent tracking & one-way dependency boundaries`, clarify that when an existing parent or downstream task in the coordinating repository already carries the cross-repository dependency chain and no separate orchestrator-level integration or documentation action is needed, avoid creating a redundant intermediate wrapper task.
+  - Under `Child-repository backlog commits, workspace status audit & execution order`, specify orchestrator parent-milestone acceptance and closure: once prerequisite child repository tasks reach `DONE` (each having already passed its owning repository's pre-push review and release gate), executing the unblocked coordinating parent task verifies cross-repository integration (refreshing local package caches or command trust state when affected, running backlog checks, and syncing coordinating docs/ADRs); if integration verification uncovers a child-repository defect, record a follow-up task in the owning child repository's backlog, wire it into the parent task's dependencies so the parent returns to a blocked state, and commit/push child and coordinating backlogs rather than mutating child files directly; otherwise archive the coordinating parent task directly to `DONE` (`done_target=DONE`) without a second `REVIEW` stage.
+- Update `agents/adapters/todo-md.bundle` (and consolidate the separate `if role=work` and `if role=plan|design|review|law` `hygiene` guards in `agents/adapters/todo-md-lite.bundle`) so `rule adapters/todo-md/hygiene` loads under `if role=work|plan|design|review|law`, ensuring `role=work` sessions follow readiness, dependency wiring, and `{{cmd:todo}} --check` validation when recording out-of-scope or child-backlog tasks, and align `agents/adapters/todo-md/work.md` so recording unrelated out-of-scope findings as unlinked `NEW` tasks does not conflict with wiring newly discovered child prerequisite tasks via `--depends` during orchestrator milestone verification.
+- Update `agents/bootstrap/scaffold.md` and `README.md` (`Usage in .context.bundle`) to document the standard bundle composition for pure multi-repository orchestrator repositories without in-repo application code or release tags (`bundle vitalio/agents-rules:core code=0`, `bundle vitalio/agents-rules:orchestrator`, and `bundle vitalio/agents-rules:adapters/todo-md done_target=DONE`, alongside `collab/commits`, `collab/docs`, `file AGENTS.md`, `cmd todo --projects`, and `cmd git status -sb` in the `README.md` example).
+- Keep all `agents/**/*.md` lines `<= 80` columns with `# Description:` headers and zero decorative `**` outside code spans; verify via the CI catalog check in `.github/workflows/ci.yml`, `context --list`, and `todo --check`.
+- Bump: `MINOR`
+
+---
+
 ### ✅ [DONE] L37: Route L* tasks through plan, law, and pre-push REVIEW handoff bricks
 
 > - **Note:** 2026-12-21, Verified L* plan/law/review role routing, configurable work/law handoff bricks, backlog closure split, and README sync
@@ -322,15 +336,7 @@
 
 ---
 
-### ✅ [DONE] L19: Bound test failure diagnostics against full-file container dumps in core/testing.md and lang/python/unittest.md
-
-> - **Note:** 2026-11-26, Bounded test failure diagnostics in agents/core/testing.md and agents/lang/python/unittest.md
-
-- Update `agents/core/testing.md` to forbid passing entire multi-kilobyte source files or large buffers as substring-assertion containers so failed assertions never dump whole files to the terminal; assert match counts or slice the target function/section instead.
-- Update `agents/lang/python/unittest.md` to override `unittest.case.safe_repr` with `short=True` by default in `tests/helpers.py` (preventing `assertIn`/`assertNotIn` from printing untruncated `repr()` of large containers) and prefer `self.assertEqual(src.count(needle), 1)` or section slices over `assertIn` on full file text.
-
----
-
+- ✅ [DONE] L19: Bound test failure diagnostics against full-file container dumps in core/testing.md and lang/python/unittest.md — *2026-11-26, Bounded test failure diagnostics in agents/core/testing.md and agents/lang/python/unittest.md*
 - ✅ [DONE] L18: Refine agents/cli/help.md with grouped subcommands, {prog}-free command rows, and left-column width budget — *2026-11-26, Refined CLI -h/--help layout, grouped commands, and left-column width budget in agents/cli/help.md*
 - ✅ [DONE] L17: Consolidate role rules, fold coding into core, reorganize language/interface bundles, and sync workspace .context.bundle files — *2026-11-26*
 - ✅ [DONE] L16: Bound worker pre-step prose and internal reasoning against self-priming analysis dumps and mental simulation — *2026-11-26, Decouple software-engineering terms from role/work.md and deduplicate pre-commit diff-audit timing across layers.*
