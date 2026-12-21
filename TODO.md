@@ -1,0 +1,10 @@
+### 🎯 [NEXT] L40: Add post-push GitHub Actions CI and release verification rules
+
+- Update `agents/release/github-ci.md`:
+  - Allow single-runner or OS-matrix `test` jobs (such as `[ubuntu-latest, macos-latest]`) in `.github/workflows/ci.yml` rather than wording the `test` runner strictly as `ubuntu-latest`-only.
+  - Add a `Post-push CI & release verification` bullet: after pushing commits or an annotated `vX.Y.Z` release tag to a GitHub remote in a repository with `.github/workflows/` (when `gh` CLI is available and authenticated), verify that the triggered GitHub Actions run completes green (`gh run watch --exit-status` or `gh run list` / `gh run view`), and on `vX.Y.Z` tag pushes verify that the `release` job published the `vX.Y.Z` GitHub Release (`gh release view vX.Y.Z`). If remote CI fails or skips release publication, inspect the failed job logs and fix or record a blocking `B*` task rather than treating a fire-and-forget `git push` as verified delivery.
+- Update `agents/adapters/todo-md/work-push.md` and `agents/adapters/todo-md/review-push.md`:
+  - Require `vcs_mode=push` handoffs in repositories with `.github/workflows/` (especially when pushing an annotated `vX.Y.Z` release tag on transition to `DONE` under active `release` rules) to verify post-push remote CI completion and GitHub Release publication via `gh` when available before concluding the session, reporting or recording any remote CI failure immediately.
+- Keep `agents/core/start.md` tool-agnostic (free of `gh` or provider-specific CLI names): clarify under `Start priority & instruction self-audit` that a failing or active external build/CI pipeline surfaced in session context or status checks takes precedence over starting a new task — warn or ask the user what to do first.
+- Keep all `agents/**/*.md` lines `<= 80` columns with `# Description:` headers and zero decorative `**` outside code spans; verify via the CI catalog check in `.github/workflows/ci.yml`, `context --list`, and `todo --check`.
+- Bump: `MINOR`
