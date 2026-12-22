@@ -1,3 +1,21 @@
+### ✅ [DONE] L41: Forbid hardcoded target versions in tasks and keep task specs orthogonal to VCS handoff bricks
+
+> - **Depends on:** `L40`
+> - **Note:** 2026-12-22, Verified L41: SSOT forbids precomputed target release versions, todo-md/hygiene enforces handoff-orthogonal task specs, and release/semver stays strictly within SemVer delta
+
+- Update `agents/core/ssot.md`:
+  - Extend `Single source of truth & DRY` from `files, templates, or documentation` to `files, templates, plans, tasks, or documentation`, explicitly forbidding precomputing or hardcoding target release versions ahead of release while keeping `agents/core/ssot.md` free of tool, VCS, or SemVer-specific terms.
+- Update `agents/adapters/todo-md/hygiene.md`:
+  - Require task bodies and `Acceptance criteria` to stay scoped to target deliverable or rule changes and local verification checks inside `Workdir` (allowing declarative release-bump metadata when `release` rules apply, or cross-repository milestone checks when multi-repository orchestration rules apply, without leaking SemVer bump keywords into `hygiene.md`) — never embedding imperative VCS commit, version-bump or release-tagging, remote-push, post-push CI/release verification, or `REVIEW`/`DONE` disposition steps governed by `done_target`, `vcs_mode`, and active `release` rules, and keeping rendered rule prose free of internal `agents-rules` file globs (`work-*`, `review-*`, `release/*`).
+- Audit `agents/release/semver.md` against `agents/core/ssot.md`, `agents/core/diff-review.md`, and `agents/adapters/todo-md/*`:
+  - Keep `agents/release/semver.md` strictly focused on the SemVer delta (`VERSION` as canonical SemVer source, `PATCH` / `MINOR` / `MAJOR` and optional `PRE-RELEASE` bump notation ahead of release, and dynamic `VERSION` computation inside the guarded release-commit step so the annotated `vX.Y.Z` tag points to the release commit without an extra diff-review round-trip) — removing duplicated SSOT prose and stripping `todo-md`-specific status, handoff, and backlog-staging leaks (`transitions to DONE`, `working-tree handoffs`, `stage any in-repo task-backlog updates`).
+- Acceptance criteria:
+  - Update `# Description:` headers on line 1 where rule scope changed, keep all `agents/**/*.md` lines `2..N` `<= 80` columns, and keep zero decorative `**` outside code spans.
+  - The catalog validation script in `.github/workflows/ci.yml`, `context --list`, and `todo --check` pass with zero cross-layer duplication or boundary leaks.
+- Bump: `PATCH`
+
+---
+
 ### ✅ [DONE] L40: Add post-push GitHub Actions CI and release verification rules
 
 > - **Note:** 2026-12-22, Verified post-push CI/release verification rules, OS-matrix CI runner support, provider-agnostic todo-md push checks, and core start pipeline priority
@@ -327,18 +345,7 @@
 
 ---
 
-### ✅ [DONE] L21: Update adapters/todo-md for REVIEW status role mapping and todo --<cmd> CLI contract
-
-> - **Depends on:** `L20`
-> - **Note:** 2026-11-28
-
-- Bump: `MINOR`
-- In `agents/adapters/todo-md.bundle`, map `else if todo_md.status=REVIEW` to `let role=review` so `todo REVIEW -B | context | run` and `todo <ID> -B | context | run` on `🔎 [REVIEW]` tasks automatically activate `role=review`.
-- In `agents/adapters/todo-md/work.md` and `agents/adapters/todo-md/backlog.md`, update all `todo` command references to the `--<cmd>` contract (`todo --status <ID> WIP`, `todo --done <ID>`, `todo --add <PREFIX> "<title>" ...`, `todo --edit <ID> ...`, `todo --promote <ID>`, `todo --check`) and document the `WIP -> REVIEW -> DONE` handoff (`role=work` runs `todo --done <ID>` to transition code tasks to `🔎 [REVIEW]`; `role=review` runs `todo --done <ID>` or `todo --done REVIEW` to archive verified tasks as `✅ [DONE]`, or `todo --promote <ID>` + `todo --append <ID>` when returning findings).
-- Update `README.md` examples if needed and verify CI validation passes.
-
----
-
+- ✅ [DONE] L21: Update adapters/todo-md for REVIEW status role mapping and todo --<cmd> CLI contract — *2026-11-28* · depends: `L20`
 - ✅ [DONE] L20: Add agents/cli/lifecycle.md standardizing --update [--check | --force], --uninstall [--purge], and install.sh — *2026-11-28*
 - ✅ [DONE] L19: Bound test failure diagnostics against full-file container dumps in core/testing.md and lang/python/unittest.md — *2026-11-26, Bounded test failure diagnostics in agents/core/testing.md and agents/lang/python/unittest.md*
 - ✅ [DONE] L18: Refine agents/cli/help.md with grouped subcommands, {prog}-free command rows, and left-column width budget — *2026-11-26, Refined CLI -h/--help layout, grouped commands, and left-column width budget in agents/cli/help.md*
