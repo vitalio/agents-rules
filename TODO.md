@@ -1,6 +1,7 @@
-### 🎯 [NEXT] L41: Forbid hardcoded target versions in tasks and keep task specs orthogonal to VCS handoff bricks
+### 🔎 [REVIEW] L41: Forbid hardcoded target versions in tasks and keep task specs orthogonal to VCS handoff bricks
 
 > - **Depends on:** `L40`
+> - **Note:** Extended core/ssot against precomputed target versions, kept todo-md task specs handoff-orthogonal in hygiene, and stripped SSOT/todo-md leaks from release/semver
 
 - Update `agents/core/ssot.md`:
   - Extend `Single source of truth & DRY` from `files, templates, or documentation` to `files, templates, plans, tasks, or documentation`, explicitly forbidding precomputing or hardcoding target release versions ahead of release while keeping `agents/core/ssot.md` free of tool, VCS, or SemVer-specific terms.

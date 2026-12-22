@@ -1,4 +1,4 @@
-# Description: Semantic Versioning and release tagging rules (PATCH / MINOR / MAJOR) with VERSION as single source of truth
+# Description: Semantic Versioning rules (canonical VERSION source, PATCH / MINOR / MAJOR / PRE-RELEASE bump notation, and dynamic release-commit versioning)
 - Versioning & releases (SemVer):
   - `PATCH` (`X.Y.Z+1`) — bugfixes, wording or formatting tweaks, rule
     refinements, and documentation updates.
@@ -9,14 +9,9 @@
     `N=1`) — optional identifier for experimental or staged builds when
     explicitly requested; attach it to the upcoming target version `X.Y.Z` and
     strip it without re-bumping `X.Y.Z` upon final release.
-  - Keep `VERSION` as the single source of truth for the version string. In
-    tasks, plans, and backlog items ahead of execution, specify only the bump
-    level (`PATCH`, `MINOR`, or `MAJOR`) rather than a concrete target version,
-    and compute the next version dynamically from `VERSION` at release time.
-  - On release/publish commits (when a task transitions to `DONE` and is
-    published, rather than on local pre-review commits or working-tree
-    handoffs), bump `VERSION` dynamically and stage any in-repo task-backlog
-    updates inside the guarded commit step immediately before the final
-    verification checks, commit, and `vX.Y.Z` release tag (this dynamic
-    `VERSION` bump does not require an extra diff-review round-trip) so the
-    release tag points to the release commit.
+- Canonical `VERSION` & release-commit bump: Store the canonical SemVer string
+  in `VERSION`. Ahead of release, specify only the bump notation (`PATCH`,
+  `MINOR`, or `MAJOR`, with optional `PRE-RELEASE`), and compute the next
+  `VERSION` dynamically inside the guarded release-commit step (without an
+  extra diff-review round-trip) so the annotated `vX.Y.Z` tag points to the
+  release commit.
