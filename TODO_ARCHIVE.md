@@ -1,3 +1,25 @@
+### ✅ [DONE] L42: Remove synchronous post-push CI and release verification rules
+
+> - **Depends on:** `L40`, `L41`
+> - **Note:** 2026-12-22, Verified removal of synchronous post-push CI and release verification rules across release/github-ci and adapters/todo-md; CI catalog validation, context --list, and todo --check pass
+
+- Update `agents/release/github-ci.md`:
+  - Remove the `Post-push CI & release verification` bullet completely (do not replace `gh run watch` with custom polling loops, `gh run list`, or post-push `gh release view` checks — pre-push local verification checks gate commits and tags before pushing, while remote CI and release workflows run asynchronously after push).
+  - Remove `and post-push remote CI/release verification (gh)` from `# Description:` on line 1 while preserving the `.github/workflows/ci.yml` verification gate (including single-runner or OS-matrix `test` jobs and `VERSION` tag parity) and the tag-triggered GitHub Release job invariants.
+- Update `agents/adapters/todo-md/review-push.md` and `agents/adapters/todo-md/work-push.md`:
+  - Remove all post-push remote CI and release verification clauses (and coupled post-push failure remediation or follow-up task instructions) from both rule bodies and `# Description:` headers so `vcs_mode=push` handoffs conclude push delivery asynchronously once local verification checks and the remote push (including any annotated `vX.Y.Z` release tag push) succeed.
+- Update `agents/adapters/todo-md/hygiene.md`:
+  - Remove `post-push CI/release verification,` from the list of workflow handoff steps in `Task specification scope & handoff orthogonality`.
+- Keep external CI failure handling strictly asynchronous in `agents/core/start.md`:
+  - Preserve `Start priority & instruction self-audit` priority for active or unrelated failing external build/CI pipelines surfaced at the start of a later session while keeping `agents/core/` free of provider-specific CLI names.
+- Acceptance criteria:
+  - Audit `agents/**/*.md`, `agents/**/*.bundle` (`context --list`), `AGENTS.md`, `README.md`, and `.github/workflows/ci.yml` so zero stale references to synchronous post-push CI or release watching (`gh run watch`, post-push `gh release view`, `gh run list --commit`, or `Post-push CI & release verification`) remain in active rules, bundles, tests, or documentation.
+  - Keep `# Description:` headers on line 1 accurate across modified rules, keep all `agents/**/*.md` lines `2..N` `<= 80` columns, and keep zero decorative `**` outside code spans.
+  - The catalog validation script in `.github/workflows/ci.yml`, `context --list`, and `todo --check` pass with zero cross-layer duplication or boundary leaks.
+- Bump: `PATCH`
+
+---
+
 ### ✅ [DONE] L41: Forbid hardcoded target versions in tasks and keep task specs orthogonal to VCS handoff bricks
 
 > - **Depends on:** `L40`
@@ -334,17 +356,7 @@
 
 ---
 
-### ✅ [DONE] L22: Restrict AGENTS.md to implemented architecture and concise delta invariants in role/design.md and collab/docs.md
-
-> - **Note:** 2026-11-28, v0.24.1
-
-- Bump: `PATCH`
-- Refine `agents/role/design.md` and `agents/collab/docs.md` so `AGENTS.md` across repositories stays a concise guide to current implemented architecture rather than a dump of unimplemented design specs or private helpers:
-  - `agents/role/design.md`: specify that `role=design` records target feature specifications, acceptance criteria, and module-level requirements in downstream `F*` task bodies in `TODO.md` (and multi-component rationale or protocol trade-offs in `docs/adr/NNNN-<slug>.md`), never writing unimplemented feature descriptions into `AGENTS.md` ahead of `role=work` implementation (update `AGENTS.md` in `role=design` only for permanent architectural boundaries or negative constraints that hold immediately).
-  - `agents/collab/docs.md`: reinforce that `AGENTS.md` must stay a concise delta guide covering current implemented module boundaries (~1-3 lines per module), cross-file invariants, and negative constraints, without private helper inventories, CLI `-h`/`--help` or `README.md` duplication, or unimplemented backlog feature specs.
-
----
-
+- ✅ [DONE] L22: Restrict AGENTS.md to implemented architecture and concise delta invariants in role/design.md and collab/docs.md — *2026-11-28, v0.24.1*
 - ✅ [DONE] L21: Update adapters/todo-md for REVIEW status role mapping and todo --<cmd> CLI contract — *2026-11-28* · depends: `L20`
 - ✅ [DONE] L20: Add agents/cli/lifecycle.md standardizing --update [--check | --force], --uninstall [--purge], and install.sh — *2026-11-28*
 - ✅ [DONE] L19: Bound test failure diagnostics against full-file container dumps in core/testing.md and lang/python/unittest.md — *2026-11-26, Bounded test failure diagnostics in agents/core/testing.md and agents/lang/python/unittest.md*
