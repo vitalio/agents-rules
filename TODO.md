@@ -1,6 +1,7 @@
-### 🎯 [NEXT] L42: Remove synchronous post-push CI and release verification rules
+### 🔎 [REVIEW] L42: Remove synchronous post-push CI and release verification rules
 
 > - **Depends on:** `L40`, `L41`
+> - **Note:** Removed synchronous post-push CI and release verification rules from release/github-ci and adapters/todo-md while keeping start-of-session CI failure priority asynchronous
 
 - Update `agents/release/github-ci.md`:
   - Remove the `Post-push CI & release verification` bullet completely (do not replace `gh run watch` with custom polling loops, `gh run list`, or post-push `gh release view` checks — pre-push local verification checks gate commits and tags before pushing, while remote CI and release workflows run asynchronously after push).

@@ -10,9 +10,9 @@
   verification checks inside `Workdir` (allowing declarative release-bump
   metadata when `release` rules apply, or cross-repository milestone checks
   when multi-repository orchestration rules apply) — never embed imperative VCS
-  commit, version-bump or release-tagging, remote-push, post-push CI/release
-  verification, or `REVIEW`/`DONE` disposition steps governed by `done_target`,
-  `vcs_mode`, and active `release` rules.
+  commit, version-bump or release-tagging, remote-push, or `REVIEW`/`DONE`
+  disposition steps governed by `done_target`, `vcs_mode`, and active `release`
+  rules.
 - Backlog hygiene & validation: Wire task prerequisites via `--depends` when
   ordering work, close obsolete or duplicate tasks via
   `{{cmd:todo}} --cancel <ID> -m "<reason>"`, and run `{{cmd:todo}} --check`
