@@ -1,4 +1,6 @@
-### 🎯 [NEXT] L40: Add post-push GitHub Actions CI and release verification rules
+### 🔎 [REVIEW] L40: Add post-push GitHub Actions CI and release verification rules
+
+> - **Note:** Add post-push CI/release verification rules, OS-matrix CI runner support, provider-agnostic todo-md push checks, and core start pipeline priority
 
 - Update `agents/release/github-ci.md`:
   - Allow single-runner or OS-matrix `test` jobs (such as `[ubuntu-latest, macos-latest]`) in `.github/workflows/ci.yml` rather than wording the `test` runner strictly as `ubuntu-latest`-only.
