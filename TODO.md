@@ -1,11 +1,14 @@
-### ⚪ [NEW] L43: Make the release procedure explicit: bump source, mandatory release on pass, CI visibility
+### 🎯 [NEXT] L43: Make the release procedure explicit: bump source, mandatory release on pass, CI visibility
 
-DRAFT, scope to be agreed.
-
-Evidence: in one project the reviewed tasks that carried a `- Bump:` line were released with a `vX.Y.Z` tag, while reviewed tasks without that line (and every task of two newer projects) were archived with no `VERSION` bump and no tag. In another project CI stayed red for two days with nobody noticing, because the post-push CI check was removed.
-
-Proposed changes (rules only, `agents/release/semver.md`, `agents/adapters/todo-md/review-push.md`, `agents/adapters/todo-md/work-push.md`, `agents/adapters/todo-md/hygiene.md`):
-1. Define the declarative `- Bump: PATCH|MINOR|MAJOR` task line as the canonical bump source; planners add it to every F/B task of a project with active `release` rules that changes shipped deliverables.
-2. When the line is absent on a passed task that changed shipped deliverables, the reviewer derives the bump from the SemVer rules instead of skipping the release; tasks that change only backlog, ADRs or tests need no release.
-3. State the release as mandatory (not optional) on pass under `vcs_mode=push`, and say the reviewer reports explicitly when no release was cut and why.
-4. Decide whether the reviewer reads the CI state of the latest pushed commit (read-only) before releasing and reports a red state without blocking.
+- Bump: `PATCH`
+- Affected files: `agents/release/semver.md`, `agents/adapters/todo-md/review-push.md`, `agents/adapters/todo-md/work-push.md`, `agents/adapters/todo-md/hygiene.md`, and the rule catalog checks of this repository if they list these rules.
+- Problem: under `vcs_mode=push` the release (dynamic `VERSION` bump, single-file artifact rebuild, annotated `vX.Y.Z` tag) is described only as something to include "when a task transitions to DONE under active release rules". The bump kind comes from a declarative `- Bump:` task line that no rule defines or requires. Reviewers that read the rules loosely archive passed tasks without any release: projects whose tasks lack the line have gone many reviews, or their whole history, without a tag.
+- Change (rules only, imperative wording that leaves no room for a silent skip):
+  1. Define the `- Bump: PATCH|MINOR|MAJOR` task line as the canonical bump source (declarative metadata, never a concrete version). Planners add it to every `F`/`B` task of a project with active `release` rules that changes shipped deliverables.
+  2. When a task passes review (or is completed by a work session with `done_target=DONE`) and changed shipped deliverables, the release is mandatory: bump `VERSION`, rebuild the configured artifact, commit, create the annotated tag and push them together. If the `- Bump:` line is absent, derive the bump kind from the SemVer rules rather than skipping the release.
+  3. Tasks that change only backlog files, ADRs, tests or other non-shipped files need no release.
+  4. When no release is cut for a passed task, state the reason in the final summary and in the task note.
+- Out of scope: no CI-state check is added to review or work handoffs; the reviewer's own verification run is the gate before a release.
+- Acceptance criteria:
+  - The four rule files state points 1-4 without conflicting wording; `semver.md` remains the only place defining bump kinds.
+  - The repository's own verification checks (including the 80-column and rule catalog checks) pass.
