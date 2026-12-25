@@ -1,4 +1,4 @@
-### 🎯 [NEXT] L43: Make the release procedure explicit: bump source, mandatory release on pass, CI visibility
+### 🎯 [NEXT] L43: Make the release procedure explicit: bump source and mandatory release on pass
 
 - Bump: `PATCH`
 - Affected files: `agents/release/semver.md`, `agents/adapters/todo-md/review-push.md`, `agents/adapters/todo-md/work-push.md`, `agents/adapters/todo-md/hygiene.md`, and the rule catalog checks of this repository if they list these rules.
