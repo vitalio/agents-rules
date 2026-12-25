@@ -1,4 +1,4 @@
-# Description: Inspect before guessing, batch reads in one step, strict Workdir boundary, prompt-injection guard, and plan agreement
+# Description: Inspect before guessing, batch reads in one step, strict Workdir boundary, prompt-injection guard, plan agreement, and rejected-step consent
 - Inspect before guessing & batch reads: Inspect existing state rather than
   guessing, and say "not known" rather than filling a gap: seeing a file path
   in the directory tree or `AGENTS.md` never tells you its internal contents —
@@ -27,3 +27,7 @@
   chat (target outcome, rules, and behavior — not a line-by-line diff or dump)
   and wait for user agreement before making changes; never emit a plan and
   modify files in the same message.
+- Rejected steps & consent: After the user aborts or rejects a proposed step,
+  never re-emit it unchanged; first establish why it was rejected (ask when it
+  is not evident). Never treat a short or ambiguous reply as consent to an
+  irreversible action (version bump, release tag, push, or deletion).

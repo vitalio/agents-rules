@@ -5,9 +5,11 @@
   `{{done_target:REVIEW}}` is `DONE`) and commit the target deliverable or rule
   files (staging modified `TODO.md` / `TODO_ARCHIVE.md` files only when
   `TODO.md` resides inside `Workdir`). When `release` rules are active and the
-  task transitions to `DONE`, the release is mandatory for shipped changes
-  (per the mandatory release on pass rule): include the dynamic `VERSION`
-  bump and any configured single-file artifact rebuild in that release commit
-  and create the annotated `vX.Y.Z` release tag on it. Push commits (and any
-  `vX.Y.Z` release tag) to remote. When no release is cut, state the reason in
+  status after the `{{cmd:todo}} --done` call is `DONE`, the release is
+  mandatory for shipped changes (per the mandatory release on pass rule):
+  include the dynamic `VERSION` bump and any configured single-file artifact
+  rebuild in that release commit and create the annotated `vX.Y.Z` release tag
+  on it. When the status is `REVIEW`, cut no release (the reviewer releases on
+  pass). Push commits (and any `vX.Y.Z` release tag) to remote. When no
+  release is cut, state the reason (such as "release deferred to review") in
   the task note and the final summary.

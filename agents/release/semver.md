@@ -19,10 +19,12 @@
   changes shipped deliverables as a declarative `- Bump: PATCH|MINOR|MAJOR`
   task line (never a concrete version); when the line is absent, derive the
   kind from the bump definitions above instead of skipping the release.
-- Mandatory release on pass: When a task changing shipped deliverables is
-  accepted as done (passes review or is completed directly), the publishing
-  handoff must cut the release: bump `VERSION`, rebuild any configured
-  artifact, commit, create the annotated tag, and push them together.
-  Handoffs that neither tag nor push cut no release, and tasks changing only
-  backlog files, ADRs, tests, or other non-shipped files need none. Whenever a
-  passed task gets no release, state the reason in the final summary.
+- Mandatory release on pass: When a task changing shipped deliverables
+  reaches its final done state (a review pass, or direct completion without a
+  review handoff), that handoff must cut the release: bump `VERSION`, rebuild
+  any configured artifact, commit, create the annotated tag, and push them
+  together. Only the handoff that sets the final done state releases: a
+  session that leaves the task awaiting review never does, and handoffs that
+  neither tag nor push cut no release. Tasks changing only backlog files,
+  ADRs, tests, or other non-shipped files need none. Whenever a passed task
+  gets no release, state the reason in the final summary.

@@ -1,4 +1,4 @@
-# Description: Two-step self-reviewed diff before commit, explicit pre-commit diff audit, and fail-fast guarded commit steps
+# Description: Two-step self-reviewed diff before commit, explicit pre-commit diff audit, and fail-fast guarded commit and closure steps
 - Self-reviewed diff before commit: An edit step never commits — it applies
   changes, runs project verification checks inside the same step, and prints
   the working status and full diff.
@@ -25,4 +25,9 @@
   files (only task-backlog closure, dynamic release-version bumps, and any
   configured single-file artifact rebuild are permitted). Enable fail-fast mode
   and re-run project verification checks immediately before the commit or
-  closure command so any failure aborts execution before committing.
+  closure command so any failure aborts execution before committing. Before a
+  closure step, name the active handoff rule and perform only the publishing
+  actions it permits; run irreversible actions (version bump, tag, push) only
+  after verifying the state produced by the preceding closure command (such as
+  the resulting task status), aborting before them when it does not permit
+  the action.
