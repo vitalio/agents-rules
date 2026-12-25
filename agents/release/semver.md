@@ -1,4 +1,4 @@
-# Description: Semantic Versioning rules (canonical VERSION source, PATCH / MINOR / MAJOR / PRE-RELEASE bump notation, and dynamic release-commit versioning)
+# Description: Semantic Versioning rules (canonical VERSION source, PATCH / MINOR / MAJOR / PRE-RELEASE bump notation, dynamic release-commit versioning, `- Bump:` task line, and mandatory release on pass)
 - Versioning & releases (SemVer):
   - `PATCH` (`X.Y.Z+1`) — bugfixes, wording or formatting tweaks, rule
     refinements, and documentation updates.
@@ -15,3 +15,14 @@
   `VERSION` dynamically inside the guarded release-commit step (without an
   extra diff-review round-trip) so the annotated `vX.Y.Z` tag points to the
   release commit.
+- Bump source (`- Bump:` task line): Record the bump kind of every task that
+  changes shipped deliverables as a declarative `- Bump: PATCH|MINOR|MAJOR`
+  task line (never a concrete version); when the line is absent, derive the
+  kind from the bump definitions above instead of skipping the release.
+- Mandatory release on pass: When a task changing shipped deliverables is
+  accepted as done (passes review or is completed directly), the publishing
+  handoff must cut the release: bump `VERSION`, rebuild any configured
+  artifact, commit, create the annotated tag, and push them together.
+  Handoffs that neither tag nor push cut no release, and tasks changing only
+  backlog files, ADRs, tests, or other non-shipped files need none. Whenever a
+  passed task gets no release, state the reason in the final summary.

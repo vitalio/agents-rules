@@ -1,4 +1,4 @@
-# Description: todo-md backlog readiness, handoff-orthogonal task scope, and hygiene rules across single-role and multi-role workflows
+# Description: todo-md backlog readiness, handoff-orthogonal task scope, release bump line, and hygiene rules across single-role and multi-role workflows
 - Backlog readiness (`NEW` vs `NEXT`): Never ask the user to choose between
   `NEW` and `NEXT`. Create or update tasks via `{{cmd:todo}} --add` and
   `{{cmd:todo}} --edit`, keeping unscoped ideas, drafts, or multi-step roots
@@ -13,6 +13,9 @@
   commit, version-bump or release-tagging, remote-push, or `REVIEW`/`DONE`
   disposition steps governed by `done_target`, `vcs_mode`, and active `release`
   rules.
+- Release bump line: When `release` rules are active, add the declarative
+  `- Bump: PATCH|MINOR|MAJOR` line to every `F`/`B` task that changes shipped
+  deliverables.
 - Backlog hygiene & validation: Wire task prerequisites via `--depends` when
   ordering work, close obsolete or duplicate tasks via
   `{{cmd:todo}} --cancel <ID> -m "<reason>"`, and run `{{cmd:todo}} --check`
