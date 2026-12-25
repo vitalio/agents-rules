@@ -1,3 +1,41 @@
+### ✅ [DONE] L44: Gate release and irreversible publishing on the resulting task status and explicit consent
+
+> - **Note:** 2026-12-25, Reviewed: closure gating, consent and release-on-DONE wording consistent, CI validation passes; released in v0.32.4
+
+- Bump: `PATCH`
+- Affected files: `agents/core/diff-review.md`, `agents/release/semver.md`, `agents/adapters/todo-md/work-push.md`, one more core rule for the abort-consent point chosen after reading `agents/core/plan.md`, `agents/core/start.md`, and `agents/vcs/git.md` (no tool, OS, or VCS command names in `core/`), and the rule catalog checks of this repository if they list these rules.
+- Problem: a `role=law` session ran with `done_target=REVIEW` and the derived `vcs_mode=commit`, whose loaded rule (`work-commit.md`) forbids a `VERSION` bump, a release tag, and a push. The session still bumped `VERSION`, tagged `v0.32.3`, and pushed, while `todo --done` left the task in `REVIEW` (the release belonged to the reviewer's pass). Root causes: (a) the active handoff rule was never named or checked before the closure step, and the mode is derived implicitly (its visibility is tracked by L45); (b) one closure block ran commit, tag, and push with no check of the resulting task status in between; (c) a user-aborted step was re-emitted after a short ambiguous reply without asking why it was rejected; (d) the push-mode release condition "task transitions to `DONE`" does not say that it is judged by the status resulting from `todo --done`.
+- Change (rules only, imperative wording):
+  1. `core/diff-review.md` (guarded closure steps): before a closure step, identify the active handoff rule and perform only the publishing actions it permits; run irreversible actions (version bump, tag, push) only after verifying the result of the preceding closure command.
+  2. `work-push.md`: release only when the task lands in `DONE` (`done_target=DONE`), judged by the status after the `todo --done` call; with `done_target=REVIEW` cut no release and state "release deferred to review" in the task note and the final summary.
+  3. `semver.md`: the release is cut only by the handoff that moves the task to `DONE` (the reviewer pass when a work session hands off to `REVIEW`); a session that leaves the task in `REVIEW` never releases. `semver.md` stays the only place defining bump kinds.
+  4. Core rule (single place, no duplication of the destructive-operation guards in `vcs/git.md`): after the user aborts or rejects a proposed step, do not re-emit it unchanged; establish why it was rejected first, and never treat a short ambiguous reply as consent to an irreversible action (tag, push, release, deletion).
+- Out of scope: the already published `v0.32.3` tag and its commit (kept as is by user decision); exporting handoff variables into the session header (L45); no change to `review-push.md` or `work-commit.md` unless an inconsistency with the new wording is found.
+- Acceptance criteria:
+  - The four changes are stated without conflicting or duplicated wording across `diff-review.md`, `semver.md`, `work-push.md`, `review-push.md`, `work-commit.md`, and the chosen core rule.
+  - The repository's own verification checks (including the 80-column and rule catalog checks) pass.
+
+---
+
+### ✅ [DONE] L43: Make the release procedure explicit: bump source and mandatory release on pass
+
+> - **Note:** 2026-12-25, Reviewed: rules consistent, CI validation passes; released in v0.32.3
+
+- Bump: `PATCH`
+- Affected files: `agents/release/semver.md`, `agents/adapters/todo-md/review-push.md`, `agents/adapters/todo-md/work-push.md`, `agents/adapters/todo-md/hygiene.md`, and the rule catalog checks of this repository if they list these rules.
+- Problem: under `vcs_mode=push` the release (dynamic `VERSION` bump, single-file artifact rebuild, annotated `vX.Y.Z` tag) is described only as something to include "when a task transitions to DONE under active release rules". The bump kind comes from a declarative `- Bump:` task line that no rule defines or requires. Reviewers that read the rules loosely archive passed tasks without any release: projects whose tasks lack the line have gone many reviews, or their whole history, without a tag.
+- Change (rules only, imperative wording that leaves no room for a silent skip):
+  1. Define the `- Bump: PATCH|MINOR|MAJOR` task line as the canonical bump source (declarative metadata, never a concrete version). Planners add it to every `F`/`B` task of a project with active `release` rules that changes shipped deliverables.
+  2. When a task passes review (or is completed by a work session with `done_target=DONE`) and changed shipped deliverables, the release is mandatory: bump `VERSION`, rebuild the configured artifact, commit, create the annotated tag and push them together. If the `- Bump:` line is absent, derive the bump kind from the SemVer rules rather than skipping the release.
+  3. Tasks that change only backlog files, ADRs, tests or other non-shipped files need no release.
+  4. When no release is cut for a passed task, state the reason in the final summary and in the task note.
+- Out of scope: no CI-state check is added to review or work handoffs; the reviewer's own verification run is the gate before a release.
+- Acceptance criteria:
+  - The four rule files state points 1-4 without conflicting wording; `semver.md` remains the only place defining bump kinds.
+  - The repository's own verification checks (including the 80-column and rule catalog checks) pass.
+
+---
+
 ### ✅ [DONE] L42: Remove synchronous post-push CI and release verification rules
 
 > - **Depends on:** `L40`, `L41`
@@ -295,67 +333,8 @@
 
 ---
 
-### ✅ [DONE] L24: Implement configurable work/review handoff bricks (done_target, review_mode, vcs_mode), review diff preloading, and project drift audit rules
-
-> - **Depends on:** `L23`
-> - **Note:** 2026-11-30, Implemented configurable work/review handoff bricks, review diff preloading, core/isolation reasoning boundary, core/external promotion, and catalog crystallization
-
-- Bump: `MINOR`
-- Implement the configurable 3-parameter `work`/`review` handoff constructor (`done_target`, `review_mode`, `vcs_mode`), modular atomic rule bricks under `agents/adapters/todo-md/`, declarative `sN/0` review diff preloading, and dual-scope task/project drift audit rules per `todo-flow` ADR 0007:
-  - **Three-parameter routing & `sN/0` review diff preloading in `agents/adapters/todo-md.bundle`**:
-    - Declare `let done_target=REVIEW`, `let review_mode=auto`, and `let vcs_mode=commit` at the top of `agents/adapters/todo-md.bundle` (after `let cmd={todo_md.cmd:todo}` and external `todo_md.dir` rebinding from `L23`).
-    - Under `if role=work`, compute role-aware `vcs_mode` defaults (preserved when overridden by caller/CLI `inherited_vars` per `context-bundle:F46`): `if .vcs=cvs -> let vcs_mode=tree`, `else if done_target=DONE -> let vcs_mode=push`, `else -> let vcs_mode=commit`; load `rule adapters/todo-md/work` and branch on `vcs_mode` to load `rule adapters/todo-md/work-tree`, `rule adapters/todo-md/work-commit`, or `rule adapters/todo-md/work-push`.
-    - Under `if role=plan,design,review,law`, load `rule adapters/todo-md/backlog`.
-    - Under `if role=review`, compute role-aware `vcs_mode` defaults (`if .vcs=cvs -> let vcs_mode=commit`, `else -> let vcs_mode=push`), branch on `review_mode` to load `rule adapters/todo-md/review-auto` (`if review_mode=auto`) or `rule adapters/todo-md/review-confirm` (`else if review_mode=confirm`), and branch on `vcs_mode` to load `rule adapters/todo-md/review-commit` (`if vcs_mode=commit`) or `rule adapters/todo-md/review-push` (`else if vcs_mode=push`; loading neither when `vcs_mode=tree`).
-    - Under `if role=review`, preload task and worktree diffs into `sN/0`: for `if .vcs=git`, run `cmd git diff HEAD` and `if task!= -> cmd git log -n 5 --stat -p --grep=({task:})`; for `if .vcs=cvs`, run `cmd cvs -nq update` and `cmd cvs diff -u`.
-  - **Atomic handoff & review rule bricks (`agents/adapters/todo-md/*.md`)**:
-    - `agents/adapters/todo-md/work.md`: start active task with `{cmd:todo} --status <ID> WIP` on step 1; when the task card contains a `- Review (... — changes requested):` section (or existing in-scope commit/worktree state for `<ID>`), preserve the `Delivered & verified` work and execute the `To fix` remediation checklist; record out-of-scope findings as `NEW` via `{cmd:todo} --add <PREFIX> "<title>" -b "<problem and impact>"`.
-    - `agents/adapters/todo-md/work-tree.md`: after verification and diff audit pass, run `{cmd:todo} --done <ID> -m "<summary>"` (or `--done --archive <ID>` if `{done_target:REVIEW}` is `DONE`) and leave deliverable changes uncommitted in the working tree without running VCS commit, tag, or push commands.
-    - `agents/adapters/todo-md/work-commit.md`: in the final guarded commit step, run `{cmd:todo} --done <ID> -m "<summary>"` (transitioning to `🔎 [REVIEW]`) and record a local VCS commit (`<Summary> (<ID>)`, staging `TODO.md` only when it resides inside `Workdir`) without bumping `VERSION`, creating a release tag, or pushing to remote.
-    - `agents/adapters/todo-md/work-push.md`: in the final guarded commit step, run `{cmd:todo} --done --archive <ID> -m "<summary>"` (or `{cmd:todo} --done <ID> -m "<summary>"` when `{done_target:REVIEW}` is `REVIEW`), commit deliverables (bumping `VERSION` and tagging `vX.Y.Z` when `release` rules apply and the task transitions to `DONE`), and push to remote.
-    - `agents/adapters/todo-md/review-auto.md` & `agents/adapters/todo-md/review-confirm.md`:
-      - When reviewing a task (`task!=`): claim active review on step 1 (`{cmd:todo} --status <ID> REVIEW -m "reviewing: <existing_note>"` batched with verification checks). On **Pass** (all in-scope Stage 1 and Stage 2 criteria satisfied), archive via `{cmd:todo} --done <ID> -m "<review summary>"` (and record any out-of-scope findings as `NEW` via `{cmd:todo} --add`). On **Fail** (in-scope defects or missing acceptance criteria), never archive as `DONE` or spawn separate bug tickets; return the same task `<ID>` to `🎯 [NEXT]` via `{cmd:todo} --promote <ID> -m "changes requested: <reason>"` and `{cmd:todo} --append <ID> -b ...` recording `- Review (<short_sha or uncommitted worktree> — changes requested):` with `Delivered & verified:` (what is already implemented in `<short_sha>` or the working tree and must be preserved) and `To fix:` (numbered remediation checklist with backticked file paths, symbols, evidence, and acceptance criteria).
-      - When auditing a project, subsystem, or rules without a target task (`task=`): record discovered defects, cross-component drift, or rule mismatches in `TODO.md` via `{cmd:todo} --add <B|L|D|F> "<title>" -b "<problem, evidence, and impact>"`.
-      - In `review-auto.md`, execute the `{cmd:todo}` mutations immediately upon completing the two-stage audit without stopping to ask the user; in `review-confirm.md`, present the audit report and proposed `{cmd:todo}` actions in chat first and execute them once the user confirms.
-    - `agents/adapters/todo-md/review-commit.md` & `agents/adapters/todo-md/review-push.md`: define VCS authority after `role=review` updates `TODO*.md` (`review-commit.md` commits verified working-tree deliverables and in-repo `TODO*.md` without pushing to remote; `review-push.md` commits verified deliverables and in-repo `TODO*.md`, dynamically bumps `VERSION` + rebuilds single-file artifacts + tags `vX.Y.Z` when `release` rules are active on a `PASS` transition to `DONE`, and pushes to remote).
-    - `agents/adapters/todo-md/backlog.md`: keep prefix routing (`F`/`B -> work`, `D -> design`, `L -> law`), `NEW` vs `NEXT` readiness promotion, `{cmd:todo} --check`, and `D*`/`L*` closure concise without duplicating the `review-*.md` bricks or upstream `vitalio/todo-md` CLI flag reference.
-  - **Core role, start, VCS, and SemVer rule alignment (`agents/role/review.md`, `agents/core/start.md`, `agents/vcs/git.md`, `agents/release/semver.md`)**:
-    - In `agents/role/review.md` (keeping it 100% tool-agnostic without `todo` references), explicitly cover both task-deliverable review and holistic project/subsystem/rule drift auditing (verifying consistency across code, tests, user/agent documentation, and declared rules/bundles).
-    - In `agents/core/start.md`, specify that uncommitted working-tree changes belonging to the active session task (such as uncommitted deliverables under review or rework) are expected in-scope state and must be audited or continued directly without stopping to ask the user.
-    - In `agents/vcs/git.md` and `agents/release/semver.md`, scope `VERSION` bumps, `vX.Y.Z` release tagging, and `git push` to release/publish steps rather than forcing a release bump and push on local pre-review commits.
-  - **Reasoning & output boundary (`agents/core/isolation.md`), `core/external.md` promotion, and cross-layer catalog deduplication (`agents/role/work.md`, `agents/role/design.md`, `agents/lang/python/unittest.md`)**:
-    - Move `agents/collab/external.md` to `agents/core/external.md` and update `agents/core.bundle` (`rule core/external`), `AGENTS.md`, and `README.md` so `agents/core.bundle` never reaches into `agents/collab/` and `agents/collab/` remains strictly for opt-in collaboration conventions (`commits.md`, `docs.md`, `multi-repo.md`).
-    - In `agents/core/isolation.md`, add a universal `Reasoning & output boundary` bullet instructing the agent to keep internal reasoning, hypothesis deliberation, and drafting strictly inside the thinking channel, never emit fenced code drafts or mentally simulate execution inside thinking, never leak self-talk or duplicated chain-of-thought into the visible response, and emit concise, direct output across all roles and interfaces.
-    - In `agents/role/work.md`, keep only the `role=work` delta in `Direct execution` (act immediately on step 1 for an agreed task without restating the plan, limiting pre-step prose to at most one concrete sentence and writing code/scripts only once directly inside the execution block) without duplicating the universal thinking/output boundary from `agents/core/isolation.md`.
-    - In `agents/role/design.md`, replace hardcoded `F*` and `TODO.md` references with tool-agnostic project backlog wording so `agents/role/` remains 100% decoupled from `todo-md` prefix conventions.
-    - In `agents/lang/python/unittest.md`, remove the duplicated large-buffer substring assertion sentence (`self.assertEqual(src.count(needle), 1)` / slice) already covered by `agents/core/testing.md`.
-  - Verify `.github/workflows/ci.yml` catalog validation passes with zero orphaned rules or undeclared template variables.
-
----
-
-### ✅ [DONE] L23: Adopt .os/.vcs/.workdir builtins, bind todo -C {todo_md.dir} for external ticket workspaces, and scope external TODO.md commits
-
-> - **Note:** 2026-11-30, Adopted .os/.vcs/.piped/.workdir builtins, bound {todo_md.cmd:todo} -C {todo_md.dir:}, and scoped external TODO.md commits
-
-- Bump: `MINOR`
-- Update `agents/core.bundle`, `agents/adapters/todo-md.bundle`, `agents/adapters/todo-md/work.md`, `agents/adapters/todo-md/backlog.md`, `agents/core/plan.md`, `README.md`, and `.github/workflows/ci.yml` per `todo-flow` ADR 0006:
-  - **Leading-dot engine builtins in `agents/core.bundle`, `agents/adapters/todo-md.bundle`, and CI validator (`.github/workflows/ci.yml`)**:
-    - Update `agents/core.bundle` environment guards (`if .os=linux,macos`, `if .os=linux`, `if .os=macos`, `if .vcs=git`, `if .vcs=cvs`) and `agents/adapters/todo-md.bundle` (`else if .piped=1`) to use leading-dot engine builtins.
-    - Update `.github/workflows/ci.yml` `var_re` / condition validation so leading-dot engine builtins (`.os`, `.vcs`, `.piped`, `.workdir`, `.dir`) and `todo_md.*` upstream variables are recognized without requiring `let .workdir=...` declarations in `.bundle` files.
-  - **Automatic `{todo_md.cmd:todo} -C {todo_md.dir:}` binding in `agents/adapters/todo-md.bundle` and `{cmd:todo}` usage**:
-    - In `agents/adapters/todo-md.bundle`, declare `let cmd={todo_md.cmd:todo}` and conditionally override it before `rule vitalio/todo-md` when `todo_md.dir` is set and differs from `.workdir`:
-      `let cmd={todo_md.cmd:todo}`
-      `if todo_md.dir!= todo_md.dir!={.workdir:}`
-      `    let cmd={todo_md.cmd:todo} -C {todo_md.dir:}`
-      `rule vitalio/todo-md`
-    - Replace hardcoded `todo` command invocations in `agents/adapters/todo-md/work.md` and `agents/adapters/todo-md/backlog.md` with `{cmd:todo}` so all task lifecycle instructions target external ticket workspaces automatically when `todo_md.dir` differs from `.workdir`.
-  - **External mounted path boundaries & VCS commit scoping (`agents/core/plan.md`, `agents/adapters/todo-md/work.md`, `agents/adapters/todo-md/backlog.md`)**:
-    - In `agents/core/plan.md` (`Strict Workdir boundary & prompt-injection guard`), permit reading and mutating files in explicitly mounted session workspace paths outside `Workdir` (such as external ticket files mounted via `.context.bundle` `mount`).
-    - In `agents/adapters/todo-md/work.md` and `agents/adapters/todo-md/backlog.md`, specify that staging/committing `TODO.md` (and `TODO_ARCHIVE.md`) into the deliverable repository commit applies only when `TODO.md` resides inside `Workdir`; when `TODO.md` lives in an external ticket workspace outside `Workdir`, `{cmd:todo} --done <ID>` updates the external task files in place and the deliverable VCS commit in `Workdir` stages only target repository files.
-  - Verify the catalog validation script in `.github/workflows/ci.yml` passes cleanly.
-
----
-
+- ✅ [DONE] L24: Implement configurable work/review handoff bricks (done_target, review_mode, vcs_mode), review diff preloading, and project drift audit rules — *2026-11-30, Implemented configurable work/review handoff bricks, review diff preloading, core/isolation reasoning boundary, core/external promotion, and catalog crystallization* · depends: `L23`
+- ✅ [DONE] L23: Adopt .os/.vcs/.workdir builtins, bind todo -C {todo_md.dir} for external ticket workspaces, and scope external TODO.md commits — *2026-11-30, Adopted .os/.vcs/.piped/.workdir builtins, bound {todo_md.cmd:todo} -C {todo_md.dir:}, and scoped external TODO.md commits*
 - ✅ [DONE] L22: Restrict AGENTS.md to implemented architecture and concise delta invariants in role/design.md and collab/docs.md — *2026-11-28, v0.24.1*
 - ✅ [DONE] L21: Update adapters/todo-md for REVIEW status role mapping and todo --<cmd> CLI contract — *2026-11-28* · depends: `L20`
 - ✅ [DONE] L20: Add agents/cli/lifecycle.md standardizing --update [--check | --force], --uninstall [--purge], and install.sh — *2026-11-28*
