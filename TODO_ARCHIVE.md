@@ -1,3 +1,21 @@
+### ✅ [DONE] L45: Export handoff mode variables to the session header
+
+> - **Note:** 2026-12-25, Review passed: adapters export Done-Target, Vcs-Mode, Review-Mode; verified derived values for work/law/review, explicit overrides, empty for plan; README documents; CI checks pass
+
+- Bump: `PATCH`
+- Affected files: `agents/adapters/todo-md.bundle`, `agents/adapters/todo-md-lite.bundle`, `README.md` (variable and header reference), and the rule catalog checks of this repository if they list these bundles.
+- Problem: `done_target` and the derived `vcs_mode` (and `review_mode`) decide which handoff rule is loaded (commit, push, or tree; auto or confirm review) but are never exported, so the session header omits them. An agent has to infer the effective mode from the rule texts or guess it; a session acted against its own `vcs_mode=commit` handoff rule and asked the user for values the bundle already determines.
+- Change (bundles and docs only):
+  1. Export `done_target` and `vcs_mode` from both todo-md adapter bundles, after the point where `vcs_mode` is derived, so the session header shows `Done-Target` and `Vcs-Mode` with the effective values; export `review_mode` from `todo-md.bundle` when it applies to the active role.
+  2. Verify with `context` that the exported values are the derived ones (explicit parameter, default, and role/VCS-derived cases) and that nothing is exported when the variable is empty.
+  3. Document the new header lines in `README.md` next to the variable descriptions, without duplicating the derivation rules.
+- Out of scope: any change to the derivation logic itself or to the handoff rules.
+- Acceptance criteria:
+  - The session header of each adapter shows the effective handoff variables for `role=work|law|review` and `.vcs=git|cvs`.
+  - `README.md` documents the headers; the repository's own verification checks (including the 80-column and rule catalog checks) pass.
+
+---
+
 ### ✅ [DONE] L44: Gate release and irreversible publishing on the resulting task status and explicit consent
 
 > - **Note:** 2026-12-25, Reviewed: closure gating, consent and release-on-DONE wording consistent, CI validation passes; released in v0.32.4
@@ -321,18 +339,7 @@
 
 ---
 
-### ✅ [DONE] L25: Crystallize AGENTS.md delta and align design/release rule boundaries
-
-> - **Note:** 2026-11-30, crystallized AGENTS.md delta and aligned design/release rule boundaries
-
-- Remove duplicated `role/law.md` and `README.md` instructions from `AGENTS.md`.
-- Separate `role=law` release-bumping closure from `role=design`/`role=plan` backlog commits in `agents/adapters/todo-md/backlog.md`.
-- Expose `agents/lang/python/stdlib.md` to `role=design` in `agents/lang/python/python.bundle`.
-- Replace Python-specific `os.replace` with language-agnostic `atomic rename` in `agents/cli/lifecycle.md`.
-- Align single-file artifact rebuild allowance on dynamic `VERSION` bumps across `agents/core/diff-review.md` and `agents/adapters/todo-md/work-push.md`. (PATCH)
-
----
-
+- ✅ [DONE] L25: Crystallize AGENTS.md delta and align design/release rule boundaries — *2026-11-30, crystallized AGENTS.md delta and aligned design/release rule boundaries*
 - ✅ [DONE] L24: Implement configurable work/review handoff bricks (done_target, review_mode, vcs_mode), review diff preloading, and project drift audit rules — *2026-11-30, Implemented configurable work/review handoff bricks, review diff preloading, core/isolation reasoning boundary, core/external promotion, and catalog crystallization* · depends: `L23`
 - ✅ [DONE] L23: Adopt .os/.vcs/.workdir builtins, bind todo -C {todo_md.dir} for external ticket workspaces, and scope external TODO.md commits — *2026-11-30, Adopted .os/.vcs/.piped/.workdir builtins, bound {todo_md.cmd:todo} -C {todo_md.dir:}, and scoped external TODO.md commits*
 - ✅ [DONE] L22: Restrict AGENTS.md to implemented architecture and concise delta invariants in role/design.md and collab/docs.md — *2026-11-28, v0.24.1*
