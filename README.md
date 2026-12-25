@@ -149,6 +149,10 @@ defaults dynamically):
   on Git in `role=review`, `commit` otherwise; explicit `vcs_mode` overrides
   are preserved) — VCS handoff authority (`tree`, `commit`, or `push`).
 
+Both todo-md adapters export the effective handoff values as session headers:
+`Done-Target` and `Vcs-Mode` in `role=work` and `role=law`, and `Review-Mode`
+and `Vcs-Mode` in `role=review` (`adapters/todo-md` only).
+
 ## Taxonomic Structure
 
 - `agents/core.bundle` (`agents/default.bundle`) — foundational flat bundle of

@@ -25,6 +25,7 @@ if !vcs_mode
         let vcs_mode=commit
 
 if role=work|law
+    export done_target vcs_mode
     rule adapters/todo-md/work
     if vcs_mode=tree
         rule adapters/todo-md/work-tree

@@ -1,4 +1,6 @@
-### 🎯 [NEXT] L45: Export handoff mode variables to the session header
+### 🔎 [REVIEW] L45: Export handoff mode variables to the session header
+
+> - **Note:** Adapters export Done-Target, Vcs-Mode, and Review-Mode headers; README documents them
 
 - Bump: `PATCH`
 - Affected files: `agents/adapters/todo-md.bundle`, `agents/adapters/todo-md-lite.bundle`, `README.md` (variable and header reference), and the rule catalog checks of this repository if they list these bundles.

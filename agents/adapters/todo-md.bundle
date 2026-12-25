@@ -40,6 +40,7 @@ if role=work|law
             let vcs_mode=push
         else
             let vcs_mode=commit
+    export done_target vcs_mode
     rule adapters/todo-md/work
     if vcs_mode=tree
         rule adapters/todo-md/work-tree
@@ -60,6 +61,7 @@ if role=review
             let vcs_mode=commit
         else
             let vcs_mode=push
+    export review_mode vcs_mode
     if review_mode=auto
         rule adapters/todo-md/review-auto
     else if review_mode=confirm
