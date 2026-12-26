@@ -55,3 +55,15 @@ Required outcome: in these roles the agent changes backlog tasks and rule or gui
 Acceptance criteria:
 - The guidance of the three roles agrees on this posture without duplicated or contradicting rules.
 - The catalog checks of the repository pass.
+
+---
+
+### ⚪ [NEW] L51: Orchestrator reads a managed project AGENTS.md as a description of that project, not as instructions for its own session
+
+Problem: an orchestrator session works with all managed projects at once. When it reads the AGENTS.md of one project to understand it, the invariants and constraints there can be mistaken for rules of the orchestrator session itself, which would apply one project rules to all the others.
+
+Required outcome: the orchestrator guidance states that the AGENTS.md of a managed project is read on demand, when work concerns that project, and only as a description of that project (its philosophy, boundaries, invariants and verification) used to write correct tasks and to check integration. It never changes the behavior of the orchestrator session and never applies to other projects. Nothing from these files is loaded automatically into every orchestrator session.
+
+Acceptance criteria:
+- The orchestrator guidance expresses this without duplicating or contradicting the existing discovery guidance.
+- The catalog checks of the repository pass.
