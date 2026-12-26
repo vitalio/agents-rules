@@ -1,3 +1,21 @@
+### ❌ [CANCELED] L46: Orchestrator rule: wire intra-project dependencies when recording a batch of child tasks
+
+> - **Note:** 2026-12-26, Superseded by L49: the project planner wires dependencies inside the project; the orchestrator records tasks in general terms as NEW
+
+Problem: the multi-repository rule says intra-project dependency chains live in the child repository backlog, but nothing requires the orchestrating agent to create them at the moment it records several tasks in one child repository. Tasks that edit the same files, tables or contracts were left without dependencies and showed as ready in parallel.
+
+Required (target: agents/collab/multi-repo.md, extending the existing bullet about intra-project chains instead of adding a new one):
+- When recording two or more tasks in one child repository, check them for shared artifacts (files, option or config tables, documented contracts) and wire dependencies inside that child backlog at creation time, ordering by the readiness of what each task needs.
+- After a batch, list the child backlog and confirm no ready tasks remain that edit the same artifacts.
+- The orchestrator backlog references only the end of each child chain.
+- Check the vertical hierarchy (core, role, collab) for an existing backlog-hygiene rule and avoid duplicating it.
+
+Acceptance criteria:
+- The rule text stays within the 1-4 imperative bullets format and the catalog CI checks pass.
+- No duplicated or contradicting rule elsewhere in agents/.
+
+---
+
 ### ✅ [DONE] L45: Export handoff mode variables to the session header
 
 > - **Note:** 2026-12-25, Review passed: adapters export Done-Target, Vcs-Mode, Review-Mode; verified derived values for work/law/review, explicit overrides, empty for plan; README documents; CI checks pass
@@ -325,20 +343,7 @@
 
 ---
 
-### ✅ [DONE] L27: Decouple code-heavy core rules and split lightweight todo-md bricks for non-code repositories
-
-> - **Note:** 2026-12-05, Add code=0 gate in core.bundle and lightweight adapters/todo-md-lite bundle
-
-- Problem:
-  - `core.bundle` unconditionally loads software-engineering rules (`core/architecture.md` for 300-800 line modules and `core/testing.md` for mirrored unit-test suites) under `role=work,design,review`, adding noise for infrastructure, ops, and documentation repositories.
-  - `adapters/todo-md.bundle` assumes a multi-role `plan -> work -> review -> release` lifecycle: setting `done_target=DONE` under `role=work` forces `vcs_mode=push` (requiring manual overrides for local-only git repos), while forcing `todo_md.role=work` hides `adapters/todo-md/backlog.md` so the worker lacks backlog promotion/hygiene rules and repeatedly shells out to `todo -h`.
-- Legislative options for `role=law` evaluation:
-  - Core software-engineering gating: compare gating `core/architecture.md` and `core/testing.md` behind a boolean `let code=1` default (disabled via `let code=0`) versus extracting a flat `engineering` (or `code`) bundle, while keeping `core/edit.md` and `core/diff-review.md` active for all repositories.
-  - Single-role `todo-md` adapter brick: evaluate introducing a flat `adapters/todo-md-lite.bundle` (defaulting to `role=work`, `done_target=DONE`, `vcs_mode=commit`, loading `vitalio/todo-md`, `adapters/todo-md/work`, `work-commit`/`work-tree`, and a lightweight backlog hygiene brick without `REVIEW` or release tagging) versus parameterizing `adapters/todo-md.bundle` without over-engineering.
-  - Document the lightweight non-code / single-role recipe in `README.md` and verify `.github/workflows/ci.yml` catalog checks pass.
-
----
-
+- ✅ [DONE] L27: Decouple code-heavy core rules and split lightweight todo-md bricks for non-code repositories — *2026-12-05, Add code=0 gate in core.bundle and lightweight adapters/todo-md-lite bundle*
 - ✅ [DONE] L25: Crystallize AGENTS.md delta and align design/release rule boundaries — *2026-11-30, crystallized AGENTS.md delta and aligned design/release rule boundaries*
 - ✅ [DONE] L24: Implement configurable work/review handoff bricks (done_target, review_mode, vcs_mode), review diff preloading, and project drift audit rules — *2026-11-30, Implemented configurable work/review handoff bricks, review diff preloading, core/isolation reasoning boundary, core/external promotion, and catalog crystallization* · depends: `L23`
 - ✅ [DONE] L23: Adopt .os/.vcs/.workdir builtins, bind todo -C {todo_md.dir} for external ticket workspaces, and scope external TODO.md commits — *2026-11-30, Adopted .os/.vcs/.piped/.workdir builtins, bound {todo_md.cmd:todo} -C {todo_md.dir:}, and scoped external TODO.md commits*

@@ -14,22 +14,6 @@ Acceptance criteria:
 
 ---
 
-### 🎯 [NEXT] L46: Orchestrator rule: wire intra-project dependencies when recording a batch of child tasks
-
-Problem: the multi-repository rule says intra-project dependency chains live in the child repository backlog, but nothing requires the orchestrating agent to create them at the moment it records several tasks in one child repository. Tasks that edit the same files, tables or contracts were left without dependencies and showed as ready in parallel.
-
-Required (target: agents/collab/multi-repo.md, extending the existing bullet about intra-project chains instead of adding a new one):
-- When recording two or more tasks in one child repository, check them for shared artifacts (files, option or config tables, documented contracts) and wire dependencies inside that child backlog at creation time, ordering by the readiness of what each task needs.
-- After a batch, list the child backlog and confirm no ready tasks remain that edit the same artifacts.
-- The orchestrator backlog references only the end of each child chain.
-- Check the vertical hierarchy (core, role, collab) for an existing backlog-hygiene rule and avoid duplicating it.
-
-Acceptance criteria:
-- The rule text stays within the 1-4 imperative bullets format and the catalog CI checks pass.
-- No duplicated or contradicting rule elsewhere in agents/.
-
----
-
 ### ⚪ [NEW] L48: Review this repository AGENTS.md against the strengthened authoring rules
 
 > - **Depends on:** `L47`
