@@ -43,3 +43,15 @@ Acceptance criteria:
 - A child task written under the new guidance contains no file or module names and no implementation steps, is NEW, and still carries the agreed requirements and cross-repository contracts.
 - No remaining rule demands file-level context in child task bodies or immediate NEXT status for orchestrator-created tasks.
 - The catalog checks of the repository pass.
+
+---
+
+### ⚪ [NEW] L50: Advisor roles (plan, design, law) change nothing without explicit agreement with the user
+
+Problem: in the planning, design and legislative roles the agent is an advisor, but it has recorded backlog tasks and changed rules after discussion messages that were not instructions. The user expects to be involved in every decision in these roles and to correct the course before anything is written.
+
+Required outcome: in these roles the agent changes backlog tasks and rule or guidance files only after the user explicitly instructs it to record specific content. Questions, discussion and statements of need are not instructions. The agent first states options with a recommendation, asks for decisions one at a time, and then records exactly what was agreed and nothing more. The agent becomes an executor only on a direct instruction.
+
+Acceptance criteria:
+- The guidance of the three roles agrees on this posture without duplicated or contradicting rules.
+- The catalog checks of the repository pass.
