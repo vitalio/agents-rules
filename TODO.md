@@ -39,3 +39,23 @@ Review AGENTS.md of this repository after the AGENTS.md authoring rules are tigh
 Acceptance criteria:
 - AGENTS.md contains no implementation inventories and no stale references.
 - The catalog CI checks pass.
+
+---
+
+### ⚪ [NEW] L49: Orchestrator records child tasks in general terms as NEW and leaves details to the project planner
+
+Principle: when an orchestrator records a task in a managed project backlog, it states what is needed and why, in general terms, and leaves the task as NEW. The planner inside the owning project has more context about that project; it refines the details, wires the dependencies inside the project, and promotes the task to NEXT.
+
+Stays with the orchestrator (not left to the planner):
+- Requirements the user has explicitly agreed (for example default behaviors and limits), stated as behavior.
+- Contracts between repositories (names and meaning of options, entries or messages that two repositories must agree on), stated as what the interface promises, not how it is implemented.
+- Acceptance criteria at the level of observable behavior.
+
+Left to the project planner and executor: file and module choice, internal structure, test layout, ordering of tasks inside the project, and readiness (NEW to NEXT).
+
+Required outcome: the orchestrator guidance and any conflicting guidance about task readiness and about the detail level of child task bodies agree with this principle, without duplicated or contradicting rules. Cross-repository dependency edges stay in the orchestrator backlog and may point at NEW tasks (they simply stay blocked until promotion).
+
+Acceptance criteria:
+- A child task written under the new guidance contains no file or module names and no implementation steps, is NEW, and still carries the agreed requirements and cross-repository contracts.
+- No remaining rule demands file-level context in child task bodies or immediate NEXT status for orchestrator-created tasks.
+- The catalog checks of the repository pass.
