@@ -182,8 +182,9 @@ and `Vcs-Mode` in `role=review` (`adapters/todo-md` only).
   `agents/bootstrap/` — opt-in repository and multi-repository collaboration
   conventions (`collab/commits.md`, `collab/docs.md`, `collab/multi-repo.md`),
   POSIX platform, version control, release (`release.bundle`), repository
-  bootstrap (`bootstrap.bundle`, including `vitalio/context-bundle:bundle`), and
-  multi-repo orchestration (`orchestrator.bundle`) rules.
+  bootstrap (`bootstrap.bundle`, including `vitalio/todo-md` and
+  `vitalio/context-bundle:bundle`), and multi-repo orchestration
+  (`orchestrator.bundle`) rules.
 
 ## License
 

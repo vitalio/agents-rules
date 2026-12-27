@@ -12,7 +12,7 @@
 - Dynamic `.context.bundle` assembly: Compose `vitalio/agents-rules` bundles
   and rules dynamically in `.context.bundle` (followed by `file AGENTS.md` and
   any workspace status `cmd` directives) rather than running
-  `context --compile` into `AGENTS.md`.
+  `context --compile` into `AGENTS.md` or local `agents/*.md` rules.
 - Pure multi-repository orchestrator defaults: For coordinating repositories
   without in-repo application code or release tags, omit `VERSION` and the
   `release` rules and derive the bundle composition from the catalog
