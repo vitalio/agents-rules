@@ -1,3 +1,18 @@
+### 🔎 [REVIEW] L56: Claims about what rules or tools forbid or allow are backed by a quotation or a check
+
+> - **Depends on:** `L54`
+> - **Note:** Added core/claims rule: claims that a rule, tool, or check forbids or allows an action need a quotation or a session check, otherwise not verified
+
+Problem: an agent stated that repository rules forbid an action without quoting the rule or testing the tool, and was wrong.
+
+Required outcome: any statement that a rule, tool or check forbids or allows something is backed by a quotation of the rule or the result of a check in the same session; otherwise the agent says not verified. The guidance sits at the highest level where it applies to all roles and does not duplicate the existing inspect-before-guessing rule.
+
+Acceptance criteria:
+- The guidance is one short rule without duplicated or contradicting text.
+- The catalog checks of the repository pass.
+
+---
+
 ### 🎯 [NEXT] L59: Handoff rules require a zero-findings crystallization pass in every vcs mode
 
 Problem: the working-tree handoff rule and the diff-review rule gate closure on a crystallization audit that has printed a zero-findings pass, while the local commit and the commit-and-push handoff rules only say the diff passes the pre-commit diff audit and any loaded crystallization audit. In those two modes the gate can be read as satisfied by any audit, including one with findings. Found by a vertical audit during L58.
@@ -8,20 +23,6 @@ Acceptance criteria:
 - All handoff rules of the three vcs modes and the diff-review rule describe the crystallization gate with the same condition.
 - The catalog checks of the repository pass.
 - Bump: `PATCH`
-
----
-
-### 🎯 [NEXT] L56: Claims about what rules or tools forbid or allow are backed by a quotation or a check
-
-> - **Depends on:** `L54`
-
-Problem: an agent stated that repository rules forbid an action without quoting the rule or testing the tool, and was wrong.
-
-Required outcome: any statement that a rule, tool or check forbids or allows something is backed by a quotation of the rule or the result of a check in the same session; otherwise the agent says not verified. The guidance sits at the highest level where it applies to all roles and does not duplicate the existing inspect-before-guessing rule.
-
-Acceptance criteria:
-- The guidance is one short rule without duplicated or contradicting text.
-- The catalog checks of the repository pass.
 
 ---
 

@@ -9,6 +9,7 @@ rule core/secrets
 rule core/locale
 rule core/start
 rule core/plan
+rule core/claims
 rule core/ssot
 rule core/composability
 
