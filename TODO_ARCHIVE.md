@@ -1,3 +1,18 @@
+### ✅ [DONE] L50: Advisor roles (plan, design, law) change nothing without explicit agreement with the user
+
+> - **Depends on:** `L52`
+> - **Note:** 2026-12-27, Review pass: advisor posture is one core rule for plan, design and law; role and backlog wording deduplicated; commit step limited to the active task; catalog checks pass. Released as MINOR (new core rule)
+
+Problem: in the planning, design and legislative roles the agent is an advisor, but it has recorded backlog tasks and changed rules after discussion messages that were not instructions. The user expects to be involved in every decision in these roles and to correct the course before anything is written.
+
+Required outcome: in these roles the agent changes backlog tasks and rule or guidance files only after the user explicitly instructs it to record specific content. Questions, discussion and statements of need are not instructions. The agent first states options with a recommendation, asks for decisions one at a time, and then records exactly what was agreed and nothing more. The agent becomes an executor only on a direct instruction.
+
+Acceptance criteria:
+- The guidance of the three roles agrees on this posture without duplicated or contradicting rules.
+- The catalog checks of the repository pass.
+
+---
+
 ### ✅ [DONE] L52: Edit project AGENTS.md only in the legislative role; other roles escalate through a task
 
 > - **Depends on:** `L48`
@@ -358,17 +373,7 @@ Acceptance criteria:
 
 ---
 
-### ✅ [DONE] L30: Clarify bootstrap rules for existing repositories, dynamic .context.bundle assembly, and AGENTS.md boundaries
-
-> - **Note:** 2026-12-14, Follow-up from work-tunnel bootstrap review
-
-- Update agents/bootstrap/questionnaire.md and agents/bootstrap/scaffold.md to cover both greenfield repositories and initializing context-bundle in an existing repository.
-- Explicitly require dynamic composition in .context.bundle (referencing vitalio/agents-rules bundles/rules) rather than running context --compile into AGENTS.md by default.
-- Clarify that AGENTS.md (or local agents/*.md rules) must contain only concise project-specific rules and constraints, never compiled package dumps, and ask the user how to structure rules/bundles before scaffolding.
-- Acceptance criteria: agents/bootstrap/ rules clearly distinguish dynamic .context.bundle assembly from --compile and define existing-repo initialization.
-
----
-
+- ✅ [DONE] L30: Clarify bootstrap rules for existing repositories, dynamic .context.bundle assembly, and AGENTS.md boundaries — *2026-12-14, Follow-up from work-tunnel bootstrap review*
 - ✅ [DONE] L29: Document intermediate WIP progress persistence in adapters/todo-md/work — *2026-12-06, Tighten child task isolation, artifact locale, and WIP persistence*
 - ✅ [DONE] L28: Require English in tests, fixtures, and examples in core/locale — *2026-12-06, Tighten child task isolation, artifact locale, and WIP persistence*
 - ✅ [DONE] L26: Forbid cross-repository ADR and task references in child repository task bodies — *2026-12-06, Tighten child task isolation, artifact locale, and WIP persistence*
