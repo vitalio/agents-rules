@@ -18,18 +18,11 @@
   instructions); (3) prompt-cache prefix stability (contiguous role-invariant
   rules ahead of `if role` / `if role=...` rules); and (4) root-cause rule
   tightening so observed agent errors cannot recur.
-- Pre-commit iterative crystallization audit: After every edit to rules,
-  bundles, or `AGENTS.md` — and before emitting any commit or task-closure
-  step — write an explicit crystallization audit pass in chat across the
-  touched files and their vertical hierarchy against the invariants above,
-  verifying zero boundary leaks (domain/tool rules never dictate session
-  lifecycle or permit mutations outside `Workdir`), zero cross-layer
-  duplication or contradiction, and zero prompt bloat. If that pass reveals any
-  defect or tightening opportunity, emit a fix-and-diff step
-  (`edit + verification + full diff`) and re-audit until a full crystallization
-  pass converges with zero findings.
-  Audit every `AGENTS.md` edit against the loaded authoring criteria and
-  this escalation triage:
+- Pre-commit crystallization audit: Run the loaded iterative crystallization
+  audit against the invariants above, additionally verifying zero boundary
+  leaks (domain/tool rules never dictate session lifecycle or permit mutations
+  outside `Workdir`). Audit every `AGENTS.md` edit against the loaded
+  authoring criteria and this escalation triage:
   - Escalation triage: close a task escalated by another role as not an
     invariant, with a note, when it fails the escalation criteria or the
     refactor test.

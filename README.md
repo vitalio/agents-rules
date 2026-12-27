@@ -169,8 +169,8 @@ and `Vcs-Mode` in `role=review` (`adapters/todo-md` only).
   invariants, role-gated advisor, editing, and diff-review rules, and
   `vitalio/context-bundle:bundle` when `role=law`.
 - `agents/core/` — universal axioms, modular architecture, test-suite
-  invariants, advisor posture, `AGENTS.md` authoring criteria, and
-  editing/diff-review rules.
+  invariants, advisor posture, crystallization audit, `AGENTS.md` authoring
+  criteria, and editing/diff-review rules.
 - `agents/role/` — unified operating roles (`bootstrap`, `design`, `plan`,
   `work`, `review`, `law`) activated via `role=<name>`.
 - `agents/lang/` — language- and runtime-specific bundles and rules
