@@ -2,7 +2,7 @@
 - Commit and push handoff (`vcs_mode=push`): In the final guarded commit step
   (after the printed diff passes the pre-commit diff audit and any loaded
   crystallization audit has printed a zero-findings pass on it), close any
-  active task via
+  active task not returned to a blocked state or to the planner via
   `{{cmd:todo}} --done <ID> -m "<summary>"` (adding `--archive` when
   `{{done_target:REVIEW}}` is `DONE`) and commit the target deliverable or rule
   files (staging modified `TODO.md` / `TODO_ARCHIVE.md` files only when

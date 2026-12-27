@@ -1,6 +1,7 @@
-### 🎯 [NEXT] L60: Handoff rules do not close a task returned to a blocked state or to the planner
+### 🔎 [REVIEW] L60: Handoff rules do not close a task returned to a blocked state or to the planner
 
 > - **Depends on:** `L59`
+> - **Note:** Handoff rules of all three vcs modes no longer close a task returned to a blocked state or to the planner
 
 Problem: the handoff rules of all three vcs modes close any active task via `todo --done`, while a worker may return its task to a blocked state (`NEXT`) or to the planner (`NEW`). Such a task stays active in `TODO.md`, so a session following both rules can close a task it handed back. Found by a vertical audit during L54.
 Required outcome:
