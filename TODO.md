@@ -1,25 +1,3 @@
-### 🔎 [REVIEW] L47: Strengthen AGENTS.md authoring rules: no implementation details
-
-> - **Note:** AGENTS.md authoring criteria added to the law role audit; documentation split rule tightened
-
-Problem: project AGENTS.md files grew implementation details (source module and file names, function and class names, per-module responsibilities, step-by-step behavior). They go stale on refactors and duplicate code and README content. The existing documentation split rule forbids per-file inventories, but is too weak to prevent this.
-
-Required (targets: agents/collab/docs.md and the AGENTS.md audit points in agents/role/law.md; keep rules at the highest valid level):
-- Allowed in AGENTS.md: product and architectural philosophy, cross-file invariants, negative constraints, boundaries between components, and verification commands.
-- Forbidden: names of source files, modules, functions, classes or private helpers; per-module responsibilities; algorithm or protocol walk-throughs; copies of README or --help content. Such detail belongs in code docstrings, README, or a docs/adr record.
-- State the test: an invariant must stay true after any internal refactor that keeps behavior.
-- Add AGENTS.md review criteria to the law role audit so every AGENTS.md edit is checked against the list.
-
-Acceptance criteria:
-- Rule text in the 1-4 imperative bullets format; catalog CI checks pass.
-- No duplication with the existing documentation split rule (replace or tighten it).
-
-Additional required:
-- Forbid restating in AGENTS.md rules that the session already loads from bundles; AGENTS.md carries only the delta specific to the project.
-- The detailed authoring criteria live in guidance loaded for the legislative role; the other roles see only a short escalation rule (recorded in a separate task), not the full criteria.
-
----
-
 ### 🎯 [NEXT] L52: Edit project AGENTS.md only in the legislative role; other roles escalate through a task
 
 > - **Depends on:** `L48`

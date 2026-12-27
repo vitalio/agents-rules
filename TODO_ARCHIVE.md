@@ -1,3 +1,25 @@
+### ✅ [DONE] L47: Strengthen AGENTS.md authoring rules: no implementation details
+
+> - **Note:** 2026-12-27, Pass: authoring checklist in law role audit, docs split rule tightened without duplication; catalog CI checks pass
+
+Problem: project AGENTS.md files grew implementation details (source module and file names, function and class names, per-module responsibilities, step-by-step behavior). They go stale on refactors and duplicate code and README content. The existing documentation split rule forbids per-file inventories, but is too weak to prevent this.
+
+Required (targets: agents/collab/docs.md and the AGENTS.md audit points in agents/role/law.md; keep rules at the highest valid level):
+- Allowed in AGENTS.md: product and architectural philosophy, cross-file invariants, negative constraints, boundaries between components, and verification commands.
+- Forbidden: names of source files, modules, functions, classes or private helpers; per-module responsibilities; algorithm or protocol walk-throughs; copies of README or --help content. Such detail belongs in code docstrings, README, or a docs/adr record.
+- State the test: an invariant must stay true after any internal refactor that keeps behavior.
+- Add AGENTS.md review criteria to the law role audit so every AGENTS.md edit is checked against the list.
+
+Acceptance criteria:
+- Rule text in the 1-4 imperative bullets format; catalog CI checks pass.
+- No duplication with the existing documentation split rule (replace or tighten it).
+
+Additional required:
+- Forbid restating in AGENTS.md rules that the session already loads from bundles; AGENTS.md carries only the delta specific to the project.
+- The detailed authoring criteria live in guidance loaded for the legislative role; the other roles see only a short escalation rule (recorded in a separate task), not the full criteria.
+
+---
+
 ### ❌ [CANCELED] L46: Orchestrator rule: wire intra-project dependencies when recording a batch of child tasks
 
 > - **Note:** 2026-12-26, Superseded by L49: the project planner wires dependencies inside the project; the orchestrator records tasks in general terms as NEW
@@ -331,18 +353,7 @@ Acceptance criteria:
 
 ---
 
-### ✅ [DONE] L26: Forbid cross-repository ADR and task references in child repository task bodies
-
-> - **Note:** 2026-12-06, Tighten child task isolation, artifact locale, and WIP persistence
-
-- Bump: `PATCH`
-- Tighten self-contained child task body and ADR reference boundaries in `agents/collab/multi-repo.md` and `agents/collab/docs.md`:
-  - In `agents/collab/multi-repo.md` (`Owning-repository backlog, ADR & mutation boundary`), explicitly require child repository task bodies to remain 100% self-contained within the child repository's `Workdir`: inline all required contract details directly into the child task specification and never reference orchestrator or sibling repository names, paths, tasks, or `docs/adr/*.md` files inside a child repository's `TODO.md` prose (keeping cross-repository ADR references exclusively in the orchestrator's `TODO.md`).
-  - In `agents/collab/docs.md` (`Architecture Decision Records (docs/adr/)`), clarify that downstream tasks reference relevant `docs/adr/*.md` paths within the same repository (`in downstream tasks of the same repository`).
-- Verify `AGENTS.md` and rule formatting (`<= 80` columns).
-
----
-
+- ✅ [DONE] L26: Forbid cross-repository ADR and task references in child repository task bodies — *2026-12-06, Tighten child task isolation, artifact locale, and WIP persistence*
 - ✅ [DONE] L27: Decouple code-heavy core rules and split lightweight todo-md bricks for non-code repositories — *2026-12-05, Add code=0 gate in core.bundle and lightweight adapters/todo-md-lite bundle*
 - ✅ [DONE] L25: Crystallize AGENTS.md delta and align design/release rule boundaries — *2026-11-30, crystallized AGENTS.md delta and aligned design/release rule boundaries*
 - ✅ [DONE] L24: Implement configurable work/review handoff bricks (done_target, review_mode, vcs_mode), review diff preloading, and project drift audit rules — *2026-11-30, Implemented configurable work/review handoff bricks, review diff preloading, core/isolation reasoning boundary, core/external promotion, and catalog crystallization* · depends: `L23`
