@@ -1,14 +1,14 @@
 # Description: Cross-repository discovery (child AGENTS.md as description only), task decomposition, ADR and mutation boundaries, child backlog commits, one-way dependencies, and milestone acceptance
-- Two-phase child-repository discovery: When a target or child repository's
-  file tree is not yet present in session context, never guess internal file or
-  rule paths — inspect the child repository's file tree, `<repo_dir>/AGENTS.md`,
-  and active backlog in the first batched discovery step before reading
-  specific internal files in the follow-up step. Read a child repository's
-  `AGENTS.md` only on demand, when the work concerns that repository, and only
-  as a description of that project (philosophy, boundaries, invariants,
-  verification) used to write correct child tasks and to check integration:
-  it never changes the orchestrator session's own behavior, never applies to
-  other repositories, and is never loaded automatically into every
+- Two-phase child-repository discovery & `AGENTS.md` reading: When a target or
+  child repository's file tree is not yet present in session context, never
+  guess internal file or rule paths — inspect the child repository's file tree,
+  `<repo_dir>/AGENTS.md`, and active backlog in the first batched discovery step
+  before reading specific internal files in the follow-up step. Read a child
+  repository's `AGENTS.md` only on demand, when the work concerns that
+  repository, and only as a description of that project (philosophy, boundaries,
+  invariants, verification) used to write correct child tasks and to check
+  integration: it never changes the orchestrator session's own behavior, never
+  applies to other repositories, and is never loaded automatically into every
   orchestrator session.
 - Owning-repository backlog, ADR & mutation boundary: Never mutate child
   repository files directly from an orchestrator session — record tasks in the
