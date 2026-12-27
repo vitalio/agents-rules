@@ -17,8 +17,9 @@
     reveals any defect (even a one-line typo, spacing glitch, or missing doc
     sync), emit a dedicated fix-and-diff step
     (`edit + verification + full diff`) without committing, and re-audit the
-    new diff. Once the printed diff passes all three gates with zero defects,
-    emit the commit or task-closure step immediately in that reply without
+    new diff. Once the printed diff passes all three gates with zero defects
+    (and any loaded crystallization audit has printed a zero-findings pass on
+    it), emit the commit or task-closure step immediately in that reply without
     asking the user for confirmation when it belongs to the active task;
     otherwise wait for the user's instruction to commit.
 - Guarded commit & closure steps (no file edits): A step that closes a task,
