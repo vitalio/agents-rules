@@ -10,8 +10,9 @@
   tasks (without `--depends`) via
   `{{cmd:todo}} --add <PREFIX> "<title>" -b "<problem and impact>"` (whereas
   newly discovered child prerequisite tasks during orchestrator milestone
-  verification are wired into the coordinating parent task via `--depends` and
-  reset from `WIP` to `NEXT` so the parent returns to a blocked state).
+  verification are recorded as `NEW` in the owning child repository's backlog
+  and wired into the coordinating parent task via `--depends`, and the parent
+  is reset from `WIP` to `NEXT` so it returns to a blocked state).
 - Intermediate `WIP` progress persistence: When pausing or ending a session
   while a multi-step `WIP` task remains incomplete (and not returned to a
   blocked state), persist progress via

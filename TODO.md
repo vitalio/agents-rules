@@ -1,6 +1,7 @@
-### 🎯 [NEXT] L49: Orchestrator records child tasks in general terms as NEW and leaves details to the project planner
+### 🔎 [REVIEW] L49: Orchestrator records child tasks in general terms as NEW and leaves details to the project planner
 
 > - **Depends on:** `L55`
+> - **Note:** Orchestrator child tasks are recorded in general terms as not-ready; details left to the project planner
 
 Principle: when an orchestrator records a task in a managed project backlog, it states what is needed and why, in general terms, and leaves the task as NEW. The planner inside the owning project has more context about that project; it refines the details, wires the dependencies inside the project, and promotes the task to NEXT.
 

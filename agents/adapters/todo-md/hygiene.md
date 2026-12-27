@@ -4,7 +4,8 @@
   `{{cmd:todo}} --edit`, keeping unscoped ideas, drafts, or multi-step roots
   as `NEW`, and setting or promoting (`{{cmd:todo}} --promote <ID>`) fully
   scoped, user-agreed tasks with concrete acceptance criteria and wired
-  dependencies directly to `NEXT`.
+  dependencies directly to `NEXT` (except tasks an orchestrator records in a
+  child repository backlog, which stay `NEW` for the owning project's planner).
 - Task specification scope & handoff orthogonality: Keep task bodies and
   `Acceptance criteria` scoped to target deliverable or rule changes and local
   verification checks inside `Workdir` (allowing declarative release-bump
