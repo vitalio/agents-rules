@@ -46,8 +46,9 @@ cmd todo --projects
 cmd git status -sb
 ```
 
-Activate any operating role (`design`, `plan`, `work`, `review`, `law`) on
-demand via `role=<name>` or automatically through `adapters/todo-md`:
+Activate any operating role (`bootstrap`, `design`, `plan`, `work`, `review`,
+`law`) on demand via `role=<name>` (`bootstrap` through
+`bootstrap/bootstrap.bundle`) or automatically through `adapters/todo-md`:
 
 ```bash
 todo <ID> -B | context | run
@@ -63,10 +64,13 @@ diff-review rules across `core`, language/interface bundles (`lang/*`, `cli`),
 and `adapters/*`. Set a role explicitly (`context role=<name>`) or let
 `adapters/todo-md` derive it from task prefix and status:
 
+- `bootstrap` (Bootstrapper) — interview-first project initialization that
+  creates the missing minimal `.context.bundle`, `AGENTS.md`, and `TODO.md`
+  without overwriting existing files and records the design and legislative
+  follow-up tasks (selected by `bootstrap/bootstrap.bundle`).
 - `design` (Designer) — concept exploration, module boundaries, data and
   interface contracts, trade-off evaluation, and design/ADR persistence without
-  modifying project deliverables (auto-selected for `D*` tasks and
-  `bootstrap`).
+  modifying project deliverables (auto-selected for `D*` tasks).
 - `plan` (Planner) — workspace analysis, backlog triage, architectural-seam
   task decomposition, cohesive consolidation, role routing, and
   dependency-chain wiring without modifying project deliverables (auto-selected
@@ -84,9 +88,9 @@ and `adapters/*`. Set a role explicitly (`context role=<name>`) or let
   modifying project deliverables (auto-selected for `WIP` and `NEXT` `L*`
   tasks; loads `vitalio/context-bundle:bundle`).
 
-`design`, `plan`, and `law` act as advisors (`core/advisor`): they change the
-backlog or rule files only on the user's explicit instruction to record
-specific content, never after plain discussion.
+`bootstrap`, `design`, `plan`, and `law` act as advisors (`core/advisor`):
+they change the backlog or rule files only on the user's explicit instruction
+to record specific content, never after plain discussion.
 
 ## Bundle Parameters
 
@@ -165,9 +169,10 @@ and `Vcs-Mode` in `role=review` (`adapters/todo-md` only).
   invariants, role-gated advisor, editing, and diff-review rules, and
   `vitalio/context-bundle:bundle` when `role=law`.
 - `agents/core/` — universal axioms, modular architecture, test-suite
-  invariants, advisor posture, and editing/diff-review rules.
-- `agents/role/` — unified operating roles (`design`, `plan`, `work`, `review`,
-  `law`) activated via `role=<name>`.
+  invariants, advisor posture, `AGENTS.md` authoring criteria, and
+  editing/diff-review rules.
+- `agents/role/` — unified operating roles (`bootstrap`, `design`, `plan`,
+  `work`, `review`, `law`) activated via `role=<name>`.
 - `agents/lang/` — language- and runtime-specific bundles and rules
   (`lang/python/python.bundle`).
 - `agents/cli/` — command-line interface contracts (`cli/cli.bundle`).

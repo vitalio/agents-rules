@@ -31,7 +31,7 @@ if role
     rule role/{{role}}
     export role
 
-if role=plan|design|law
+if role=plan|design|law|bootstrap
     rule core/advisor
 
 if role=work|design|review and code=1
@@ -40,9 +40,12 @@ if role=work|design|review and code=1
 if role=work|review and code=1
     rule core/testing
 
-if role=work|law
+if role=work|law|bootstrap
     rule core/edit
     rule core/diff-review
+
+if role=law|bootstrap
+    rule core/agents-md
 
 if role=law
     rule vitalio/context-bundle:bundle

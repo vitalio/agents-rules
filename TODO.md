@@ -1,6 +1,7 @@
-### 🎯 [NEXT] L55: Bootstrap role: interview, minimal project files, and first design and legislative tasks
+### 🔎 [REVIEW] L55: Bootstrap role: interview, minimal project files, and first design and legislative tasks
 
 > - **Depends on:** `L50`
+> - **Note:** Bootstrap is its own interview-first role: minimal project files without overwriting, design and legislative hand-off tasks, shared AGENTS.md authoring criteria, and no fixed bundle list for coordinating repositories; catalog checks pass
 
 Problem: the bootstrap entry runs in the design role, so the first AGENTS.md is written without the authoring criteria, and the bootstrap guidance lists the bundle composition of a coordinating repository explicitly, which goes stale when the composition changes.
 

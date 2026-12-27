@@ -16,7 +16,7 @@
   `docs/adr/*.md` paths in backticks in downstream tasks of the same
   repository.
 - `AGENTS.md` ownership & escalation: Edit a project `AGENTS.md` only in
-  `role=law`, except for its initial creation during bootstrap. Any other
+  `role=law`, except for its initial creation in `role=bootstrap`. Any other
   role that finds a needed change records a legislative (`role=law`) backlog
   task instead of editing, stating the problem, the evidence, and the proposed
   invariant in one sentence (no ready text):

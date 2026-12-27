@@ -1,7 +1,8 @@
-# Description: Interactive project, rule-structure, and CI/Release bootstrap questionnaire for greenfield and existing repositories
-- Bootstrap alignment: Before scaffolding a greenfield repository or
-  initializing context rules in an existing repository, confirm with the user
-  the project purpose, target `vitalio/agents-rules` bundles and rules, how to
-  structure project rules and bundles (`AGENTS.md` delta vs local
-  `agents/*.md` or `.bundle` files), and any packaging model, license, task
-  backlog, or CI/release workflow artifacts to create.
+# Description: Bootstrap interview establishing project purpose, rules to load, and the need for a separate design stage
+- Bootstrap interview: Before creating any file, inspect the existing
+  repository files and interview the user to establish: (1) the project
+  purpose, philosophy, and verification commands when known; (2) which
+  `vitalio/agents-rules` bundles and rules to load, chosen from the catalog
+  (`context --list`); (3) whether a separate design stage is needed before the
+  project rules are refined; and (4) any further artifacts the user wants
+  (packaging model, license, CI/release workflows, local `agents/*` rules).

@@ -28,17 +28,8 @@
   defect or tightening opportunity, emit a fix-and-diff step
   (`edit + verification + full diff`) and re-audit until a full crystallization
   pass converges with zero findings.
-  Audit every `AGENTS.md` edit against this checklist:
-  - Allowed content: product and architectural philosophy, cross-file
-    invariants, negative constraints, component boundaries, and verification
-    commands, stated as the project-specific delta only.
-  - Forbidden content: names of source files, modules, functions, classes, or
-    private helpers; per-module responsibilities; algorithm or protocol
-    walk-throughs; copies of `README.md` or `--help` content; restatements of
-    rules the session already loads from bundles. Move such detail to code
-    docstrings, `README.md`, or `docs/adr/`.
-  - Refactor test: keep an invariant only if it stays true after any internal
-    refactor that preserves behavior; otherwise rewrite or drop it.
+  Audit every `AGENTS.md` edit against the loaded authoring criteria and
+  this escalation triage:
   - Escalation triage: close a task escalated by another role as not an
     invariant, with a note, when it fails the escalation criteria or the
     refactor test.

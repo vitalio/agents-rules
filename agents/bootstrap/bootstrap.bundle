@@ -1,7 +1,9 @@
-# Description: On-demand greenfield or existing-repository context-bundle and CI/Release bootstrap entrypoint bundle (defaults to role=design with core)
-let role=design
+# Description: On-demand greenfield or existing-repository context-bundle and CI/Release bootstrap entrypoint bundle (defaults to role=bootstrap with core)
+let role=bootstrap
 
 bundle core
+rule vitalio/todo-md
 rule vitalio/context-bundle:bundle
 rule bootstrap/questionnaire
 rule bootstrap/scaffold
+rule bootstrap/tasks
