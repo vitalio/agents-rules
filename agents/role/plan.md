@@ -16,6 +16,5 @@
     reference), and promote agreed, fully scoped tasks to ready status.
   - Bidirectional dependencies & task specification: Wire both upstream
     prerequisites and downstream open dependents so no task is left unlinked.
-    Record affected files/symbols (in backticks, except in child-repository
-    tasks recorded from an orchestrator), acceptance criteria, and dependencies
-    in the task body, and persist the backlog.
+    Record affected files/symbols (in backticks), acceptance criteria, and
+    dependencies in the task body, and persist the backlog.
