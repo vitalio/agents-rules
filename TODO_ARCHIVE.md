@@ -1,3 +1,18 @@
+### ✅ [DONE] L51: Orchestrator reads a managed project AGENTS.md as a description of that project, not as instructions for its own session
+
+> - **Depends on:** `L49`
+> - **Note:** 2026-12-27, review passed: child AGENTS.md read on demand as description only, integrated into the discovery rule without duplication; catalog CI checks pass; PATCH release
+
+Problem: an orchestrator session works with all managed projects at once. When it reads the AGENTS.md of one project to understand it, the invariants and constraints there can be mistaken for rules of the orchestrator session itself, which would apply one project rules to all the others.
+
+Required outcome: the orchestrator guidance states that the AGENTS.md of a managed project is read on demand, when work concerns that project, and only as a description of that project (its philosophy, boundaries, invariants and verification) used to write correct tasks and to check integration. It never changes the behavior of the orchestrator session and never applies to other projects. Nothing from these files is loaded automatically into every orchestrator session.
+
+Acceptance criteria:
+- The orchestrator guidance expresses this without duplicating or contradicting the existing discovery guidance.
+- The catalog checks of the repository pass.
+
+---
+
 ### ✅ [DONE] L57: Crystallization audit leaves no verifiable trace and is skipped in law sessions
 
 > - **Note:** 2026-12-27, Review pass: three-part printed crystallization audit gated before edit, commit, and closure steps; separate from diff audit; handoff rules aligned; catalog checks pass
@@ -345,20 +360,7 @@ Acceptance criteria:
 
 ---
 
-### ✅ [DONE] L34: Quote --grep="({{task}})" in agents/adapters/todo-md.bundle review diff preloading
-
-> - **Depends on:** `L24 -> L31`
-> - **Note:** 2026-12-15, Quoted --grep="({{task}})" in agents/adapters/todo-md.bundle
-
-- Bump: `PATCH`
-- Quote the parenthesized task grep pattern in `agents/adapters/todo-md.bundle` under `if role=review` / `if .vcs=git` / `if task`:
-  - Change `cmd git log -n 5 --stat -p --grep=({{task}})` to `cmd git log -n 5 --stat -p --grep="({{task}})"` so `bash -c` does not fail with `syntax error near unexpected token '('` (exit code 2) on unquoted parentheses when preloading task commit diffs in `role=review`.
-- Acceptance criteria:
-  - `agents/adapters/todo-md.bundle` uses `cmd git log -n 5 --stat -p --grep="({{task}})"` under `if role=review` / `if .vcs=git` / `if task`.
-  - Catalog validation in `.github/workflows/ci.yml` passes cleanly.
-
----
-
+- ✅ [DONE] L34: Quote --grep="({{task}})" in agents/adapters/todo-md.bundle review diff preloading — *2026-12-15, Quoted --grep="({{task}})" in agents/adapters/todo-md.bundle* · depends: `L24 -> L31`
 - ✅ [DONE] L33: Include vitalio/context-bundle:bundle directive reference rule in role=law and bootstrap.bundle — *2026-12-15*
 - ✅ [DONE] L32: Require committing and pushing modified child-repository backlog files and auditing workspace status in orchestrator sessions — *2026-12-15*
 - ✅ [DONE] L31: Migrate agents/*.bundle if/elif conditions to canonical |, and/or, and unary key/!key syntax — *2026-12-14, Migrated agents/\*.bundle conditions, rule/doc references, and CI validator to canonical |, and/or, and unary key/!key syntax, and tightened pre-commit crystallization gate in role/law*
