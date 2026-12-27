@@ -16,6 +16,20 @@ Acceptance criteria:
 
 ---
 
+### 🎯 [NEXT] L61: Crystallization rule defines the vertical hierarchy of an audit pass
+
+Problem: the crystallization rule requires a pass across the touched files and their vertical hierarchy but never defines what that hierarchy contains; the method is described only in `AGENTS.md`. During L54 this let a pass skip the handoff rules that act on the same task status.
+Required outcome:
+- `agents/core/crystallization.md` defines the vertical hierarchy without naming tools: the rules and bundles that load the touched rule or are loaded with it, its counterparts on other layers (core, role, adapters), every rule that acts on the same state or step as the change, and the project `AGENTS.md`.
+- All files of the hierarchy are read in the session before the pass.
+- The "Dynamic discovery & scoped vertical catalog audit" item in `AGENTS.md` keeps only the catalog-specific delta (discovery via `context --list` and `context --tree`) without restating the rule.
+Acceptance criteria:
+- The hierarchy is defined in one place, with no duplicated or contradicting text.
+- The catalog checks of the repository pass.
+- Bump: `PATCH`
+
+---
+
 ### 🎯 [NEXT] L59: Handoff rules require a zero-findings crystallization pass in every vcs mode
 
 Problem: the working-tree handoff rule and the diff-review rule gate closure on a crystallization audit that has printed a zero-findings pass, while the local commit and the commit-and-push handoff rules only say the diff passes the pre-commit diff audit and any loaded crystallization audit. In those two modes the gate can be read as satisfied by any audit, including one with findings. Found by a vertical audit during L58.
