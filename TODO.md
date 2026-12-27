@@ -1,4 +1,6 @@
-### 🎯 [NEXT] L58: Crystallization passes name their checks and the final report carries their result
+### 🔎 [REVIEW] L58: Crystallization passes name their checks and the final report carries their result
+
+> - **Note:** Crystallization passes now name the check behind each conclusion and the final report carries the pass results
 
 Problem: the crystallization rule does not require a pass to show how each part was checked, so a formal pass with three headings and no evidence satisfies it. Conclusions such as no findings or a claim that a layer no longer mentions a topic were stated without a command output or a quoted line, and were wrong. The result of the pass is also not required in the final report.
 Required outcome:
