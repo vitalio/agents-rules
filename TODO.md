@@ -17,6 +17,21 @@ Acceptance criteria:
 
 ---
 
+### 🎯 [NEXT] L58: Crystallization passes name their checks and the final report carries their result
+
+Problem: the crystallization rule does not require a pass to show how each part was checked, so a formal pass with three headings and no evidence satisfies it. Conclusions such as no findings or a claim that a layer no longer mentions a topic were stated without a command output or a quoted line, and were wrong. The result of the pass is also not required in the final report.
+Required outcome:
+- Each of the three parts of a crystallization pass names the check behind its conclusion: an output of a command run after the last edit, or a quotation of the read line. A statement that there are no findings is valid only together with the named check.
+- The final report of a session that ran crystallization passes carries the result of the last zero-findings pass and the findings of the earlier passes.
+- The guidance stays in the crystallization rule as separate single-topic bullets, without duplicating or contradicting the loaded end-of-session summary, legislative role and diff-review rules.
+Acceptance criteria:
+- A pass written under the new guidance cannot state no findings without naming a check.
+- Every rule covers one topic; no duplicated or contradicting text remains.
+- The catalog checks of the repository pass.
+- Bump: `PATCH`
+
+---
+
 ### 🎯 [NEXT] L54: Worker handles inconsistencies found during implementation
 
 > - **Depends on:** `L53`
