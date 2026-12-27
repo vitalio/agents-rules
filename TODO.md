@@ -1,19 +1,7 @@
-### 🎯 [NEXT] L59: Handoff rules require a zero-findings crystallization pass in every vcs mode
-
-Problem: the working-tree handoff rule and the diff-review rule gate closure on a crystallization audit that has printed a zero-findings pass, while the local commit and the commit-and-push handoff rules only say the diff passes the pre-commit diff audit and any loaded crystallization audit. In those two modes the gate can be read as satisfied by any audit, including one with findings. Found by a vertical audit during L58.
-Required outcome:
-- The local commit and the commit-and-push handoff rules gate the closure on a crystallization audit that has printed a zero-findings pass, with the same meaning as the working-tree handoff and diff-review rules.
-- No other text in the handoff rules changes, and no text is duplicated or contradicted.
-Acceptance criteria:
-- All handoff rules of the three vcs modes and the diff-review rule describe the crystallization gate with the same condition.
-- The catalog checks of the repository pass.
-- Bump: `PATCH`
-
----
-
-### 🎯 [NEXT] L54: Worker handles inconsistencies found during implementation
+### 🔎 [REVIEW] L54: Worker handles inconsistencies found during implementation
 
 > - **Depends on:** `L53`
+> - **Note:** Worker guidance covers unforeseen mismatches: complete and record, return to planner as NEW, or ask a short question unless the session declares no one can answer; catalog checks pass
 
 Problem: a worker that finds a mismatch the planner or designer did not foresee has no guidance on what to do.
 
@@ -25,6 +13,19 @@ Required outcome, decided by whether the mismatch changes the agreed result:
 Acceptance criteria:
 - Worker guidance states the three situations without duplicating the existing rule about out-of-scope findings.
 - The catalog checks of the repository pass.
+
+---
+
+### 🎯 [NEXT] L59: Handoff rules require a zero-findings crystallization pass in every vcs mode
+
+Problem: the working-tree handoff rule and the diff-review rule gate closure on a crystallization audit that has printed a zero-findings pass, while the local commit and the commit-and-push handoff rules only say the diff passes the pre-commit diff audit and any loaded crystallization audit. In those two modes the gate can be read as satisfied by any audit, including one with findings. Found by a vertical audit during L58.
+Required outcome:
+- The local commit and the commit-and-push handoff rules gate the closure on a crystallization audit that has printed a zero-findings pass, with the same meaning as the working-tree handoff and diff-review rules.
+- No other text in the handoff rules changes, and no text is duplicated or contradicted.
+Acceptance criteria:
+- All handoff rules of the three vcs modes and the diff-review rule describe the crystallization gate with the same condition.
+- The catalog checks of the repository pass.
+- Bump: `PATCH`
 
 ---
 
