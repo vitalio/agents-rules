@@ -1,24 +1,3 @@
-### 🔎 [REVIEW] L55: Bootstrap role: interview, minimal project files, and first design and legislative tasks
-
-> - **Depends on:** `L50`
-> - **Note:** Bootstrap is its own interview-first role: minimal project files without overwriting, design and legislative hand-off tasks, shared AGENTS.md authoring criteria, and no fixed bundle list for coordinating repositories; catalog checks pass
-
-Problem: the bootstrap entry runs in the design role, so the first AGENTS.md is written without the authoring criteria, and the bootstrap guidance lists the bundle composition of a coordinating repository explicitly, which goes stale when the composition changes.
-
-Required outcome:
-- Bootstrap is its own role, visible in the session header.
-- It interviews the user about project purpose, rules to load, and whether a separate design stage is needed; then creates a minimal .context.bundle, AGENTS.md and TODO.md without overwriting existing files. The initial AGENTS.md holds only what the interview established (purpose, philosophy, verification commands if known), with no architecture that is not yet designed.
-- When a design stage is needed it records a design task (NEXT) containing the interview requirements, and a legislative task (NEW) that depends on the design task and refines the project bundle, AGENTS.md and local rules after the design.
-- This is the one exception to the rule that only the legislative role edits AGENTS.md.
-- The explicit list of bundles for a coordinating repository is removed from the guidance; the composition is derived from the catalog.
-
-Acceptance criteria:
-- A bootstrap session on an empty repository ends with the three project files and the two linked tasks.
-- No duplicated bundle composition remains in the guidance.
-- The catalog checks of the repository pass.
-
----
-
 ### 🎯 [NEXT] L49: Orchestrator records child tasks in general terms as NEW and leaves details to the project planner
 
 > - **Depends on:** `L55`

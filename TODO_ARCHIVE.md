@@ -1,3 +1,24 @@
+### ✅ [DONE] L55: Bootstrap role: interview, minimal project files, and first design and legislative tasks
+
+> - **Depends on:** `L50`
+> - **Note:** 2026-12-27, review passed: bootstrap role with interview, minimal scaffold, hand-off tasks and shared authoring criteria; no fixed bundle list remains; catalog checks pass
+
+Problem: the bootstrap entry runs in the design role, so the first AGENTS.md is written without the authoring criteria, and the bootstrap guidance lists the bundle composition of a coordinating repository explicitly, which goes stale when the composition changes.
+
+Required outcome:
+- Bootstrap is its own role, visible in the session header.
+- It interviews the user about project purpose, rules to load, and whether a separate design stage is needed; then creates a minimal .context.bundle, AGENTS.md and TODO.md without overwriting existing files. The initial AGENTS.md holds only what the interview established (purpose, philosophy, verification commands if known), with no architecture that is not yet designed.
+- When a design stage is needed it records a design task (NEXT) containing the interview requirements, and a legislative task (NEW) that depends on the design task and refines the project bundle, AGENTS.md and local rules after the design.
+- This is the one exception to the rule that only the legislative role edits AGENTS.md.
+- The explicit list of bundles for a coordinating repository is removed from the guidance; the composition is derived from the catalog.
+
+Acceptance criteria:
+- A bootstrap session on an empty repository ends with the three project files and the two linked tasks.
+- No duplicated bundle composition remains in the guidance.
+- The catalog checks of the repository pass.
+
+---
+
 ### ✅ [DONE] L50: Advisor roles (plan, design, law) change nothing without explicit agreement with the user
 
 > - **Depends on:** `L52`
@@ -331,48 +352,7 @@ Acceptance criteria:
 
 ---
 
-### ✅ [DONE] L31: Migrate agents/*.bundle if/elif conditions to canonical |, and/or, and unary key/!key syntax
-
-> - **Note:** 2026-12-14, Migrated agents/*.bundle conditions, rule/doc references, and CI validator to canonical |, and/or, and unary key/!key syntax, and tightened pre-commit crystallization gate in role/law
-
-- Bump: `PATCH`
-- Migrate all `.bundle` files and documentation in `agents-rules` from legacy comma-separated `key=a,b`, space-separated implicit `AND`, and trailing `key=` / `key!=` conditions to canonical `|` value alternatives, explicit `and` / `or` operators, and unary `<key>` / `!<key>` predicates:
-  - `agents/core.bundle`:
-    - `if .os=linux,macos` -> `if .os=linux|macos`
-    - `if role!=` -> `if role`
-    - `if role=work,design,review code=1` -> `if role=work|design|review and code=1`
-    - `if role=work,review code=1` -> `if role=work|review and code=1`
-    - `if role=work,law` -> `if role=work|law`
-  - `agents/adapters/todo-md.bundle`:
-    - `if todo_md.dir!= todo_md.dir!={{.workdir}}` -> `if todo_md.dir and todo_md.dir!={{.workdir}}`
-    - `if todo_md.role!=` -> `if todo_md.role`
-    - `else if todo_md.status=WIP,NEXT` -> `else if todo_md.status=WIP|NEXT`
-    - `else if todo_md.status=NEW,QUESTION,HOLD` -> `else if todo_md.status=NEW|QUESTION|HOLD`
-    - `else if .piped=1` -> `else if .piped`
-    - `if todo_md.task!=` -> `if todo_md.task`
-    - `if todo_md.title!=` -> `if todo_md.title`
-    - `if vcs_mode=` -> `if !vcs_mode` (in both `role=work` and `role=review` blocks)
-    - `if role=plan,design,review,law` -> `if role=plan|design|review|law`
-    - `if task!=` -> `if task`
-  - `agents/adapters/todo-md-lite.bundle`:
-    - `if todo_md.dir!= todo_md.dir!={{.workdir}}` -> `if todo_md.dir and todo_md.dir!={{.workdir}}`
-    - `if todo_md.role!=` -> `if todo_md.role`
-    - `if todo_md.task!=` -> `if todo_md.task`
-    - `if todo_md.title!=` -> `if todo_md.title`
-    - `if vcs_mode=` -> `if !vcs_mode`
-    - `if role=plan,design,review,law` -> `if role=plan|design|review|law`
-  - `agents/lang/python/python.bundle`:
-    - `if role=work,review` -> `if role=work|review`
-    - `if role=work,design,review stdlib_only=1` -> `if role=work|design|review and stdlib_only=1`
-  - `agents/cli/cli.bundle`:
-    - `if role=work,review` -> `if role=work|review`
-    - `if role=work,design,review` -> `if role=work|design|review`
-  - `agents/release/release.bundle`:
-    - `if role=work,review single_file_build=1` -> `if role=work|review and single_file_build=1`
-  - Sync `README.md` and `AGENTS.md` examples with the canonical `|`, `and`/`or`, and unary `<key>`/`!<key>` syntax, and verify all bundles with `context --list` and `context -b ...`.
-
----
-
+- ✅ [DONE] L31: Migrate agents/*.bundle if/elif conditions to canonical |, and/or, and unary key/!key syntax — *2026-12-14, Migrated agents/\*.bundle conditions, rule/doc references, and CI validator to canonical |, and/or, and unary key/!key syntax, and tightened pre-commit crystallization gate in role/law*
 - ✅ [DONE] L30: Clarify bootstrap rules for existing repositories, dynamic .context.bundle assembly, and AGENTS.md boundaries — *2026-12-14, Follow-up from work-tunnel bootstrap review*
 - ✅ [DONE] L29: Document intermediate WIP progress persistence in adapters/todo-md/work — *2026-12-06, Tighten child task isolation, artifact locale, and WIP persistence*
 - ✅ [DONE] L28: Require English in tests, fixtures, and examples in core/locale — *2026-12-06, Tighten child task isolation, artifact locale, and WIP persistence*
