@@ -1,7 +1,8 @@
 # Description: todo-md work/law commit-and-push handoff (vcs_mode=push) with mandatory release tagging on DONE
 - Commit and push handoff (`vcs_mode=push`): In the final guarded commit step
-  (after the printed diff passes the pre-commit diff audit), close any active
-  task via `{{cmd:todo}} --done <ID> -m "<summary>"` (adding `--archive` when
+  (after the printed diff passes the pre-commit diff audit and any loaded
+  crystallization audit), close any active task via
+  `{{cmd:todo}} --done <ID> -m "<summary>"` (adding `--archive` when
   `{{done_target:REVIEW}}` is `DONE`) and commit the target deliverable or rule
   files (staging modified `TODO.md` / `TODO_ARCHIVE.md` files only when
   `TODO.md` resides inside `Workdir`). When `release` rules are active and the
