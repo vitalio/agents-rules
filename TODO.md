@@ -1,22 +1,3 @@
-### 🔎 [REVIEW] L53: Rework orchestrator guidance: role, milestone tasks, edge notation, single-topic rules
-
-> - **Depends on:** `L49`, `L51`
-> - **Note:** Orchestrator guidance split into single-topic rules; orchestrator function, milestone tasks, and edge notation stated; duplicated and lifecycle-dictating text removed and the blocked-state return rule restored after repeated crystallization passes; catalog checks pass
-
-Problem: the multi-repository guidance packs several topics into dense paragraphs and never states the orchestrator purpose positively. A session read the rule about avoiding empty wrapper tasks as a ban on recording a cross-project edge.
-
-Required outcome:
-- State that the sole function of the orchestrator is to record cross-project dependency edges and sequencing in its own backlog. Dependencies between tasks of one project stay in that project backlog; dependencies between tasks of different projects live in the orchestrator backlog.
-- One milestone task per large feature carries the edges, written as chains (A -> B) and comma-separated branches. Only the terminal task of each intra-project chain is referenced, except for a cross-project edge between intermediate tasks. Prefer an existing orchestrator task that needs both sides; when none exists, create a minimal milestone task. The rule about wrapper tasks means prefer an existing task, not never create one.
-- Split the dense guidance into single-topic rules and decide what the orchestrator bundle loads, without duplicating or contradicting the child-task detail level and project AGENTS.md reading guidance recorded in the preceding tasks.
-
-Acceptance criteria:
-- A session following the guidance records an edge between tasks of two projects without hesitation and uses one milestone per feature.
-- Every rule covers one topic; no duplicated or contradicting text remains.
-- The catalog checks of the repository pass.
-
----
-
 ### 🎯 [NEXT] L58: Crystallization passes name their checks and the final report carries their result
 
 Problem: the crystallization rule does not require a pass to show how each part was checked, so a formal pass with three headings and no evidence satisfies it. Conclusions such as no findings or a claim that a layer no longer mentions a topic were stated without a command output or a quoted line, and were wrong. The result of the pass is also not required in the final report.

@@ -1,3 +1,22 @@
+### ✅ [DONE] L53: Rework orchestrator guidance: role, milestone tasks, edge notation, single-topic rules
+
+> - **Depends on:** `L49`, `L51`
+> - **Note:** 2026-12-27, Passed review: orchestrator guidance split into single-topic rules; edge, milestone, and blocked-state rules verified; catalog checks pass; MINOR release for new rules
+
+Problem: the multi-repository guidance packs several topics into dense paragraphs and never states the orchestrator purpose positively. A session read the rule about avoiding empty wrapper tasks as a ban on recording a cross-project edge.
+
+Required outcome:
+- State that the sole function of the orchestrator is to record cross-project dependency edges and sequencing in its own backlog. Dependencies between tasks of one project stay in that project backlog; dependencies between tasks of different projects live in the orchestrator backlog.
+- One milestone task per large feature carries the edges, written as chains (A -> B) and comma-separated branches. Only the terminal task of each intra-project chain is referenced, except for a cross-project edge between intermediate tasks. Prefer an existing orchestrator task that needs both sides; when none exists, create a minimal milestone task. The rule about wrapper tasks means prefer an existing task, not never create one.
+- Split the dense guidance into single-topic rules and decide what the orchestrator bundle loads, without duplicating or contradicting the child-task detail level and project AGENTS.md reading guidance recorded in the preceding tasks.
+
+Acceptance criteria:
+- A session following the guidance records an edge between tasks of two projects without hesitation and uses one milestone per feature.
+- Every rule covers one topic; no duplicated or contradicting text remains.
+- The catalog checks of the repository pass.
+
+---
+
 ### ✅ [DONE] L51: Orchestrator reads a managed project AGENTS.md as a description of that project, not as instructions for its own session
 
 > - **Depends on:** `L49`
@@ -336,30 +355,7 @@ Acceptance criteria:
 
 ---
 
-### ✅ [DONE] L35: Adopt bounded review diff preloading in adapters/todo-md and codify .gitattributes -diff for single-file builds
-
-> - **Note:** 2026-12-16, bounded review diff preloading, .gitattributes -diff rule, and CI cmd(...) validator
-
-- Bump: `MINOR`
-- Update `agents/adapters/todo-md.bundle`, `agents/release/single-file-build.md`, `.github/workflows/ci.yml`, and `README.md` to bound preloaded review diffs, suppress empty working-tree diff fragments, and codify `.gitattributes` `-diff` for generated single-file executables:
-  - Configurable & bounded review diff preloading (`agents/adapters/todo-md.bundle`, `README.md`):
-    - Declare `let review_diff=auto` (`auto | stat | full | none`) and `let review_max_tokens=16000` at the top of `agents/adapters/todo-md.bundle`.
-    - Under `if role=review`:
-      - When `if review_diff=full`, rebind `let review_max_tokens=0`.
-      - When `if .vcs=git and review_diff!=none`: run `cmd(nonempty=1, max_tokens={{review_max_tokens}}) git diff --stat HEAD` if `review_diff=stat`, else `cmd(nonempty=1, max_tokens={{review_max_tokens}}) git diff HEAD`; and when `if task`: run `cmd(max_tokens={{review_max_tokens}}) git log -n 5 --stat --grep="({{task}})"` if `review_diff=stat`, else `cmd(max_tokens={{review_max_tokens}}) git log -n 5 --stat -p --grep="({{task}})"`.
-      - When `if .vcs=cvs and review_diff!=none`: run `cmd(max_tokens={{review_max_tokens}}) cvs -nq update` and, when `if review_diff!=stat`, `cmd(max_tokens={{review_max_tokens}}) cvs diff -u`.
-    - Document `review_diff` and `review_max_tokens` alongside `done_target`, `review_mode`, and `vcs_mode` in `README.md`.
-  - Single-file build `.gitattributes` rule (`agents/release/single-file-build.md`):
-    - Update `agents/release/single-file-build.md` (`<= 80` columns, no decorative `**`) to require marking the generated standalone executable with `<executable> -diff` in `.gitattributes` so `git diff` and `git log -p` do not duplicate modular `src/` patches inside the generated artifact.
-  - CI `.bundle` directive validator (`.github/workflows/ci.yml`):
-    - Update the `.bundle` validator in `.github/workflows/ci.yml` to accept `cmd(k=v, ...) <shell command>` alongside plain `cmd <shell command>` (validating non-empty `<shell command>` and `k=v` syntax inside `cmd(...)`, and tracking any `{{var}}` placeholders referenced across `.bundle` directives).
-- Acceptance criteria:
-  - `agents/adapters/todo-md.bundle` supports `review_diff` (`auto`, `stat`, `full`, `none`) and `review_max_tokens` (`16000` default, `0` under `full`), omitting empty `git diff HEAD` output via `nonempty=1`.
-  - `agents/release/single-file-build.md` wraps within 80 columns and specifies `<executable> -diff` in `.gitattributes`.
-  - The catalog validation script in `.github/workflows/ci.yml` passes cleanly across all rules, bundles, and `AGENTS.md`.
-
----
-
+- ✅ [DONE] L35: Adopt bounded review diff preloading in adapters/todo-md and codify .gitattributes -diff for single-file builds — *2026-12-16, bounded review diff preloading, .gitattributes -diff rule, and CI cmd(...) validator*
 - ✅ [DONE] L34: Quote --grep="({{task}})" in agents/adapters/todo-md.bundle review diff preloading — *2026-12-15, Quoted --grep="({{task}})" in agents/adapters/todo-md.bundle* · depends: `L24 -> L31`
 - ✅ [DONE] L33: Include vitalio/context-bundle:bundle directive reference rule in role=law and bootstrap.bundle — *2026-12-15*
 - ✅ [DONE] L32: Require committing and pushing modified child-repository backlog files and auditing workspace status in orchestrator sessions — *2026-12-15*
