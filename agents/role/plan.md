@@ -17,4 +17,4 @@
   - Bidirectional dependencies & task specification: Wire both upstream
     prerequisites and downstream open dependents so no task is left unlinked.
     Record affected files/symbols (in backticks), acceptance criteria, and
-    dependencies in the task body, and persist the backlog once agreed.
+    dependencies in the task body, and persist the backlog.

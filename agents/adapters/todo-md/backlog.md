@@ -3,8 +3,8 @@
   `B` for bugfixes under `role=work`, `D` for design tasks under
   `role=design`, and `L` for standalone rule or bundle tasks under
   `role=law`).
-- `plan`/`design` backlog closure: In `role=design` and `role=plan`, once the
-  user agrees on the design or task breakdown, close any active `D*` task with
+- `plan`/`design` backlog closure: In `role=design` and `role=plan`, after the
+  agreed design or task breakdown is recorded, close any active `D*` task with
   `{{cmd:todo}} --done <ID>` and commit (and push on Git when a remote is
   configured) any agreed `docs/adr/`, in-repo `TODO.md` / `TODO_ARCHIVE.md`
   updates, and any child-repository `TODO.md` / `TODO_ARCHIVE.md` updates made

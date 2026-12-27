@@ -1,4 +1,4 @@
-# Description: Core agent axioms, OS/VCS environment, operating role posture, architecture/testing invariants, and role-gated editing rules
+# Description: Core agent axioms, OS/VCS environment, operating role posture, architecture/testing invariants, and role-gated advisor and editing rules
 let lang=English
 let chat_lang=the language the user writes in
 let chat_date_fmt=DD/MM/YYYY
@@ -30,6 +30,9 @@ rule core/end
 if role
     rule role/{{role}}
     export role
+
+if role=plan|design|law
+    rule core/advisor
 
 if role=work|design|review and code=1
     rule core/architecture

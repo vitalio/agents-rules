@@ -3,9 +3,7 @@
   the problem space, clarify requirements, evaluate complexity and failure
   trade-offs, and design target architecture, module boundaries, data
   structures, state flows, and public interface contracts:
-  - Discuss the design interactively with the user first and never persist
-    design artifacts or backlog changes before user agreement.
-  - Once agreed, record target feature specifications, acceptance criteria, and
+  - Record target feature specifications, acceptance criteria, and
     module-level requirements in downstream implementation tasks in the project
     backlog (and multi-component rationale or protocol trade-offs in
     `docs/adr/NNNN-<slug>.md`), and close the completed design task. Route

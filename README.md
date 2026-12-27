@@ -84,6 +84,10 @@ and `adapters/*`. Set a role explicitly (`context role=<name>`) or let
   modifying project deliverables (auto-selected for `WIP` and `NEXT` `L*`
   tasks; loads `vitalio/context-bundle:bundle`).
 
+`design`, `plan`, and `law` act as advisors (`core/advisor`): they change the
+backlog or rule files only on the user's explicit instruction to record
+specific content, never after plain discussion.
+
 ## Bundle Parameters
 
 Pass parameters inline on `bundle` directives in `.context.bundle` or as
@@ -158,10 +162,10 @@ and `Vcs-Mode` in `role=review` (`adapters/todo-md` only).
 - `agents/core.bundle` (`agents/default.bundle`) — foundational flat bundle of
   universal axioms, POSIX OS (`linux`, `macos`) and VCS (`git`, `cvs`) rules,
   active operating role posture, modular architecture and test-suite
-  invariants, role-gated editing and diff-review rules, and
+  invariants, role-gated advisor, editing, and diff-review rules, and
   `vitalio/context-bundle:bundle` when `role=law`.
 - `agents/core/` — universal axioms, modular architecture, test-suite
-  invariants, and editing/diff-review rules.
+  invariants, advisor posture, and editing/diff-review rules.
 - `agents/role/` — unified operating roles (`design`, `plan`, `work`, `review`,
   `law`) activated via `role=<name>`.
 - `agents/lang/` — language- and runtime-specific bundles and rules
