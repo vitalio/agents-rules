@@ -1,3 +1,18 @@
+### ✅ [DONE] L56: Claims about what rules or tools forbid or allow are backed by a quotation or a check
+
+> - **Depends on:** `L54`
+> - **Note:** 2026-12-27, Pass: one short core rule in core.bundle, no duplication with inspect-before-guessing, catalog checks pass; MINOR release for new rule
+
+Problem: an agent stated that repository rules forbid an action without quoting the rule or testing the tool, and was wrong.
+
+Required outcome: any statement that a rule, tool or check forbids or allows something is backed by a quotation of the rule or the result of a check in the same session; otherwise the agent says not verified. The guidance sits at the highest level where it applies to all roles and does not duplicate the existing inspect-before-guessing rule.
+
+Acceptance criteria:
+- The guidance is one short rule without duplicated or contradicting text.
+- The catalog checks of the repository pass.
+
+---
+
 ### ✅ [DONE] L61: Crystallization rule defines the vertical hierarchy of an audit pass
 
 > - **Note:** 2026-12-27, review passed: hierarchy defined once in core/crystallization, AGENTS.md keeps only catalog discovery; CI catalog checks and todo --check pass; released as PATCH
@@ -353,20 +368,7 @@ Acceptance criteria:
 
 ---
 
-### ✅ [DONE] L39: Align orchestrator milestone acceptance, work hygiene, and non-code orchestrator defaults
-
-> - **Note:** 2026-12-21, verified: orchestrator milestone acceptance, work hygiene loading across todo-md bundles, and non-code orchestrator defaults pass CI and cross-role checks
-
-- Update `agents/collab/multi-repo.md`:
-  - Under `Orchestrator parent tracking & one-way dependency boundaries`, clarify that when an existing parent or downstream task in the coordinating repository already carries the cross-repository dependency chain and no separate orchestrator-level integration or documentation action is needed, avoid creating a redundant intermediate wrapper task.
-  - Under `Child-repository backlog commits, workspace status audit & execution order`, specify orchestrator parent-milestone acceptance and closure: once prerequisite child repository tasks reach `DONE` (each having already passed its owning repository's pre-push review and release gate), executing the unblocked coordinating parent task verifies cross-repository integration (refreshing local package caches or command trust state when affected, running backlog checks, and syncing coordinating docs/ADRs); if integration verification uncovers a child-repository defect, record a follow-up task in the owning child repository's backlog, wire it into the parent task's dependencies so the parent returns to a blocked state, and commit/push child and coordinating backlogs rather than mutating child files directly; otherwise archive the coordinating parent task directly to `DONE` (`done_target=DONE`) without a second `REVIEW` stage.
-- Update `agents/adapters/todo-md.bundle` (and consolidate the separate `if role=work` and `if role=plan|design|review|law` `hygiene` guards in `agents/adapters/todo-md-lite.bundle`) so `rule adapters/todo-md/hygiene` loads under `if role=work|plan|design|review|law`, ensuring `role=work` sessions follow readiness, dependency wiring, and `{{cmd:todo}} --check` validation when recording out-of-scope or child-backlog tasks, and align `agents/adapters/todo-md/work.md` so recording unrelated out-of-scope findings as unlinked `NEW` tasks does not conflict with wiring newly discovered child prerequisite tasks via `--depends` during orchestrator milestone verification.
-- Update `agents/bootstrap/scaffold.md` and `README.md` (`Usage in .context.bundle`) to document the standard bundle composition for pure multi-repository orchestrator repositories without in-repo application code or release tags (`bundle vitalio/agents-rules:core code=0`, `bundle vitalio/agents-rules:orchestrator`, and `bundle vitalio/agents-rules:adapters/todo-md done_target=DONE`, alongside `collab/commits`, `collab/docs`, `file AGENTS.md`, `cmd todo --projects`, and `cmd git status -sb` in the `README.md` example).
-- Keep all `agents/**/*.md` lines `<= 80` columns with `# Description:` headers and zero decorative `**` outside code spans; verify via the CI catalog check in `.github/workflows/ci.yml`, `context --list`, and `todo --check`.
-- Bump: `MINOR`
-
----
-
+- ✅ [DONE] L39: Align orchestrator milestone acceptance, work hygiene, and non-code orchestrator defaults — *2026-12-21, verified: orchestrator milestone acceptance, work hygiene loading across todo-md bundles, and non-code orchestrator defaults pass CI and cross-role checks*
 - ✅ [DONE] L37: Route L* tasks through plan, law, and pre-push REVIEW handoff bricks — *2026-12-21, Verified L\* plan/law/review role routing, configurable work/law handoff bricks, backlog closure split, and README sync*
 - ✅ [DONE] L38: Deduplicate README layout rules between collab/docs and cli/docs — *2026-12-20*
 - ✅ [DONE] L36: Clarify bounded edit step size, natural-seam staging, and compact boundary anchors in core/edit — *2026-12-17*
