@@ -1,21 +1,3 @@
-### 🔎 [REVIEW] L54: Worker handles inconsistencies found during implementation
-
-> - **Depends on:** `L53`
-> - **Note:** Worker guidance covers unforeseen mismatches: complete and record, return to planner as NEW, or ask a short question unless the session declares no one can answer; catalog checks pass
-
-Problem: a worker that finds a mismatch the planner or designer did not foresee has no guidance on what to do.
-
-Required outcome, decided by whether the mismatch changes the agreed result:
-- The task can be completed and the mismatch is external or does not change the agreed contract or acceptance criteria: complete the task and record the finding as a separate task.
-- The task cannot be completed as written, or the fix would change an agreed contract or acceptance criteria: do not guess; return the task to the planner as NEW with a note stating the problem.
-- Exception: when the session declares that someone can answer questions (a person or another agent) and the question is short, the worker may stop and ask; the outcome is recorded in the task card. By default every session is assumed to allow questions; a session may declare otherwise, which leaves only the first two options.
-
-Acceptance criteria:
-- Worker guidance states the three situations without duplicating the existing rule about out-of-scope findings.
-- The catalog checks of the repository pass.
-
----
-
 ### 🎯 [NEXT] L61: Crystallization rule defines the vertical hierarchy of an audit pass
 
 Problem: the crystallization rule requires a pass across the touched files and their vertical hierarchy but never defines what that hierarchy contains; the method is described only in `AGENTS.md`. During L54 this let a pass skip the handoff rules that act on the same task status.
@@ -43,6 +25,20 @@ Acceptance criteria:
 
 ---
 
+### 🎯 [NEXT] L56: Claims about what rules or tools forbid or allow are backed by a quotation or a check
+
+> - **Depends on:** `L54`
+
+Problem: an agent stated that repository rules forbid an action without quoting the rule or testing the tool, and was wrong.
+
+Required outcome: any statement that a rule, tool or check forbids or allows something is backed by a quotation of the rule or the result of a check in the same session; otherwise the agent says not verified. The guidance sits at the highest level where it applies to all roles and does not duplicate the existing inspect-before-guessing rule.
+
+Acceptance criteria:
+- The guidance is one short rule without duplicated or contradicting text.
+- The catalog checks of the repository pass.
+
+---
+
 ### 🎯 [NEXT] L60: Handoff rules do not close a task returned to a blocked state or to the planner
 
 > - **Depends on:** `L59`
@@ -55,17 +51,3 @@ Acceptance criteria:
 - Under every vcs mode, a session that returns its task to a blocked state or to the planner ends without closing that task.
 - The catalog checks of the repository pass.
 - Bump: `PATCH`
-
----
-
-### 🎯 [NEXT] L56: Claims about what rules or tools forbid or allow are backed by a quotation or a check
-
-> - **Depends on:** `L54`
-
-Problem: an agent stated that repository rules forbid an action without quoting the rule or testing the tool, and was wrong.
-
-Required outcome: any statement that a rule, tool or check forbids or allows something is backed by a quotation of the rule or the result of a check in the same session; otherwise the agent says not verified. The guidance sits at the highest level where it applies to all roles and does not duplicate the existing inspect-before-guessing rule.
-
-Acceptance criteria:
-- The guidance is one short rule without duplicated or contradicting text.
-- The catalog checks of the repository pass.

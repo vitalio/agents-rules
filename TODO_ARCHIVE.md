@@ -1,3 +1,21 @@
+### ✅ [DONE] L54: Worker handles inconsistencies found during implementation
+
+> - **Depends on:** `L53`
+> - **Note:** 2026-12-27, review passed: unforeseen-mismatch guidance in role/work.md and planner return in todo-md/work.md; catalog checks pass; released as PATCH
+
+Problem: a worker that finds a mismatch the planner or designer did not foresee has no guidance on what to do.
+
+Required outcome, decided by whether the mismatch changes the agreed result:
+- The task can be completed and the mismatch is external or does not change the agreed contract or acceptance criteria: complete the task and record the finding as a separate task.
+- The task cannot be completed as written, or the fix would change an agreed contract or acceptance criteria: do not guess; return the task to the planner as NEW with a note stating the problem.
+- Exception: when the session declares that someone can answer questions (a person or another agent) and the question is short, the worker may stop and ask; the outcome is recorded in the task card. By default every session is assumed to allow questions; a session may declare otherwise, which leaves only the first two options.
+
+Acceptance criteria:
+- Worker guidance states the three situations without duplicating the existing rule about out-of-scope findings.
+- The catalog checks of the repository pass.
+
+---
+
 ### ✅ [DONE] L58: Crystallization passes name their checks and the final report carries their result
 
 > - **Note:** 2026-12-27, review passed: named checks per crystallization part and pass result in final report; CI catalog checks and todo --check pass
@@ -347,17 +365,7 @@ Acceptance criteria:
 
 ---
 
-### ✅ [DONE] L38: Deduplicate README layout rules between collab/docs and cli/docs
-
-> - **Note:** 2026-12-20
-
-- Remove CLI/tool-specific leaks (`context --tree`, `-h`/`--help`, `scenario-grouped`) and internal `README.md` content repetition from `agents/collab/docs.md`, keeping `collab/docs` focused on the interface-agnostic `README.md` vs `AGENTS.md` split, progressive disclosure, and `docs/adr/` convention.
-- Consolidate `agents/cli/docs.md` into a single CLI-delta bullet specifying `Quick Installation`, task-oriented scenario-grouped `Quick Start` blocks, and exhaustive `Commands`, `Options`, and `Environment` reference tables matching `-h`/`--help` without repeating the general `README.md` tagline/overview rule.
-- Pass the `.github/workflows/ci.yml` catalog validator, `context --list`, and `todo --check`.
-- Bump: `PATCH`
-
----
-
+- ✅ [DONE] L38: Deduplicate README layout rules between collab/docs and cli/docs — *2026-12-20*
 - ✅ [DONE] L36: Clarify bounded edit step size, natural-seam staging, and compact boundary anchors in core/edit — *2026-12-17*
 - ✅ [DONE] L35: Adopt bounded review diff preloading in adapters/todo-md and codify .gitattributes -diff for single-file builds — *2026-12-16, bounded review diff preloading, .gitattributes -diff rule, and CI cmd(...) validator*
 - ✅ [DONE] L34: Quote --grep="({{task}})" in agents/adapters/todo-md.bundle review diff preloading — *2026-12-15, Quoted --grep="({{task}})" in agents/adapters/todo-md.bundle* · depends: `L24 -> L31`
