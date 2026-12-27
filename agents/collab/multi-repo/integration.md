@@ -8,6 +8,6 @@
   alongside any work the task already carries (refreshing local package caches
   or command trust state when affected, running backlog checks, and syncing
   coordinating docs/ADRs). If verification uncovers a child-repository defect,
-  record a follow-up task in the owning child repository's backlog, wire it
-  into the milestone task's dependencies, and return the milestone from active
-  work to its ready (blocked) state.
+  record a follow-up task in the owning child repository's backlog and wire it
+  into the milestone task's dependencies so the milestone returns to a blocked
+  state.
