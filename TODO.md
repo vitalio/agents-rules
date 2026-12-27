@@ -1,20 +1,3 @@
-### 🔎 [REVIEW] L58: Crystallization passes name their checks and the final report carries their result
-
-> - **Note:** Crystallization passes now name the check behind each conclusion and the final report carries the pass results
-
-Problem: the crystallization rule does not require a pass to show how each part was checked, so a formal pass with three headings and no evidence satisfies it. Conclusions such as no findings or a claim that a layer no longer mentions a topic were stated without a command output or a quoted line, and were wrong. The result of the pass is also not required in the final report.
-Required outcome:
-- Each of the three parts of a crystallization pass names the check behind its conclusion: an output of a command run after the last edit, or a quotation of the read line. A statement that there are no findings is valid only together with the named check.
-- The final report of a session that ran crystallization passes carries the result of the last zero-findings pass and the findings of the earlier passes.
-- The guidance stays in the crystallization rule as separate single-topic bullets, without duplicating or contradicting the loaded end-of-session summary, legislative role and diff-review rules.
-Acceptance criteria:
-- A pass written under the new guidance cannot state no findings without naming a check.
-- Every rule covers one topic; no duplicated or contradicting text remains.
-- The catalog checks of the repository pass.
-- Bump: `PATCH`
-
----
-
 ### 🎯 [NEXT] L59: Handoff rules require a zero-findings crystallization pass in every vcs mode
 
 Problem: the working-tree handoff rule and the diff-review rule gate closure on a crystallization audit that has printed a zero-findings pass, while the local commit and the commit-and-push handoff rules only say the diff passes the pre-commit diff audit and any loaded crystallization audit. In those two modes the gate can be read as satisfied by any audit, including one with findings. Found by a vertical audit during L58.

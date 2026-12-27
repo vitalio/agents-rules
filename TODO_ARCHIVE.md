@@ -1,3 +1,20 @@
+### ✅ [DONE] L58: Crystallization passes name their checks and the final report carries their result
+
+> - **Note:** 2026-12-27, review passed: named checks per crystallization part and pass result in final report; CI catalog checks and todo --check pass
+
+Problem: the crystallization rule does not require a pass to show how each part was checked, so a formal pass with three headings and no evidence satisfies it. Conclusions such as no findings or a claim that a layer no longer mentions a topic were stated without a command output or a quoted line, and were wrong. The result of the pass is also not required in the final report.
+Required outcome:
+- Each of the three parts of a crystallization pass names the check behind its conclusion: an output of a command run after the last edit, or a quotation of the read line. A statement that there are no findings is valid only together with the named check.
+- The final report of a session that ran crystallization passes carries the result of the last zero-findings pass and the findings of the earlier passes.
+- The guidance stays in the crystallization rule as separate single-topic bullets, without duplicating or contradicting the loaded end-of-session summary, legislative role and diff-review rules.
+Acceptance criteria:
+- A pass written under the new guidance cannot state no findings without naming a check.
+- Every rule covers one topic; no duplicated or contradicting text remains.
+- The catalog checks of the repository pass.
+- Bump: `PATCH`
+
+---
+
 ### ✅ [DONE] L53: Rework orchestrator guidance: role, milestone tasks, edge notation, single-topic rules
 
 > - **Depends on:** `L49`, `L51`
@@ -341,20 +358,7 @@ Acceptance criteria:
 
 ---
 
-### ✅ [DONE] L36: Clarify bounded edit step size, natural-seam staging, and compact boundary anchors in core/edit
-
-> - **Note:** 2026-12-17
-
-- Bump: `PATCH`
-- Tighten `agents/core/edit.md` (`<= 80` columns per line after `# Description:`, 1-4 imperative `- Topic: ...` bullets, no decorative `**` outside code spans) so models split oversized edits across sequential steps instead of hitting output token truncation:
-  - Concrete per-step size budget & natural-seam staging: keep each edit step script compact (roughly `<= 150-200` lines of script/patches per turn, accounting for reasoning token overhead) so a single response never risks mid-block output truncation. When a task modifies multiple modules, adds substantial unit tests, or updates documentation alongside large code changes, split the edits across sequential steps along natural seams (for example, target source module(s) + fast syntax/targeted check first, then remaining modules, unit tests, and documentation sync + full project verification + working status and full diff in the final edit step).
-  - Compact boundary anchors instead of verbatim `old` + `new` block dumps: forbid pasting multi-hundred-line existing functions or sections verbatim into `old` alongside `new` (which doubles output token usage on a single replacement); instead apply small targeted sub-hunk replacements or slice between short, verified-unique start and end boundary anchors in memory before writing to disk.
-- Acceptance criteria:
-  - `agents/core/edit.md` defines an explicit per-step script size guideline (`<= ~150-200` lines), natural-seam multi-step staging (`src` vs `tests`/docs with fast intermediate checks and full final verification + diff), and short unique boundary-anchor slicing instead of large verbatim `old` + `new` duplicates.
-  - Every line in `agents/core/edit.md` after `# Description:` is `<= 80` columns with zero decorative `**` outside code spans, and the catalog validation script in `.github/workflows/ci.yml` passes cleanly.
-
----
-
+- ✅ [DONE] L36: Clarify bounded edit step size, natural-seam staging, and compact boundary anchors in core/edit — *2026-12-17*
 - ✅ [DONE] L35: Adopt bounded review diff preloading in adapters/todo-md and codify .gitattributes -diff for single-file builds — *2026-12-16, bounded review diff preloading, .gitattributes -diff rule, and CI cmd(...) validator*
 - ✅ [DONE] L34: Quote --grep="({{task}})" in agents/adapters/todo-md.bundle review diff preloading — *2026-12-15, Quoted --grep="({{task}})" in agents/adapters/todo-md.bundle* · depends: `L24 -> L31`
 - ✅ [DONE] L33: Include vitalio/context-bundle:bundle directive reference rule in role=law and bootstrap.bundle — *2026-12-15*
