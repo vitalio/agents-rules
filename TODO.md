@@ -1,23 +1,3 @@
-### 🔎 [REVIEW] L52: Edit project AGENTS.md only in the legislative role; other roles escalate through a task
-
-> - **Depends on:** `L48`
-> - **Note:** AGENTS.md edits restricted to the legislative role; escalation criteria added once to collab/docs, plan/design/edit/backlog rules aligned
-
-Problem: roles that do not load the AGENTS.md authoring guidance (worker, planner, designer) edit AGENTS.md and add implementation detail, records of single incidents, and copies of rules the session already loads.
-
-Required outcome: only the legislative role edits a project AGENTS.md. The one exception is the initial creation of the file by the bootstrap role. Any other role that finds a needed change records a legislative task instead of editing, stating the problem, the evidence, and the proposed invariant in one sentence (no ready text).
-
-Allowed reasons to escalate: a new invariant or negative constraint that must survive any refactor and cannot be inferred from code, README or help output; a changed boundary between components; a changed verification command; a stale or contradicting statement.
-Not allowed reasons: descriptions of how things work, lists of files or modules, feature descriptions, records of single incidents.
-The legislative role may close an escalation as not an invariant, with a note.
-
-Acceptance criteria:
-- Guidance that places AGENTS.md edits into worker tasks, or lets the planning and design roles edit or commit AGENTS.md, is aligned with this rule without duplicated or contradicting text.
-- The escalation criteria exist once and are visible to every role that can escalate.
-- The catalog checks of the repository pass.
-
----
-
 ### 🎯 [NEXT] L50: Advisor roles (plan, design, law) change nothing without explicit agreement with the user
 
 > - **Depends on:** `L52`

@@ -1,3 +1,23 @@
+### ✅ [DONE] L52: Edit project AGENTS.md only in the legislative role; other roles escalate through a task
+
+> - **Depends on:** `L48`
+> - **Note:** 2026-12-27, review pass: AGENTS.md edits limited to the legislative role; escalation criteria exist once in collab/docs; catalog checks pass
+
+Problem: roles that do not load the AGENTS.md authoring guidance (worker, planner, designer) edit AGENTS.md and add implementation detail, records of single incidents, and copies of rules the session already loads.
+
+Required outcome: only the legislative role edits a project AGENTS.md. The one exception is the initial creation of the file by the bootstrap role. Any other role that finds a needed change records a legislative task instead of editing, stating the problem, the evidence, and the proposed invariant in one sentence (no ready text).
+
+Allowed reasons to escalate: a new invariant or negative constraint that must survive any refactor and cannot be inferred from code, README or help output; a changed boundary between components; a changed verification command; a stale or contradicting statement.
+Not allowed reasons: descriptions of how things work, lists of files or modules, feature descriptions, records of single incidents.
+The legislative role may close an escalation as not an invariant, with a note.
+
+Acceptance criteria:
+- Guidance that places AGENTS.md edits into worker tasks, or lets the planning and design roles edit or commit AGENTS.md, is aligned with this rule without duplicated or contradicting text.
+- The escalation criteria exist once and are visible to every role that can escalate.
+- The catalog checks of the repository pass.
+
+---
+
 ### ✅ [DONE] L48: Review this repository AGENTS.md against the strengthened authoring rules
 
 > - **Depends on:** `L47`
@@ -349,19 +369,7 @@ Acceptance criteria:
 
 ---
 
-### ✅ [DONE] L29: Document intermediate WIP progress persistence in adapters/todo-md/work
-
-> - **Note:** 2026-12-06, Tighten child task isolation, artifact locale, and WIP persistence
-
-- Bump: `PATCH`
-- Update `agents/adapters/todo-md/work.md` (included by both `adapters/todo-md` and `adapters/todo-md-lite`) to cover saving intermediate progress when a session ends before a multi-step `WIP` task is ready to close:
-  - When pausing or finishing a session while the active task remains in progress, record intermediate progress on the `WIP` task via `{{cmd:todo}} --status <ID> WIP -m "<progress>"` (and update the task body via `{{cmd:todo}} --edit <ID> -b ...` or `{{cmd:todo}} --append <ID> -b ...` after reading `{{cmd:todo}} <ID>` when task details changed) instead of calling `{{cmd:todo}} --done <ID>`.
-  - Keep the rule agnostic to project-specific task body formatting (checklists, bullets, or prose).
-- Acceptance criteria:
-  - `agents/adapters/todo-md/work.md` remains concise (`<= 80` columns, no decorative `**`) and passes `.github/workflows/ci.yml` catalog verification checks.
-
----
-
+- ✅ [DONE] L29: Document intermediate WIP progress persistence in adapters/todo-md/work — *2026-12-06, Tighten child task isolation, artifact locale, and WIP persistence*
 - ✅ [DONE] L28: Require English in tests, fixtures, and examples in core/locale — *2026-12-06, Tighten child task isolation, artifact locale, and WIP persistence*
 - ✅ [DONE] L26: Forbid cross-repository ADR and task references in child repository task bodies — *2026-12-06, Tighten child task isolation, artifact locale, and WIP persistence*
 - ✅ [DONE] L27: Decouple code-heavy core rules and split lightweight todo-md bricks for non-code repositories — *2026-12-05, Add code=0 gate in core.bundle and lightweight adapters/todo-md-lite bundle*
