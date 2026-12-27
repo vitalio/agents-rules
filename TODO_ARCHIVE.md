@@ -1,3 +1,26 @@
+### ✅ [DONE] L49: Orchestrator records child tasks in general terms as NEW and leaves details to the project planner
+
+> - **Depends on:** `L55`
+> - **Note:** 2026-12-27, Review pass: orchestrator child tasks are recorded in general terms as NEW; the rule lives in collab/multi-repo, with a matching readiness exception in todo-md hygiene; catalog CI checks and todo --check pass. Residual note: role/plan keeps its generic file-recording clause, and the more specific multi-repo rule governs child tasks.
+
+Principle: when an orchestrator records a task in a managed project backlog, it states what is needed and why, in general terms, and leaves the task as NEW. The planner inside the owning project has more context about that project; it refines the details, wires the dependencies inside the project, and promotes the task to NEXT.
+
+Stays with the orchestrator (not left to the planner):
+- Requirements the user has explicitly agreed (for example default behaviors and limits), stated as behavior.
+- Contracts between repositories (names and meaning of options, entries or messages that two repositories must agree on), stated as what the interface promises, not how it is implemented.
+- Acceptance criteria at the level of observable behavior.
+
+Left to the project planner and executor: file and module choice, internal structure, test layout, ordering of tasks inside the project, and readiness (NEW to NEXT).
+
+Required outcome: the orchestrator guidance and any conflicting guidance about task readiness and about the detail level of child task bodies agree with this principle, without duplicated or contradicting rules. Cross-repository dependency edges stay in the orchestrator backlog and may point at NEW tasks (they simply stay blocked until promotion).
+
+Acceptance criteria:
+- A child task written under the new guidance contains no file or module names and no implementation steps, is NEW, and still carries the agreed requirements and cross-repository contracts.
+- No remaining rule demands file-level context in child task bodies or immediate NEXT status for orchestrator-created tasks.
+- The catalog checks of the repository pass.
+
+---
+
 ### ✅ [DONE] L55: Bootstrap role: interview, minimal project files, and first design and legislative tasks
 
 > - **Depends on:** `L50`
@@ -339,19 +362,7 @@ Acceptance criteria:
 
 ---
 
-### ✅ [DONE] L32: Require committing and pushing modified child-repository backlog files and auditing workspace status in orchestrator sessions
-
-> - **Note:** 2026-12-15
-
-- Bump: `PATCH`
-- Update `agents/collab/multi-repo.md` (included by `agents/orchestrator.bundle`) and `agents/adapters/todo-md/backlog.md` so orchestrator sessions never leave uncommitted or unpushed backlog changes in child repositories:
-  - **`agents/collab/multi-repo.md`**:
-    - Require that whenever an orchestrator session records or updates tasks in child repository backlogs (`TODO.md` / `TODO_ARCHIVE.md`), it must commit (and push when a remote is configured) those backlog file changes in each modified child repository before committing the orchestrator repository's own backlog, and verify clean work-tree status across all orchestrated repositories before ending the session.
-  - **`agents/adapters/todo-md/backlog.md`**:
-    - In `` `plan`/`design`/`law` backlog closure ``, expand `in-repo TODO.md / TODO_ARCHIVE.md updates` to cover committing and pushing both in-repo `TODO.md` / `TODO_ARCHIVE.md` updates and any child-repository `TODO.md` / `TODO_ARCHIVE.md` updates made during an orchestrator `plan` or `design` session.
-
----
-
+- ✅ [DONE] L32: Require committing and pushing modified child-repository backlog files and auditing workspace status in orchestrator sessions — *2026-12-15*
 - ✅ [DONE] L31: Migrate agents/*.bundle if/elif conditions to canonical |, and/or, and unary key/!key syntax — *2026-12-14, Migrated agents/\*.bundle conditions, rule/doc references, and CI validator to canonical |, and/or, and unary key/!key syntax, and tightened pre-commit crystallization gate in role/law*
 - ✅ [DONE] L30: Clarify bootstrap rules for existing repositories, dynamic .context.bundle assembly, and AGENTS.md boundaries — *2026-12-14, Follow-up from work-tunnel bootstrap review*
 - ✅ [DONE] L29: Document intermediate WIP progress persistence in adapters/todo-md/work — *2026-12-06, Tighten child task isolation, artifact locale, and WIP persistence*
