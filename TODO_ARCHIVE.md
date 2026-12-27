@@ -1,3 +1,23 @@
+### ✅ [DONE] L62: Add neutral-content core rule
+
+> - **Note:** 2026-12-27, Review passed: agents/core/neutral.md states the neutral-content and no-shipped-denylist invariants declaratively without tool, OS, or VCS names; core.bundle loads it unconditionally after core/external; external.md unchanged; context --list shows the description and core bundle entry; catalog CI validation passes (62 rules, 9 bundles); released as MINOR
+
+Add a declarative core rule that keeps repository content neutral.
+
+Scope:
+- New `agents/core/neutral.md` with a `# Description:` first line, loaded unconditionally from `agents/core.bundle` next to `core/external`.
+- Invariant: tracked files, task texts, commit messages and external descriptions use neutral wording and never name internal tools or hosts or contain absolute home paths. Public tools that the reader needs to understand or reproduce the content may be named. No project denylist is shipped in the repository.
+- The rule is declarative only: it contains no commands and no VCS/OS/tool names; any verification (for example a home-path search) stays at project level.
+- The owning company name is not part of the rule.
+- `agents/core/external.md` stays unchanged.
+
+Acceptance criteria:
+- Catalog CI validation passes.
+- `context --list` shows the new rule description and `core` bundle includes it.
+- `agents/core/` stays free of specific languages, OS/VCS commands and external tool names.
+
+---
+
 ### ✅ [DONE] L60: Handoff rules do not close a task returned to a blocked state or to the planner
 
 > - **Depends on:** `L59`
@@ -342,28 +362,7 @@ Acceptance criteria:
 
 ---
 
-### ✅ [DONE] L42: Remove synchronous post-push CI and release verification rules
-
-> - **Depends on:** `L40`, `L41`
-> - **Note:** 2026-12-22, Verified removal of synchronous post-push CI and release verification rules across release/github-ci and adapters/todo-md; CI catalog validation, context --list, and todo --check pass
-
-- Update `agents/release/github-ci.md`:
-  - Remove the `Post-push CI & release verification` bullet completely (do not replace `gh run watch` with custom polling loops, `gh run list`, or post-push `gh release view` checks — pre-push local verification checks gate commits and tags before pushing, while remote CI and release workflows run asynchronously after push).
-  - Remove `and post-push remote CI/release verification (gh)` from `# Description:` on line 1 while preserving the `.github/workflows/ci.yml` verification gate (including single-runner or OS-matrix `test` jobs and `VERSION` tag parity) and the tag-triggered GitHub Release job invariants.
-- Update `agents/adapters/todo-md/review-push.md` and `agents/adapters/todo-md/work-push.md`:
-  - Remove all post-push remote CI and release verification clauses (and coupled post-push failure remediation or follow-up task instructions) from both rule bodies and `# Description:` headers so `vcs_mode=push` handoffs conclude push delivery asynchronously once local verification checks and the remote push (including any annotated `vX.Y.Z` release tag push) succeed.
-- Update `agents/adapters/todo-md/hygiene.md`:
-  - Remove `post-push CI/release verification,` from the list of workflow handoff steps in `Task specification scope & handoff orthogonality`.
-- Keep external CI failure handling strictly asynchronous in `agents/core/start.md`:
-  - Preserve `Start priority & instruction self-audit` priority for active or unrelated failing external build/CI pipelines surfaced at the start of a later session while keeping `agents/core/` free of provider-specific CLI names.
-- Acceptance criteria:
-  - Audit `agents/**/*.md`, `agents/**/*.bundle` (`context --list`), `AGENTS.md`, `README.md`, and `.github/workflows/ci.yml` so zero stale references to synchronous post-push CI or release watching (`gh run watch`, post-push `gh release view`, `gh run list --commit`, or `Post-push CI & release verification`) remain in active rules, bundles, tests, or documentation.
-  - Keep `# Description:` headers on line 1 accurate across modified rules, keep all `agents/**/*.md` lines `2..N` `<= 80` columns, and keep zero decorative `**` outside code spans.
-  - The catalog validation script in `.github/workflows/ci.yml`, `context --list`, and `todo --check` pass with zero cross-layer duplication or boundary leaks.
-- Bump: `PATCH`
-
----
-
+- ✅ [DONE] L42: Remove synchronous post-push CI and release verification rules — *2026-12-22, Verified removal of synchronous post-push CI and release verification rules across release/github-ci and adapters/todo-md; CI catalog validation, context --list, and todo --check pass* · depends: `L40`, `L41`
 - ✅ [DONE] L41: Forbid hardcoded target versions in tasks and keep task specs orthogonal to VCS handoff bricks — *2026-12-22, Verified L41: SSOT forbids precomputed target release versions, todo-md/hygiene enforces handoff-orthogonal task specs, and release/semver stays strictly within SemVer delta* · depends: `L40`
 - ✅ [DONE] L40: Add post-push GitHub Actions CI and release verification rules — *2026-12-22, Verified post-push CI/release verification rules, OS-matrix CI runner support, provider-agnostic todo-md push checks, and core start pipeline priority*
 - ✅ [DONE] L39: Align orchestrator milestone acceptance, work hygiene, and non-code orchestrator defaults — *2026-12-21, verified: orchestrator milestone acceptance, work hygiene loading across todo-md bundles, and non-code orchestrator defaults pass CI and cross-role checks*
