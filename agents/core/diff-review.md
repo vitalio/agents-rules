@@ -19,7 +19,8 @@
     (`edit + verification + full diff`) without committing, and re-audit the
     new diff. Once the printed diff passes all three gates with zero defects,
     emit the commit or task-closure step immediately in that reply without
-    asking the user for confirmation.
+    asking the user for confirmation when it belongs to the active task;
+    otherwise wait for the user's instruction to commit.
 - Guarded commit & closure steps (no file edits): A step that closes a task,
   commits, or publishes changes must never modify target deliverable or rule
   files (only task-backlog closure, dynamic release-version bumps, and any

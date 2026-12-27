@@ -1,7 +1,7 @@
 ### 🔎 [REVIEW] L50: Advisor roles (plan, design, law) change nothing without explicit agreement with the user
 
 > - **Depends on:** `L52`
-> - **Note:** Advisor posture added as one core rule for plan, design and law; duplicated agreement wording removed from role and backlog rules; catalog checks pass
+> - **Note:** Advisor posture added as one core rule; commit step in diff-review limited to the active task; catalog checks pass
 
 Problem: in the planning, design and legislative roles the agent is an advisor, but it has recorded backlog tasks and changed rules after discussion messages that were not instructions. The user expects to be involved in every decision in these roles and to correct the course before anything is written.
 
