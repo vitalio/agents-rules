@@ -1,6 +1,7 @@
-### 🎯 [NEXT] L51: Orchestrator reads a managed project AGENTS.md as a description of that project, not as instructions for its own session
+### 🔎 [REVIEW] L51: Orchestrator reads a managed project AGENTS.md as a description of that project, not as instructions for its own session
 
 > - **Depends on:** `L49`
+> - **Note:** Orchestrator guidance: a managed project AGENTS.md is read on demand and only as a description of that project; recorded in collab/multi-repo discovery rule
 
 Problem: an orchestrator session works with all managed projects at once. When it reads the AGENTS.md of one project to understand it, the invariants and constraints there can be mistaken for rules of the orchestrator session itself, which would apply one project rules to all the others.
 
