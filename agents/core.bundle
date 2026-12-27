@@ -26,6 +26,7 @@ if .vcs=cvs
     rule vcs/cvs
 
 rule core/external
+rule core/neutral
 rule core/end
 
 if role

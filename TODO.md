@@ -1,4 +1,6 @@
-### 🎯 [NEXT] L62: Add neutral-content core rule
+### 🔎 [REVIEW] L62: Add neutral-content core rule
+
+> - **Note:** Added agents/core/neutral.md (neutral wording, no internal tool or host names or absolute home paths, public tools only when needed, no shipped denylist) and loaded it unconditionally from core.bundle after core/external; catalog CI passes
 
 Add a declarative core rule that keeps repository content neutral.
 
