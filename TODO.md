@@ -1,25 +1,3 @@
-### 🔎 [REVIEW] L48: Review this repository AGENTS.md against the strengthened authoring rules
-
-> - **Depends on:** `L47`
-> - **Note:** Trimmed AGENTS.md to project-specific invariants; catalog CI passes
-
-Review `AGENTS.md` of this repository against the audit checklist in `agents/role/law.md` (allowed content, forbidden content, refactor test).
-
-Scope of edits to `AGENTS.md`:
-- Shrink the introductory paragraph: drop the restatement of workflow, locale, Git, authoring and release rules that the session already loads from bundles.
-- Remove file names (the thin alias bundle, the standalone bootstrap bundle, the CI workflow file); describe those exceptions by role instead.
-- Reduce the CI gate item to one invariant: every change to `agents/`, `.context.bundle`, or `AGENTS.md` must pass the catalog CI validation; drop the enumeration of internal checks.
-- Reduce the `L*` / `role=law` item to a one-line routing rule.
-- Keep the taxonomy principles and the dynamic discovery rule unchanged.
-- Delete removed detail by default; add a `docs/adr/` record only if valuable rationale would otherwise be lost.
-
-Acceptance criteria:
-- `AGENTS.md` passes every item of the `agents/role/law.md` checklist: no file, module or function names, no restatement of loaded rules, no implementation walk-throughs, no stale references.
-- The catalog CI checks pass.
-- No release bump: only `AGENTS.md` (and optionally an ADR) changes, no shipped deliverables.
-
----
-
 ### 🎯 [NEXT] L52: Edit project AGENTS.md only in the legislative role; other roles escalate through a task
 
 > - **Depends on:** `L48`

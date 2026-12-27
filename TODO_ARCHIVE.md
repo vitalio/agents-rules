@@ -1,3 +1,25 @@
+### ✅ [DONE] L48: Review this repository AGENTS.md against the strengthened authoring rules
+
+> - **Depends on:** `L47`
+> - **Note:** 2026-12-27, Review passed: AGENTS.md meets law.md checklist (no file/function names, no restated rules, no stale refs); catalog CI passes; no release, AGENTS.md is not a shipped deliverable
+
+Review `AGENTS.md` of this repository against the audit checklist in `agents/role/law.md` (allowed content, forbidden content, refactor test).
+
+Scope of edits to `AGENTS.md`:
+- Shrink the introductory paragraph: drop the restatement of workflow, locale, Git, authoring and release rules that the session already loads from bundles.
+- Remove file names (the thin alias bundle, the standalone bootstrap bundle, the CI workflow file); describe those exceptions by role instead.
+- Reduce the CI gate item to one invariant: every change to `agents/`, `.context.bundle`, or `AGENTS.md` must pass the catalog CI validation; drop the enumeration of internal checks.
+- Reduce the `L*` / `role=law` item to a one-line routing rule.
+- Keep the taxonomy principles and the dynamic discovery rule unchanged.
+- Delete removed detail by default; add a `docs/adr/` record only if valuable rationale would otherwise be lost.
+
+Acceptance criteria:
+- `AGENTS.md` passes every item of the `agents/role/law.md` checklist: no file, module or function names, no restatement of loaded rules, no implementation walk-throughs, no stale references.
+- The catalog CI checks pass.
+- No release bump: only `AGENTS.md` (and optionally an ADR) changes, no shipped deliverables.
+
+---
+
 ### ✅ [DONE] L47: Strengthen AGENTS.md authoring rules: no implementation details
 
 > - **Note:** 2026-12-27, Pass: authoring checklist in law role audit, docs split rule tightened without duplication; catalog CI checks pass
@@ -340,19 +362,7 @@ Acceptance criteria:
 
 ---
 
-### ✅ [DONE] L28: Require English in tests, fixtures, and examples in core/locale
-
-> - **Note:** 2026-12-06, Tighten child task isolation, artifact locale, and WIP persistence
-
-- Bump: `PATCH`
-- Tighten `agents/core/locale.md` (`Language & date locale`) so the `{{lang:English}}` rule explicitly covers tests, test fixtures, sample inputs/headers, and task or documentation examples alongside code, comments, output strings, project files, docs, and commit messages:
-  - Explicitly forbid non-English prose, quotes, and non-English language tags or sample headers in repository files, translating any quoted user examples before writing them to disk.
-  - Note that multi-byte UTF-8 or wide-character tests should use short neutral Unicode tokens (for example `café` or `日本語`) rather than chat-language text.
-- Acceptance criteria:
-  - `agents/core/locale.md` remains concise (`<= 80` columns, no decorative `**`, no language/tool specifics) and passes the `.github/workflows/ci.yml` catalog verification checks.
-
----
-
+- ✅ [DONE] L28: Require English in tests, fixtures, and examples in core/locale — *2026-12-06, Tighten child task isolation, artifact locale, and WIP persistence*
 - ✅ [DONE] L26: Forbid cross-repository ADR and task references in child repository task bodies — *2026-12-06, Tighten child task isolation, artifact locale, and WIP persistence*
 - ✅ [DONE] L27: Decouple code-heavy core rules and split lightweight todo-md bricks for non-code repositories — *2026-12-05, Add code=0 gate in core.bundle and lightweight adapters/todo-md-lite bundle*
 - ✅ [DONE] L25: Crystallize AGENTS.md delta and align design/release rule boundaries — *2026-11-30, crystallized AGENTS.md delta and aligned design/release rule boundaries*
