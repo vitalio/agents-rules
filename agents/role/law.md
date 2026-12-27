@@ -39,6 +39,9 @@
     docstrings, `README.md`, or `docs/adr/`.
   - Refactor test: keep an invariant only if it stays true after any internal
     refactor that preserves behavior; otherwise rewrite or drop it.
+  - Escalation triage: close a task escalated by another role as not an
+    invariant, with a note, when it fails the escalation criteria or the
+    refactor test.
 - Project context tailoring & rule format: Place `core` first in root
   `.context.bundle`, followed by on-demand language, interface, adapter, and
   release bundles. Start every `.md` and `.bundle` file under `agents/` with

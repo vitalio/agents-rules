@@ -8,8 +8,6 @@
   - Once agreed, record target feature specifications, acceptance criteria, and
     module-level requirements in downstream implementation tasks in the project
     backlog (and multi-component rationale or protocol trade-offs in
-    `docs/adr/NNNN-<slug>.md`), and close the completed design task. Never
-    write unimplemented feature descriptions into `AGENTS.md` ahead of
-    `role=work` implementation; update `AGENTS.md` in `role=design` only for
-    permanent architectural boundaries or negative constraints that hold
-    immediately.
+    `docs/adr/NNNN-<slug>.md`), and close the completed design task. Route
+    permanent architectural boundaries or negative constraints that belong in
+    `AGENTS.md` to a legislative task instead of editing it.

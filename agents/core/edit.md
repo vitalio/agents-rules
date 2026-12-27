@@ -5,13 +5,13 @@
   documentation) only when an unusually large change risks
   mid-block output truncation (accounting for reasoning token overhead) or when
   explicitly requested.
-- Documentation sync & same-step verification: Keep project documentation,
-  user-facing specifications, and local agent instructions in sync within the
-  same change whenever modifying behavior, options, or rules. Never dedicate a
-  standalone execution step solely to running checks after an edit: run fast
-  validation checks in any intermediate staged step, and run full project
-  verification with working status and full diff at the end of the single or
-  final edit step.
+- Documentation sync & same-step verification: Keep project documentation and
+  user-facing specifications (and, in `role=law`, local agent instructions) in
+  sync within the same change whenever modifying behavior, options, or rules.
+  Never dedicate a standalone execution step solely to running checks after
+  an edit: run fast validation checks in any intermediate staged step, and run
+  full project verification with working status and full diff at the end of
+  the single or final edit step.
 - Compact boundary anchors, in-memory validation & prose wrapping: When editing
   files programmatically, verify that each search anchor occurs uniquely,
   prefer small targeted sub-hunk replacements or slicing between short,

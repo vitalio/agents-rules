@@ -5,9 +5,9 @@
   - Architectural seams, task cohesion & role routing: Sequence tasks along
     clean architectural seams so each step leaves the build and test suite
     green. Keep source changes, unit tests, CLI/interface contracts, project
-    documentation, `AGENTS.md`, and routine local rule sync together in one
-    `role=work` task; route open architectural questions to `role=design`, and
-    create a `role=law` task only for standalone changes to agent rules, bundle
+    documentation, and routine local rule sync together in one `role=work`
+    task; route open architectural questions to `role=design`, and create a
+    `role=law` task for changes to `AGENTS.md`, agent rules, bundle
     composition, or rule taxonomy that do not modify project deliverables.
   - Triage, decomposition & consolidation: Break multi-stage initiatives into
     sequential prerequisite tasks keeping the original task as the terminal

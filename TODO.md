@@ -1,6 +1,7 @@
-### 🎯 [NEXT] L52: Edit project AGENTS.md only in the legislative role; other roles escalate through a task
+### 🔎 [REVIEW] L52: Edit project AGENTS.md only in the legislative role; other roles escalate through a task
 
 > - **Depends on:** `L48`
+> - **Note:** AGENTS.md edits restricted to the legislative role; escalation criteria added once to collab/docs, plan/design/edit/backlog rules aligned
 
 Problem: roles that do not load the AGENTS.md authoring guidance (worker, planner, designer) edit AGENTS.md and add implementation detail, records of single incidents, and copies of rules the session already loads.
 

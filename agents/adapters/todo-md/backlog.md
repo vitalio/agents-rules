@@ -6,7 +6,7 @@
 - `plan`/`design` backlog closure: In `role=design` and `role=plan`, once the
   user agrees on the design or task breakdown, close any active `D*` task with
   `{{cmd:todo}} --done <ID>` and commit (and push on Git when a remote is
-  configured) any agreed `docs/adr/`, `AGENTS.md`, in-repo `TODO.md` /
-  `TODO_ARCHIVE.md` updates, and any child-repository `TODO.md` /
-  `TODO_ARCHIVE.md` updates made during an orchestrator `plan` or `design`
-  session without bumping `VERSION` or tagging a release.
+  configured) any agreed `docs/adr/`, in-repo `TODO.md` / `TODO_ARCHIVE.md`
+  updates, and any child-repository `TODO.md` / `TODO_ARCHIVE.md` updates made
+  during an orchestrator `plan` or `design` session without bumping `VERSION`
+  or tagging a release.
