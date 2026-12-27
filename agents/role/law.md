@@ -28,6 +28,17 @@
   defect or tightening opportunity, emit a fix-and-diff step
   (`edit + verification + full diff`) and re-audit until a full crystallization
   pass converges with zero findings.
+  Audit every `AGENTS.md` edit against this checklist:
+  - Allowed content: product and architectural philosophy, cross-file
+    invariants, negative constraints, component boundaries, and verification
+    commands, stated as the project-specific delta only.
+  - Forbidden content: names of source files, modules, functions, classes, or
+    private helpers; per-module responsibilities; algorithm or protocol
+    walk-throughs; copies of `README.md` or `--help` content; restatements of
+    rules the session already loads from bundles. Move such detail to code
+    docstrings, `README.md`, or `docs/adr/`.
+  - Refactor test: keep an invariant only if it stays true after any internal
+    refactor that preserves behavior; otherwise rewrite or drop it.
 - Project context tailoring & rule format: Place `core` first in root
   `.context.bundle`, followed by on-demand language, interface, adapter, and
   release bundles. Start every `.md` and `.bundle` file under `agents/` with

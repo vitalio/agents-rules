@@ -1,12 +1,10 @@
 # Description: Opt-in repository documentation structure (README.md vs AGENTS.md split, progressive disclosure, and docs/adr/)
 - Documentation split (`README.md` vs `AGENTS.md`): Separate human-facing
   project reference in `README.md` from internal agent instructions in
-  `AGENTS.md`. Keep `AGENTS.md` a concise internal delta guide covering the
-  project's core product and architectural philosophy, cross-file invariants,
-  negative constraints, and verification steps that an agent cannot infer from
-  the directory tree or built-in interface help — without per-file source or
-  test inventories, private helper lists, `README.md` or interface-reference
-  duplication, or unimplemented backlog feature specs.
+  `AGENTS.md`. Keep `AGENTS.md` a concise delta guide of project-specific
+  philosophy, invariants, negative constraints, and verification commands;
+  route implementation detail to code docstrings, `README.md`, or `docs/adr/`,
+  and never specify unimplemented backlog features in it.
 - `README.md` progressive disclosure: Open `README.md` with a one-line purpose
   tagline and a concise high-level overview (plus a directory map in
   multi-component repositories) before installation or primary entry points,

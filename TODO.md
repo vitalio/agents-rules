@@ -1,4 +1,6 @@
-### 🎯 [NEXT] L47: Strengthen AGENTS.md authoring rules: no implementation details
+### 🔎 [REVIEW] L47: Strengthen AGENTS.md authoring rules: no implementation details
+
+> - **Note:** AGENTS.md authoring criteria added to the law role audit; documentation split rule tightened
 
 Problem: project AGENTS.md files grew implementation details (source module and file names, function and class names, per-module responsibilities, step-by-step behavior). They go stale on refactors and duplicate code and README content. The existing documentation split rule forbids per-file inventories, but is too weak to prevent this.
 
