@@ -180,7 +180,7 @@ and `Vcs-Mode` in `role=review` (`adapters/todo-md` only).
   (`adapters/todo-md.bundle`, `adapters/todo-md-lite.bundle`).
 - `agents/collab/`, `agents/os/`, `agents/vcs/`, `agents/release/`,
   `agents/bootstrap/` — opt-in repository and multi-repository collaboration
-  conventions (`collab/commits.md`, `collab/docs.md`, `collab/multi-repo.md`),
+  conventions (`collab/commits.md`, `collab/docs.md`, `collab/multi-repo/`),
   POSIX platform, version control, release (`release.bundle`), repository
   bootstrap (`bootstrap.bundle`, including `vitalio/todo-md` and
   `vitalio/context-bundle:bundle`), and multi-repo orchestration

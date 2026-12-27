@@ -1,2 +1,9 @@
-# Description: Multi-repository orchestrator bundle (cross-repository task decomposition and dependency boundaries)
-rule collab/multi-repo
+# Description: Multi-repository orchestrator bundle (cross-project dependency edges, milestone tasks, child task recording, and cross-repository integration)
+rule collab/multi-repo/edges
+rule collab/multi-repo/milestones
+rule collab/multi-repo/discovery
+rule collab/multi-repo/project-agents-md
+rule collab/multi-repo/child-tasks
+rule collab/multi-repo/adr
+rule collab/multi-repo/backlog-commits
+rule collab/multi-repo/integration

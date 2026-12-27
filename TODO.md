@@ -1,6 +1,7 @@
-### 🎯 [NEXT] L53: Rework orchestrator guidance: role, milestone tasks, edge notation, single-topic rules
+### 🔎 [REVIEW] L53: Rework orchestrator guidance: role, milestone tasks, edge notation, single-topic rules
 
 > - **Depends on:** `L49`, `L51`
+> - **Note:** Orchestrator guidance split into single-topic rules; orchestrator function, milestone tasks, and edge notation stated; catalog checks pass
 
 Problem: the multi-repository guidance packs several topics into dense paragraphs and never states the orchestrator purpose positively. A session read the rule about avoiding empty wrapper tasks as a ban on recording a cross-project edge.
 
