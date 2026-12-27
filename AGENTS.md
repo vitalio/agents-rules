@@ -40,12 +40,8 @@ agents.
   documentation).
 - CI catalog verification gate: Every change to `agents/`, `.context.bundle`,
   or `AGENTS.md` must pass the catalog CI validation.
-- Dynamic discovery & scoped vertical catalog audit: Never list directory
-  contents or static file inventories inside `AGENTS.md` or `README.md`
-  (inspect the rule catalog dynamically via `context --list` and
-  `context --tree`). Before proposing or editing any rule or bundle in
-  `agents/`, use `context --list` to scan rule descriptions and batch-read
-  related rules along the affected vertical hierarchy (`core/` <-> `role/` <->
-  target `lang/*`, `cli/`, `adapters/*`, or `release/` subtree) to eliminate
-  cross-layer contradictions or duplication without dumping unrelated subtrees
-  into context.
+- Dynamic catalog discovery: Never list directory contents or static file
+  inventories inside `AGENTS.md` or `README.md`. Before proposing or editing
+  any rule or bundle in `agents/`, discover the files of its vertical
+  hierarchy dynamically: scan rule descriptions via `context --list` and the
+  catalog layout via `context --tree`.

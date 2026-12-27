@@ -1,4 +1,4 @@
-# Description: Iterative crystallization audit of rules and instructions (integrity, consistency, non-redundancy) with named checks, repeated until a pass has zero findings
+# Description: Iterative crystallization audit of rules and instructions across their vertical hierarchy (integrity, consistency, non-redundancy) with named checks, repeated until a pass has zero findings
 - Iterative crystallization audit: After every edit step on rules, bundles, or
   `AGENTS.md`, once its diff is printed and before the next edit-and-diff,
   commit, or closure step, print an audit pass in chat across the touched
@@ -7,6 +7,11 @@
   (references, descriptions, and documentation stay valid and in sync),
   consistency (no contradictions between files or layers), and
   non-redundancy (no duplicated or superfluous rules and no prompt bloat).
+  - Vertical hierarchy: The hierarchy of a touched file comprises the
+    bundles and rules that load it or are loaded with it, its counterparts
+    on the other layers (core, role, adapters), every rule that acts on the
+    same state or step as the change, and the project `AGENTS.md`. Read
+    every file of the hierarchy in the session before printing the pass.
   - Named check: Back the conclusion of each part with the check behind it:
     the output of a command run after the last edit, or a quotation of the
     line read. A statement that there are no findings is valid only together

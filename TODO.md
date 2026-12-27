@@ -1,4 +1,6 @@
-### 🎯 [NEXT] L61: Crystallization rule defines the vertical hierarchy of an audit pass
+### 🔎 [REVIEW] L61: Crystallization rule defines the vertical hierarchy of an audit pass
+
+> - **Note:** Crystallization rule defines the vertical hierarchy and requires reading it before a pass; AGENTS.md keeps only catalog discovery via context --list/--tree
 
 Problem: the crystallization rule requires a pass across the touched files and their vertical hierarchy but never defines what that hierarchy contains; the method is described only in `AGENTS.md`. During L54 this let a pass skip the handoff rules that act on the same task status.
 Required outcome:
