@@ -1,3 +1,19 @@
+### ✅ [DONE] L57: Crystallization audit leaves no verifiable trace and is skipped in law sessions
+
+> - **Note:** 2026-12-27, Review pass: three-part printed crystallization audit gated before edit, commit, and closure steps; separate from diff audit; handoff rules aligned; catalog checks pass
+
+- Bump: `PATCH`
+- Problem: in a law session the loaded iterative crystallization audit was not run as an explicit per-step pass. The agent wrote one combined audit at the end that merged the three-gate diff audit with the crystallization audit, and made several edit-and-diff steps (including ones with wrapping and wording defects) without a fresh pass after each. Root causes: (a) the rule says "after every edit" and "before commit" but ties the pass to no concrete moment, while the reply between steps is limited to a few sentences; (b) the pre-commit diff audit has a similar shape and is taken as a substitute; (c) the rule defines no verifiable form, so a skipped audit cannot be told from a performed one; (d) the loop ends on a pass with zero findings, but printing that pass is not required.
+- Required outcome (invariant): every audit pass printed in chat names integrity, consistency, and non-redundancy separately, each with a concrete finding or an explicit statement that there is none; no further edit-and-diff step and no commit or closure step is emitted until a pass with zero findings on the latest diff has been printed.
+
+Acceptance criteria:
+- The crystallization audit rule requires the three named parts in every pass and a printed zero-findings pass on the latest diff before any commit or closure step.
+- The pre-commit diff audit and the crystallization audit are stated as separate passes, with no wording that lets one stand in for the other.
+- No contradiction or duplication remains between the rule, the legislative role rules, and the diff review rule.
+- The catalog checks of the repository pass.
+
+---
+
 ### ✅ [DONE] L49: Orchestrator records child tasks in general terms as NEW and leaves details to the project planner
 
 > - **Depends on:** `L55`
@@ -343,25 +359,7 @@ Acceptance criteria:
 
 ---
 
-### ✅ [DONE] L33: Include vitalio/context-bundle:bundle directive reference rule in role=law and bootstrap.bundle
-
-> - **Note:** 2026-12-15
-
-- Bump: `MINOR`
-- Wire the exported `vitalio/context-bundle:bundle` directive-language reference rule into legislative (`role=law`) and repository-bootstrap sessions across `agents/core.bundle`, `agents/bootstrap/bootstrap.bundle`, `agents/role/law.md`, `AGENTS.md`, and `README.md`:
-  - **`agents/core.bundle`**:
-    - Load `rule vitalio/context-bundle:bundle` when `role=law` (inside an `if role=law` guard in the role-conditional Layer 2 section of `agents/core.bundle`) so every `role=law` session automatically receives the complete `.context.bundle` and `.bundle` directive syntax (`let <k>=$(<cmd>)`, `file $(<cmd>)`, `workdir`, `mount`, `header`, `if`/`elif`/`else`, `.var` builtins, and `--trust`) with zero token overhead in `work`, `review`, `plan`, or `design` sessions.
-  - **`agents/bootstrap/bootstrap.bundle`**:
-    - Load `rule vitalio/context-bundle:bundle` in `agents/bootstrap/bootstrap.bundle` so greenfield and existing-repository bootstrap sessions (`role=design` with `bootstrap`) have the full `.context.bundle` directive reference when scaffolding `.context.bundle`.
-  - **`agents/role/law.md` & docs (`AGENTS.md`, `README.md`)**:
-    - Keep `agents/role/law.md` focused on legislative rigor, core-first taxonomy, iterative crystallization audits, and project tailoring conventions without duplicating the directive-level grammar provided by `vitalio/context-bundle:bundle`.
-    - Update `README.md` and `AGENTS.md` to reflect that `core.bundle` (`if role=law`) and `bootstrap.bundle` include `vitalio/context-bundle:bundle`.
-- Acceptance criteria:
-  - `agents/core.bundle` includes `rule vitalio/context-bundle:bundle` under `if role=law`, and `agents/bootstrap/bootstrap.bundle` includes `rule vitalio/context-bundle:bundle`.
-  - All `.md` and `.bundle` files under `agents/` and `AGENTS.md` pass the validation checks in `.github/workflows/ci.yml` (`<= 80` columns for rules, `# Description:` header on line 1, no decorative bold outside code, valid `.bundle` directives and conditions).
-
----
-
+- ✅ [DONE] L33: Include vitalio/context-bundle:bundle directive reference rule in role=law and bootstrap.bundle — *2026-12-15*
 - ✅ [DONE] L32: Require committing and pushing modified child-repository backlog files and auditing workspace status in orchestrator sessions — *2026-12-15*
 - ✅ [DONE] L31: Migrate agents/*.bundle if/elif conditions to canonical |, and/or, and unary key/!key syntax — *2026-12-14, Migrated agents/\*.bundle conditions, rule/doc references, and CI validator to canonical |, and/or, and unary key/!key syntax, and tightened pre-commit crystallization gate in role/law*
 - ✅ [DONE] L30: Clarify bootstrap rules for existing repositories, dynamic .context.bundle assembly, and AGENTS.md boundaries — *2026-12-14, Follow-up from work-tunnel bootstrap review*

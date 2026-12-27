@@ -1,19 +1,3 @@
-### 🔎 [REVIEW] L57: Crystallization audit leaves no verifiable trace and is skipped in law sessions
-
-> - **Note:** Crystallization audit now requires a printed three-part pass per edit step and a zero-findings pass before commit; kept separate from the diff audit
-
-- Bump: `PATCH`
-- Problem: in a law session the loaded iterative crystallization audit was not run as an explicit per-step pass. The agent wrote one combined audit at the end that merged the three-gate diff audit with the crystallization audit, and made several edit-and-diff steps (including ones with wrapping and wording defects) without a fresh pass after each. Root causes: (a) the rule says "after every edit" and "before commit" but ties the pass to no concrete moment, while the reply between steps is limited to a few sentences; (b) the pre-commit diff audit has a similar shape and is taken as a substitute; (c) the rule defines no verifiable form, so a skipped audit cannot be told from a performed one; (d) the loop ends on a pass with zero findings, but printing that pass is not required.
-- Required outcome (invariant): every audit pass printed in chat names integrity, consistency, and non-redundancy separately, each with a concrete finding or an explicit statement that there is none; no further edit-and-diff step and no commit or closure step is emitted until a pass with zero findings on the latest diff has been printed.
-
-Acceptance criteria:
-- The crystallization audit rule requires the three named parts in every pass and a printed zero-findings pass on the latest diff before any commit or closure step.
-- The pre-commit diff audit and the crystallization audit are stated as separate passes, with no wording that lets one stand in for the other.
-- No contradiction or duplication remains between the rule, the legislative role rules, and the diff review rule.
-- The catalog checks of the repository pass.
-
----
-
 ### 🎯 [NEXT] L51: Orchestrator reads a managed project AGENTS.md as a description of that project, not as instructions for its own session
 
 > - **Depends on:** `L49`
