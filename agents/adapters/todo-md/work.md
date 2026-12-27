@@ -8,10 +8,7 @@
   execute the `To fix` remediation checklist rather than redoing completed
   work from scratch. Record unrelated out-of-scope findings as unlinked `NEW`
   tasks (without `--depends`) via
-  `{{cmd:todo}} --add <PREFIX> "<title>" -b "<problem and impact>"` (whereas
-  newly discovered child prerequisite tasks during orchestrator milestone
-  verification are wired into the milestone task via `--depends`, and the
-  milestone is reset from `WIP` to `NEXT` so it returns to a blocked state).
+  `{{cmd:todo}} --add <PREFIX> "<title>" -b "<problem and impact>"`.
 - Intermediate `WIP` progress persistence: When pausing or ending a session
   while a multi-step `WIP` task remains incomplete (and not returned to a
   blocked state), persist progress via
