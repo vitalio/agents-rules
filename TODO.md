@@ -1,23 +1,3 @@
-### 🎯 [NEXT] L49: Orchestrator records child tasks in general terms as NEW and leaves details to the project planner
-
-Principle: when an orchestrator records a task in a managed project backlog, it states what is needed and why, in general terms, and leaves the task as NEW. The planner inside the owning project has more context about that project; it refines the details, wires the dependencies inside the project, and promotes the task to NEXT.
-
-Stays with the orchestrator (not left to the planner):
-- Requirements the user has explicitly agreed (for example default behaviors and limits), stated as behavior.
-- Contracts between repositories (names and meaning of options, entries or messages that two repositories must agree on), stated as what the interface promises, not how it is implemented.
-- Acceptance criteria at the level of observable behavior.
-
-Left to the project planner and executor: file and module choice, internal structure, test layout, ordering of tasks inside the project, and readiness (NEW to NEXT).
-
-Required outcome: the orchestrator guidance and any conflicting guidance about task readiness and about the detail level of child task bodies agree with this principle, without duplicated or contradicting rules. Cross-repository dependency edges stay in the orchestrator backlog and may point at NEW tasks (they simply stay blocked until promotion).
-
-Acceptance criteria:
-- A child task written under the new guidance contains no file or module names and no implementation steps, is NEW, and still carries the agreed requirements and cross-repository contracts.
-- No remaining rule demands file-level context in child task bodies or immediate NEXT status for orchestrator-created tasks.
-- The catalog checks of the repository pass.
-
----
-
 ### 🎯 [NEXT] L47: Strengthen AGENTS.md authoring rules: no implementation details
 
 Problem: project AGENTS.md files grew implementation details (source module and file names, function and class names, per-module responsibilities, step-by-step behavior). They go stale on refactors and duplicate code and README content. The existing documentation split rule forbids per-file inventories, but is too weak to prevent this.
@@ -38,9 +18,28 @@ Additional required:
 
 ---
 
+### 🎯 [NEXT] L52: Edit project AGENTS.md only in the legislative role; other roles escalate through a task
+
+> - **Depends on:** `L48`
+
+Problem: roles that do not load the AGENTS.md authoring guidance (worker, planner, designer) edit AGENTS.md and add implementation detail, records of single incidents, and copies of rules the session already loads.
+
+Required outcome: only the legislative role edits a project AGENTS.md. The one exception is the initial creation of the file by the bootstrap role. Any other role that finds a needed change records a legislative task instead of editing, stating the problem, the evidence, and the proposed invariant in one sentence (no ready text).
+
+Allowed reasons to escalate: a new invariant or negative constraint that must survive any refactor and cannot be inferred from code, README or help output; a changed boundary between components; a changed verification command; a stale or contradicting statement.
+Not allowed reasons: descriptions of how things work, lists of files or modules, feature descriptions, records of single incidents.
+The legislative role may close an escalation as not an invariant, with a note.
+
+Acceptance criteria:
+- Guidance that places AGENTS.md edits into worker tasks, or lets the planning and design roles edit or commit AGENTS.md, is aligned with this rule without duplicated or contradicting text.
+- The escalation criteria exist once and are visible to every role that can escalate.
+- The catalog checks of the repository pass.
+
+---
+
 ### 🎯 [NEXT] L50: Advisor roles (plan, design, law) change nothing without explicit agreement with the user
 
-> - **Depends on:** `L47`
+> - **Depends on:** `L52`
 
 Problem: in the planning, design and legislative roles the agent is an advisor, but it has recorded backlog tasks and changed rules after discussion messages that were not instructions. The user expects to be involved in every decision in these roles and to correct the course before anything is written.
 
@@ -48,6 +47,48 @@ Required outcome: in these roles the agent changes backlog tasks and rule or gui
 
 Acceptance criteria:
 - The guidance of the three roles agrees on this posture without duplicated or contradicting rules.
+- The catalog checks of the repository pass.
+
+---
+
+### 🎯 [NEXT] L55: Bootstrap role: interview, minimal project files, and first design and legislative tasks
+
+> - **Depends on:** `L50`
+
+Problem: the bootstrap entry runs in the design role, so the first AGENTS.md is written without the authoring criteria, and the bootstrap guidance lists the bundle composition of a coordinating repository explicitly, which goes stale when the composition changes.
+
+Required outcome:
+- Bootstrap is its own role, visible in the session header.
+- It interviews the user about project purpose, rules to load, and whether a separate design stage is needed; then creates a minimal .context.bundle, AGENTS.md and TODO.md without overwriting existing files. The initial AGENTS.md holds only what the interview established (purpose, philosophy, verification commands if known), with no architecture that is not yet designed.
+- When a design stage is needed it records a design task (NEXT) containing the interview requirements, and a legislative task (NEW) that depends on the design task and refines the project bundle, AGENTS.md and local rules after the design.
+- This is the one exception to the rule that only the legislative role edits AGENTS.md.
+- The explicit list of bundles for a coordinating repository is removed from the guidance; the composition is derived from the catalog.
+
+Acceptance criteria:
+- A bootstrap session on an empty repository ends with the three project files and the two linked tasks.
+- No duplicated bundle composition remains in the guidance.
+- The catalog checks of the repository pass.
+
+---
+
+### 🎯 [NEXT] L49: Orchestrator records child tasks in general terms as NEW and leaves details to the project planner
+
+> - **Depends on:** `L55`
+
+Principle: when an orchestrator records a task in a managed project backlog, it states what is needed and why, in general terms, and leaves the task as NEW. The planner inside the owning project has more context about that project; it refines the details, wires the dependencies inside the project, and promotes the task to NEXT.
+
+Stays with the orchestrator (not left to the planner):
+- Requirements the user has explicitly agreed (for example default behaviors and limits), stated as behavior.
+- Contracts between repositories (names and meaning of options, entries or messages that two repositories must agree on), stated as what the interface promises, not how it is implemented.
+- Acceptance criteria at the level of observable behavior.
+
+Left to the project planner and executor: file and module choice, internal structure, test layout, ordering of tasks inside the project, and readiness (NEW to NEXT).
+
+Required outcome: the orchestrator guidance and any conflicting guidance about task readiness and about the detail level of child task bodies agree with this principle, without duplicated or contradicting rules. Cross-repository dependency edges stay in the orchestrator backlog and may point at NEW tasks (they simply stay blocked until promotion).
+
+Acceptance criteria:
+- A child task written under the new guidance contains no file or module names and no implementation steps, is NEW, and still carries the agreed requirements and cross-repository contracts.
+- No remaining rule demands file-level context in child task bodies or immediate NEXT status for orchestrator-created tasks.
 - The catalog checks of the repository pass.
 
 ---
@@ -66,38 +107,7 @@ Acceptance criteria:
 
 ---
 
-### ⚪ [NEW] L48: Review this repository AGENTS.md against the strengthened authoring rules
-
-> - **Depends on:** `L47`
-
-Review AGENTS.md of this repository after the AGENTS.md authoring rules are tightened: remove file, module and function names and any implementation walk-through; keep philosophy, invariants, negative constraints, boundaries and verification commands. Move needed detail into a docs/adr record or the rule files themselves.
-
-Acceptance criteria:
-- AGENTS.md contains no implementation inventories and no stale references.
-- The catalog CI checks pass.
-
----
-
-### ⚪ [NEW] L52: Edit project AGENTS.md only in the legislative role; other roles escalate through a task
-
-> - **Depends on:** `L47`
-
-Problem: roles that do not load the AGENTS.md authoring guidance (worker, planner, designer) edit AGENTS.md and add implementation detail, records of single incidents, and copies of rules the session already loads.
-
-Required outcome: only the legislative role edits a project AGENTS.md. The one exception is the initial creation of the file by the bootstrap role. Any other role that finds a needed change records a legislative task instead of editing, stating the problem, the evidence, and the proposed invariant in one sentence (no ready text).
-
-Allowed reasons to escalate: a new invariant or negative constraint that must survive any refactor and cannot be inferred from code, README or help output; a changed boundary between components; a changed verification command; a stale or contradicting statement.
-Not allowed reasons: descriptions of how things work, lists of files or modules, feature descriptions, records of single incidents.
-The legislative role may close an escalation as not an invariant, with a note.
-
-Acceptance criteria:
-- Guidance that places AGENTS.md edits into worker tasks, or lets the planning and design roles edit or commit AGENTS.md, is aligned with this rule without duplicated or contradicting text.
-- The escalation criteria exist once and are visible to every role that can escalate.
-- The catalog checks of the repository pass.
-
----
-
-### ⚪ [NEW] L53: Rework orchestrator guidance: role, milestone tasks, edge notation, single-topic rules
+### 🎯 [NEXT] L53: Rework orchestrator guidance: role, milestone tasks, edge notation, single-topic rules
 
 > - **Depends on:** `L49`, `L51`
 
@@ -115,7 +125,9 @@ Acceptance criteria:
 
 ---
 
-### ⚪ [NEW] L54: Worker handles inconsistencies found during implementation
+### 🎯 [NEXT] L54: Worker handles inconsistencies found during implementation
+
+> - **Depends on:** `L53`
 
 Problem: a worker that finds a mismatch the planner or designer did not foresee has no guidance on what to do.
 
@@ -130,27 +142,9 @@ Acceptance criteria:
 
 ---
 
-### ⚪ [NEW] L55: Bootstrap role: interview, minimal project files, and first design and legislative tasks
+### 🎯 [NEXT] L56: Claims about what rules or tools forbid or allow are backed by a quotation or a check
 
-> - **Depends on:** `L52`
-
-Problem: the bootstrap entry runs in the design role, so the first AGENTS.md is written without the authoring criteria, and the bootstrap guidance lists the bundle composition of a coordinating repository explicitly, which goes stale when the composition changes.
-
-Required outcome:
-- Bootstrap is its own role, visible in the session header.
-- It interviews the user about project purpose, rules to load, and whether a separate design stage is needed; then creates a minimal .context.bundle, AGENTS.md and TODO.md without overwriting existing files. The initial AGENTS.md holds only what the interview established (purpose, philosophy, verification commands if known), with no architecture that is not yet designed.
-- When a design stage is needed it records a design task (NEXT) containing the interview requirements, and a legislative task (NEW) that depends on the design task and refines the project bundle, AGENTS.md and local rules after the design.
-- This is the one exception to the rule that only the legislative role edits AGENTS.md.
-- The explicit list of bundles for a coordinating repository is removed from the guidance; the composition is derived from the catalog.
-
-Acceptance criteria:
-- A bootstrap session on an empty repository ends with the three project files and the two linked tasks.
-- No duplicated bundle composition remains in the guidance.
-- The catalog checks of the repository pass.
-
----
-
-### ⚪ [NEW] L56: Claims about what rules or tools forbid or allow are backed by a quotation or a check
+> - **Depends on:** `L54`
 
 Problem: an agent stated that repository rules forbid an action without quoting the rule or testing the tool, and was wrong.
 
@@ -159,3 +153,15 @@ Required outcome: any statement that a rule, tool or check forbids or allows som
 Acceptance criteria:
 - The guidance is one short rule without duplicated or contradicting text.
 - The catalog checks of the repository pass.
+
+---
+
+### ⚪ [NEW] L48: Review this repository AGENTS.md against the strengthened authoring rules
+
+> - **Depends on:** `L47`
+
+Review AGENTS.md of this repository after the AGENTS.md authoring rules are tightened: remove file, module and function names and any implementation walk-through; keep philosophy, invariants, negative constraints, boundaries and verification commands. Move needed detail into a docs/adr record or the rule files themselves.
+
+Acceptance criteria:
+- AGENTS.md contains no implementation inventories and no stale references.
+- The catalog CI checks pass.
