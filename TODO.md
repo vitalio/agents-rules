@@ -1,6 +1,7 @@
-### 🎯 [NEXT] L48: Review this repository AGENTS.md against the strengthened authoring rules
+### 🔎 [REVIEW] L48: Review this repository AGENTS.md against the strengthened authoring rules
 
 > - **Depends on:** `L47`
+> - **Note:** Trimmed AGENTS.md to project-specific invariants; catalog CI passes
 
 Review `AGENTS.md` of this repository against the audit checklist in `agents/role/law.md` (allowed content, forbidden content, refactor test).
 
