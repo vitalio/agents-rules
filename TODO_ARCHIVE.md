@@ -1,3 +1,19 @@
+### ✅ [DONE] L61: Crystallization rule defines the vertical hierarchy of an audit pass
+
+> - **Note:** 2026-12-27, review passed: hierarchy defined once in core/crystallization, AGENTS.md keeps only catalog discovery; CI catalog checks and todo --check pass; released as PATCH
+
+Problem: the crystallization rule requires a pass across the touched files and their vertical hierarchy but never defines what that hierarchy contains; the method is described only in `AGENTS.md`. During L54 this let a pass skip the handoff rules that act on the same task status.
+Required outcome:
+- `agents/core/crystallization.md` defines the vertical hierarchy without naming tools: the rules and bundles that load the touched rule or are loaded with it, its counterparts on other layers (core, role, adapters), every rule that acts on the same state or step as the change, and the project `AGENTS.md`.
+- All files of the hierarchy are read in the session before the pass.
+- The "Dynamic discovery & scoped vertical catalog audit" item in `AGENTS.md` keeps only the catalog-specific delta (discovery via `context --list` and `context --tree`) without restating the rule.
+Acceptance criteria:
+- The hierarchy is defined in one place, with no duplicated or contradicting text.
+- The catalog checks of the repository pass.
+- Bump: `PATCH`
+
+---
+
 ### ✅ [DONE] L54: Worker handles inconsistencies found during implementation
 
 > - **Depends on:** `L53`
@@ -351,20 +367,7 @@ Acceptance criteria:
 
 ---
 
-### ✅ [DONE] L37: Route L* tasks through plan, law, and pre-push REVIEW handoff bricks
-
-> - **Note:** 2026-12-21, Verified L* plan/law/review role routing, configurable work/law handoff bricks, backlog closure split, and README sync
-
-- Update role resolution in `agents/adapters/todo-md.bundle` so `NEW`, `QUESTION`, and `HOLD` `L*` tasks route to `role=plan`, `WIP` and `NEXT` `L*` tasks route to `role=law`, and `REVIEW` `L*` tasks route to `role=review`:
-  - Order the chain as: `if todo_md.role` -> `else if todo_md.status=REVIEW` (`role=review`) -> `else if todo_md.prefix=D` (`role=design`) -> `else if todo_md.status=WIP|NEXT and todo_md.prefix=L` (`role=law`) -> `else if todo_md.status=WIP|NEXT` (`role=work`) -> `else if todo_md.status=NEW|QUESTION|HOLD` (`role=plan`) -> `else if .piped` (`role=plan`).
-- Extend the configurable `done_target` / `vcs_mode` handoff block in `agents/adapters/todo-md.bundle` (and `agents/adapters/todo-md-lite.bundle`) from `if role=work` to `if role=work|law` so `role=law` shares `vcs_mode` resolution (`tree` on `.vcs=cvs`, `push` when `done_target=DONE`, `commit` otherwise) and loads `adapters/todo-md/work` plus `adapters/todo-md/work-{tree,commit,push}` while keeping `adapters/todo-md/hygiene` and `adapters/todo-md/backlog` active for `if role=plan|design|review|law`.
-- Remove the single-step `role=law` direct-archive, `VERSION` bump, tag, and push sentence from `agents/adapters/todo-md/backlog.md`, scoping that closure rule strictly to `role=design` and `role=plan` (`D*` task closure and agreed `docs/adr/`, `AGENTS.md`, and `TODO*.md` updates), and refine `# Description:` and wording in `agents/adapters/todo-md/work.md`, `work-commit.md`, `work-push.md`, and `work-tree.md` to cover both `role=work` and `role=law` (preserving `<= 80` columns and zero decorative `**` outside inline code).
-- Sync `README.md` (`Operating Roles` auto-selection descriptions for `plan` and `law`, and `Bundle Parameters` descriptions for `done_target` and `vcs_mode` covering `role=work` and `role=law`).
-- Run the CI catalog validator from `.github/workflows/ci.yml`, `context --list`, and `todo --check`; close this task via the pre-review handoff (`todo --done <ID>` to `🔎 [REVIEW]` + local commit without `VERSION` bump, tag, or `git push`) so `role=review` performs the review gate and release.
-- Bump: `MINOR`
-
----
-
+- ✅ [DONE] L37: Route L* tasks through plan, law, and pre-push REVIEW handoff bricks — *2026-12-21, Verified L\* plan/law/review role routing, configurable work/law handoff bricks, backlog closure split, and README sync*
 - ✅ [DONE] L38: Deduplicate README layout rules between collab/docs and cli/docs — *2026-12-20*
 - ✅ [DONE] L36: Clarify bounded edit step size, natural-seam staging, and compact boundary anchors in core/edit — *2026-12-17*
 - ✅ [DONE] L35: Adopt bounded review diff preloading in adapters/todo-md and codify .gitattributes -diff for single-file builds — *2026-12-16, bounded review diff preloading, .gitattributes -diff rule, and CI cmd(...) validator*
