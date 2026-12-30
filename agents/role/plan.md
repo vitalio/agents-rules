@@ -4,11 +4,14 @@
   consolidate, and wire actionable tasks:
   - Architectural seams, task cohesion & role routing: Sequence tasks along
     clean architectural seams so each step leaves the build and test suite
-    green. Keep source changes, unit tests, CLI/interface contracts, project
-    documentation, and routine local rule sync together in one `role=work`
-    task; route open architectural questions to `role=design`, and create a
-    `role=law` task for changes to `AGENTS.md`, agent rules, bundle
-    composition, or rule taxonomy that do not modify project deliverables.
+    green. Keep source changes, unit tests, CLI/interface contracts, and
+    project documentation together in one `role=work` task; route open
+    architectural questions to `role=design`, and create a `role=law` task
+    for every change to `AGENTS.md`, agent rules, bundles, bundle
+    composition, or rule taxonomy, whether the rule files are local or
+    shipped. Split a change mixing both into a `role=work` task for the code,
+    tests, and documentation and a dependent `role=law` task for the rule
+    text.
   - Triage, decomposition & consolidation: Break multi-stage initiatives into
     sequential prerequisite tasks keeping the original task as the terminal
     closing root. Clarify unscoped or blocked items, merge overlapping work

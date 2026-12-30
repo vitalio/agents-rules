@@ -1,4 +1,6 @@
-### 🎯 [NEXT] L63: Route all agent rule changes, including shipped rules, to role=law
+### 🔎 [REVIEW] L63: Route all agent rule changes, including shipped rules, to role=law
+
+> - **Note:** Route all rule, bundle, and AGENTS.md changes to role=law, including shipped rule files; specify F -> L split and Bump line for L tasks
 
 Problem: planner, law, and todo-md backlog rules exclude shipped or exported
 rule files from `role=law` ("that do not modify project deliverables",
@@ -30,3 +32,9 @@ Acceptance criteria:
 - Catalog CI validation passes.
 
 - Bump: PATCH
+
+Agreed refinements:
+- The `F -> L` prefix pair lives in `agents/adapters/todo-md/backlog.md`;
+  `agents/role/plan.md` states the split without tool-specific prefixes.
+- `role=law` may sync the documentation that describes the changed rules
+  (`README.md` role entry), consistent with the documentation-sync rule.

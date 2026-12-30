@@ -84,8 +84,10 @@ and `adapters/*`. Set a role explicitly (`context role=<name>`) or let
   modifying project deliverables (auto-selected for `REVIEW` tasks and
   `todo REVIEW -B | context | run`).
 - `law` (Legislative Counsel) — authoring, auditing, refactoring, and
-  tailoring agent rules, bundles, and `AGENTS.md` instructions without
-  modifying project deliverables (auto-selected for `WIP` and `NEXT` `L*`
+  tailoring agent rules, bundles, and `AGENTS.md` instructions, including
+  shipped rule and bundle files, without modifying code, tests, or
+  documentation beyond syncing the documentation that describes the changed
+  rules (auto-selected for `WIP` and `NEXT` `L*`
   tasks; loads `vitalio/context-bundle:bundle`).
 
 `bootstrap`, `design`, `plan`, and `law` act as advisors (`core/advisor`):

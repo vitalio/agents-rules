@@ -15,8 +15,8 @@
   disposition steps governed by `done_target`, `vcs_mode`, and active `release`
   rules.
 - Release bump line: When `release` rules are active, add the declarative
-  `- Bump: PATCH|MINOR|MAJOR` line to every `F`/`B` task that changes shipped
-  deliverables.
+  `- Bump: PATCH|MINOR|MAJOR` line to every task that changes shipped
+  deliverables, including `L` tasks that change shipped rule or bundle files.
 - Backlog hygiene & validation: Wire task prerequisites via `--depends` when
   ordering work, close obsolete or duplicate tasks via
   `{{cmd:todo}} --cancel <ID> -m "<reason>"`, and run `{{cmd:todo}} --check`
