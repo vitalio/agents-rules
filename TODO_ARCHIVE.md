@@ -1,3 +1,46 @@
+### ✅ [DONE] L63: Route all agent rule changes, including shipped rules, to role=law
+
+> - **Note:** 2026-12-31, Review pass: plan, law, todo-md backlog and hygiene rules route all rule, bundle, and AGENTS.md changes (local or shipped) to role=law with F -> L split and Bump line on L tasks; catalog CI validation and todo --check pass
+
+Problem: planner, law, and todo-md backlog rules exclude shipped or exported
+rule files from `role=law` ("that do not modify project deliverables",
+"without modifying project deliverables", `Bump:` only on `F`/`B`), so a
+change to a shipped rule file gets misrouted to an `F` task, and `role=law`
+cannot edit `agents/` in this catalog without contradicting itself.
+
+Changes:
+- `agents/role/plan.md`: route every change to agent rules, bundles, bundle
+  composition, rule taxonomy, or `AGENTS.md` to `role=law`, whether the rule
+  files are local or shipped/exported; drop "routine local rule sync" from
+  the `role=work` task cohesion list; split mixed changes into a `role=work`
+  task for code/tests/docs and a dependent `role=law` task for the rule text
+  (`F -> L`).
+- `agents/role/law.md`: allow modifying shipped rule and bundle files; keep
+  non-rule deliverables (code, tests, docs) routed to `role=work`.
+- `agents/adapters/todo-md/backlog.md`: `L` covers all rule, bundle, and
+  `AGENTS.md` tasks, local or shipped (drop "standalone").
+- `agents/adapters/todo-md/hygiene.md`: add `- Bump:` to every task that
+  changes shipped deliverables, including `L` tasks.
+
+Acceptance criteria:
+- No rule under `agents/` conditions `role=law` routing on whether rule files
+  are shipped deliverables.
+- `role=law` scope explicitly includes shipped rule/bundle files and excludes
+  non-rule deliverables.
+- Mixed code-plus-rule changes are specified as `F -> L` split.
+- `Bump:` line requirement applies to `L` tasks changing shipped files.
+- Catalog CI validation passes.
+
+- Bump: PATCH
+
+Agreed refinements:
+- The `F -> L` prefix pair lives in `agents/adapters/todo-md/backlog.md`;
+  `agents/role/plan.md` states the split without tool-specific prefixes.
+- `role=law` may sync the documentation that describes the changed rules
+  (`README.md` role entry), consistent with the documentation-sync rule.
+
+---
+
 ### ✅ [DONE] L62: Add neutral-content core rule
 
 > - **Note:** 2026-12-27, Review passed: agents/core/neutral.md states the neutral-content and no-shipped-denylist invariants declaratively without tool, OS, or VCS names; core.bundle loads it unconditionally after core/external; external.md unchanged; context --list shows the description and core bundle entry; catalog CI validation passes (62 rules, 9 bundles); released as MINOR
@@ -343,25 +386,7 @@ Acceptance criteria:
 
 ---
 
-### ✅ [DONE] L43: Make the release procedure explicit: bump source and mandatory release on pass
-
-> - **Note:** 2026-12-25, Reviewed: rules consistent, CI validation passes; released in v0.32.3
-
-- Bump: `PATCH`
-- Affected files: `agents/release/semver.md`, `agents/adapters/todo-md/review-push.md`, `agents/adapters/todo-md/work-push.md`, `agents/adapters/todo-md/hygiene.md`, and the rule catalog checks of this repository if they list these rules.
-- Problem: under `vcs_mode=push` the release (dynamic `VERSION` bump, single-file artifact rebuild, annotated `vX.Y.Z` tag) is described only as something to include "when a task transitions to DONE under active release rules". The bump kind comes from a declarative `- Bump:` task line that no rule defines or requires. Reviewers that read the rules loosely archive passed tasks without any release: projects whose tasks lack the line have gone many reviews, or their whole history, without a tag.
-- Change (rules only, imperative wording that leaves no room for a silent skip):
-  1. Define the `- Bump: PATCH|MINOR|MAJOR` task line as the canonical bump source (declarative metadata, never a concrete version). Planners add it to every `F`/`B` task of a project with active `release` rules that changes shipped deliverables.
-  2. When a task passes review (or is completed by a work session with `done_target=DONE`) and changed shipped deliverables, the release is mandatory: bump `VERSION`, rebuild the configured artifact, commit, create the annotated tag and push them together. If the `- Bump:` line is absent, derive the bump kind from the SemVer rules rather than skipping the release.
-  3. Tasks that change only backlog files, ADRs, tests or other non-shipped files need no release.
-  4. When no release is cut for a passed task, state the reason in the final summary and in the task note.
-- Out of scope: no CI-state check is added to review or work handoffs; the reviewer's own verification run is the gate before a release.
-- Acceptance criteria:
-  - The four rule files state points 1-4 without conflicting wording; `semver.md` remains the only place defining bump kinds.
-  - The repository's own verification checks (including the 80-column and rule catalog checks) pass.
-
----
-
+- ✅ [DONE] L43: Make the release procedure explicit: bump source and mandatory release on pass — *2026-12-25, Reviewed: rules consistent, CI validation passes; released in v0.32.3*
 - ✅ [DONE] L42: Remove synchronous post-push CI and release verification rules — *2026-12-22, Verified removal of synchronous post-push CI and release verification rules across release/github-ci and adapters/todo-md; CI catalog validation, context --list, and todo --check pass* · depends: `L40`, `L41`
 - ✅ [DONE] L41: Forbid hardcoded target versions in tasks and keep task specs orthogonal to VCS handoff bricks — *2026-12-22, Verified L41: SSOT forbids precomputed target release versions, todo-md/hygiene enforces handoff-orthogonal task specs, and release/semver stays strictly within SemVer delta* · depends: `L40`
 - ✅ [DONE] L40: Add post-push GitHub Actions CI and release verification rules — *2026-12-22, Verified post-push CI/release verification rules, OS-matrix CI runner support, provider-agnostic todo-md push checks, and core start pipeline priority*
