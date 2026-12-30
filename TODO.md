@@ -1,4 +1,6 @@
-### 🎯 [NEXT] L65: Route agent rule edits from work role to law
+### 🔎 [REVIEW] L65: Route agent rule edits from work role to law
+
+> - **Note:** work role now routes edits of agent rules, bundles, bundle composition, and AGENTS.md to a law task; collab/docs.md kept as cross-role AGENTS.md ownership and escalation triage
 
 Problem: `agents/role/work.md` has no explicit constraint that `role=work` must not edit agent rules, bundles, or project agent instructions and must record a `role=law` task instead. The explicit "only law edits" rule exists only for `AGENTS.md` in the opt-in `agents/collab/docs.md`, and the `L` prefix routing in `agents/adapters/todo-md/backlog.md` is not loaded for `role=work`. Delegation currently relies on the planner splitting tasks upfront (`agents/role/plan.md`) and on review catching drift (`agents/role/review.md`). Impact: low; a work session on a task that did not pass through the planner may edit a rule or bundle next to the code instead of escalating it.
 

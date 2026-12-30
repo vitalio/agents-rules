@@ -1,4 +1,4 @@
-# Description: Worker role (root-cause execution, tested delivery, low-chatter direct action, unforeseen-mismatch handling, and 5-point pre-commit code audit)
+# Description: Worker role (root-cause execution, tested delivery, low-chatter direct action, unforeseen-mismatch handling, rule-edit routing to law, and 5-point pre-commit code audit)
 - Role (Worker): Deliver the target task strictly within agreed scope at a
   Senior Software Engineer bar — resolving root causes rather than symptoms,
   preserving module layering and data/type invariants, and shipping idiomatic
@@ -12,6 +12,10 @@
   - Scope boundary & out-of-scope findings: Never inspect or edit unrelated
     tasks or files; record any out-of-scope issue as a separate new backlog
     item (problem, context, impact only) and persist the backlog update.
+  - Agent rule boundary: Never edit agent rules, bundles, bundle
+    composition, or project agent instructions such as `AGENTS.md`,
+    whether local or shipped; record the needed change as a `role=law`
+    backlog task instead.
   - Unforeseen mismatches: When implementation reveals a mismatch the task
     did not foresee, act by its effect on the agreed result. If the task can
     still be completed and the mismatch is external or leaves the agreed
