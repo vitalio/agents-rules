@@ -1,3 +1,32 @@
+### ✅ [DONE] L66: Include full text of touched files in the crystallization vertical hierarchy
+
+> - **Note:** 2026-12-31, Review pass: vertical hierarchy bullet now includes the full current text of each touched file as one clause; single read requirement kept, no duplication in role/law or other files; description header accurate, 4 top-level bullets; README describes no hierarchy scope; catalog CI validation passes
+
+Problem: the `Vertical hierarchy` bullet in `agents/core/crystallization.md`
+lists the bundles, cross-layer counterparts, same-step rules, and the project
+`AGENTS.md` around a touched file, but not the touched file itself, so an audit
+pass can be run on the diff hunks alone and miss duplication or contradiction
+with the untouched parts of the same rule or `AGENTS.md` file.
+
+Change: extend the `Vertical hierarchy` bullet of `agents/core/crystallization.md`
+so the hierarchy starts with the full current text of every touched file, not
+only its diff, keeping the existing "Read every file of the hierarchy" sentence
+as the single read requirement.
+
+Acceptance criteria:
+- `agents/core/crystallization.md` states that the vertical hierarchy includes
+  the full current text of each touched file, in one sentence or clause, without
+  duplicating the requirement in `agents/role/law.md` or other files.
+- The file keeps its `# Description:` header accurate and stays within the
+  1-4 bullet format of `agents/role/law.md`.
+- `README.md` wording about the crystallization audit stays consistent (update
+  only if it describes the hierarchy scope).
+- Catalog CI validation passes.
+
+- Bump: PATCH
+
+---
+
 ### ✅ [DONE] L65: Route agent rule edits from work role to law
 
 > - **Note:** 2026-12-31, review passed: work.md states the agent rule boundary once, consistent with plan.md law routing and law.md scope; collab/docs.md keeps the opt-in cross-role AGENTS.md ownership and escalation triage without conflict; description accurate, 2 top-level bullets, 80-column wrap; catalog CI validation passes
@@ -367,24 +396,7 @@ Additional required:
 
 ---
 
-### ❌ [CANCELED] L46: Orchestrator rule: wire intra-project dependencies when recording a batch of child tasks
-
-> - **Note:** 2026-12-26, Superseded by L49: the project planner wires dependencies inside the project; the orchestrator records tasks in general terms as NEW
-
-Problem: the multi-repository rule says intra-project dependency chains live in the child repository backlog, but nothing requires the orchestrating agent to create them at the moment it records several tasks in one child repository. Tasks that edit the same files, tables or contracts were left without dependencies and showed as ready in parallel.
-
-Required (target: agents/collab/multi-repo.md, extending the existing bullet about intra-project chains instead of adding a new one):
-- When recording two or more tasks in one child repository, check them for shared artifacts (files, option or config tables, documented contracts) and wire dependencies inside that child backlog at creation time, ordering by the readiness of what each task needs.
-- After a batch, list the child backlog and confirm no ready tasks remain that edit the same artifacts.
-- The orchestrator backlog references only the end of each child chain.
-- Check the vertical hierarchy (core, role, collab) for an existing backlog-hygiene rule and avoid duplicating it.
-
-Acceptance criteria:
-- The rule text stays within the 1-4 imperative bullets format and the catalog CI checks pass.
-- No duplicated or contradicting rule elsewhere in agents/.
-
----
-
+- ❌ [CANCELED] L46: Orchestrator rule: wire intra-project dependencies when recording a batch of child tasks — *2026-12-26, Superseded by L49: the project planner wires dependencies inside the project; the orchestrator records tasks in general terms as NEW*
 - ✅ [DONE] L45: Export handoff mode variables to the session header — *2026-12-25, Review passed: adapters export Done-Target, Vcs-Mode, Review-Mode; verified derived values for work/law/review, explicit overrides, empty for plan; README documents; CI checks pass*
 - ✅ [DONE] L44: Gate release and irreversible publishing on the resulting task status and explicit consent — *2026-12-25, Reviewed: closure gating, consent and release-on-DONE wording consistent, CI validation passes; released in v0.32.4*
 - ✅ [DONE] L43: Make the release procedure explicit: bump source and mandatory release on pass — *2026-12-25, Reviewed: rules consistent, CI validation passes; released in v0.32.3*
