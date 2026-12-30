@@ -1,3 +1,21 @@
+### ✅ [DONE] L64: Move law doc-sync duty from core/edit into role/law
+
+> - **Note:** 2026-12-31, Review passed: core/edit doc-sync bullet names no role; role/law is the single source of law doc-sync duty over rules, bundles, and project agent instructions incl. shipped ones; catalog CI validation passes
+
+Problem: `agents/core/edit.md` (documentation sync bullet) carries a `role=law` parenthetical describing law's doc-sync duty, while `agents/role/law.md` defines law's scope. A role-specific delta inside a core rule breaks the rule that each operating role is consolidated in `agents/role/<role>.md`, and duplicating the duty across two files already caused wording drift ("local agent instructions" vs. shipped rule and bundle files). Impact: low; drift risk and needless prompt text for work and bootstrap sessions.
+
+Scope: remove the `role=law` parenthetical from the "Documentation sync & same-step verification" bullet of `agents/core/edit.md`, and state in `agents/role/law.md` that law keeps dependent agent rules, bundles, and project agent instructions (including shipped ones) in sync within the same change; the exact wording is left to the law session.
+
+Acceptance criteria:
+- The documentation sync bullet in `agents/core/edit.md` names no role and keeps its role-invariant meaning (project documentation and user-facing specifications in sync, same-step verification).
+- `agents/role/law.md` is the single place stating law's doc-sync duty over agent rules, bundles, and project agent instructions, including shipped ones, with no duplicated or conflicting text across `agents/core/` and `agents/role/`.
+- `# Description:` headers of both files stay accurate, prose stays wrapped at ~80 columns, and `agents/core/` stays free of tool, OS, or VCS names.
+- Catalog CI validation passes.
+
+- Bump: PATCH
+
+---
+
 ### ✅ [DONE] L63: Route all agent rule changes, including shipped rules, to role=law
 
 > - **Note:** 2026-12-31, Review pass: plan, law, todo-md backlog and hygiene rules route all rule, bundle, and AGENTS.md changes (local or shipped) to role=law with F -> L split and Bump line on L tasks; catalog CI validation and todo --check pass
@@ -367,25 +385,7 @@ Acceptance criteria:
 
 ---
 
-### ✅ [DONE] L44: Gate release and irreversible publishing on the resulting task status and explicit consent
-
-> - **Note:** 2026-12-25, Reviewed: closure gating, consent and release-on-DONE wording consistent, CI validation passes; released in v0.32.4
-
-- Bump: `PATCH`
-- Affected files: `agents/core/diff-review.md`, `agents/release/semver.md`, `agents/adapters/todo-md/work-push.md`, one more core rule for the abort-consent point chosen after reading `agents/core/plan.md`, `agents/core/start.md`, and `agents/vcs/git.md` (no tool, OS, or VCS command names in `core/`), and the rule catalog checks of this repository if they list these rules.
-- Problem: a `role=law` session ran with `done_target=REVIEW` and the derived `vcs_mode=commit`, whose loaded rule (`work-commit.md`) forbids a `VERSION` bump, a release tag, and a push. The session still bumped `VERSION`, tagged `v0.32.3`, and pushed, while `todo --done` left the task in `REVIEW` (the release belonged to the reviewer's pass). Root causes: (a) the active handoff rule was never named or checked before the closure step, and the mode is derived implicitly (its visibility is tracked by L45); (b) one closure block ran commit, tag, and push with no check of the resulting task status in between; (c) a user-aborted step was re-emitted after a short ambiguous reply without asking why it was rejected; (d) the push-mode release condition "task transitions to `DONE`" does not say that it is judged by the status resulting from `todo --done`.
-- Change (rules only, imperative wording):
-  1. `core/diff-review.md` (guarded closure steps): before a closure step, identify the active handoff rule and perform only the publishing actions it permits; run irreversible actions (version bump, tag, push) only after verifying the result of the preceding closure command.
-  2. `work-push.md`: release only when the task lands in `DONE` (`done_target=DONE`), judged by the status after the `todo --done` call; with `done_target=REVIEW` cut no release and state "release deferred to review" in the task note and the final summary.
-  3. `semver.md`: the release is cut only by the handoff that moves the task to `DONE` (the reviewer pass when a work session hands off to `REVIEW`); a session that leaves the task in `REVIEW` never releases. `semver.md` stays the only place defining bump kinds.
-  4. Core rule (single place, no duplication of the destructive-operation guards in `vcs/git.md`): after the user aborts or rejects a proposed step, do not re-emit it unchanged; establish why it was rejected first, and never treat a short ambiguous reply as consent to an irreversible action (tag, push, release, deletion).
-- Out of scope: the already published `v0.32.3` tag and its commit (kept as is by user decision); exporting handoff variables into the session header (L45); no change to `review-push.md` or `work-commit.md` unless an inconsistency with the new wording is found.
-- Acceptance criteria:
-  - The four changes are stated without conflicting or duplicated wording across `diff-review.md`, `semver.md`, `work-push.md`, `review-push.md`, `work-commit.md`, and the chosen core rule.
-  - The repository's own verification checks (including the 80-column and rule catalog checks) pass.
-
----
-
+- ✅ [DONE] L44: Gate release and irreversible publishing on the resulting task status and explicit consent — *2026-12-25, Reviewed: closure gating, consent and release-on-DONE wording consistent, CI validation passes; released in v0.32.4*
 - ✅ [DONE] L43: Make the release procedure explicit: bump source and mandatory release on pass — *2026-12-25, Reviewed: rules consistent, CI validation passes; released in v0.32.3*
 - ✅ [DONE] L42: Remove synchronous post-push CI and release verification rules — *2026-12-22, Verified removal of synchronous post-push CI and release verification rules across release/github-ci and adapters/todo-md; CI catalog validation, context --list, and todo --check pass* · depends: `L40`, `L41`
 - ✅ [DONE] L41: Forbid hardcoded target versions in tasks and keep task specs orthogonal to VCS handoff bricks — *2026-12-22, Verified L41: SSOT forbids precomputed target release versions, todo-md/hygiene enforces handoff-orthogonal task specs, and release/semver stays strictly within SemVer delta* · depends: `L40`
