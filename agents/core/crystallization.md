@@ -7,11 +7,12 @@
   (references, descriptions, and documentation stay valid and in sync),
   consistency (no contradictions between files or layers), and
   non-redundancy (no duplicated or superfluous rules and no prompt bloat).
-  - Vertical hierarchy: The hierarchy of a touched file comprises the
-    bundles and rules that load it or are loaded with it, its counterparts
-    on the other layers (core, role, adapters), every rule that acts on the
-    same state or step as the change, and the project `AGENTS.md`. Read
-    every file of the hierarchy in the session before printing the pass.
+  - Vertical hierarchy: The hierarchy of a touched file comprises the full
+    current text of the file itself (not only its diff), the bundles and
+    rules that load it or are loaded with it, its counterparts on the other
+    layers (core, role, adapters), every rule that acts on the same state or
+    step as the change, and the project `AGENTS.md`. Read every file of the
+    hierarchy in the session before printing the pass.
   - Named check: Back the conclusion of each part with the check behind it:
     the output of a command run after the last edit, or a quotation of the
     line read. A statement that there are no findings is valid only together

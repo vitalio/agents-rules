@@ -1,4 +1,6 @@
-### 🎯 [NEXT] L66: Include full text of touched files in the crystallization vertical hierarchy
+### 🔎 [REVIEW] L66: Include full text of touched files in the crystallization vertical hierarchy
+
+> - **Note:** Vertical hierarchy now includes the full current text of each touched file, not only its diff
 
 Problem: the `Vertical hierarchy` bullet in `agents/core/crystallization.md`
 lists the bundles, cross-layer counterparts, same-step rules, and the project
