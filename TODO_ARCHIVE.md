@@ -1,3 +1,21 @@
+### ✅ [DONE] L65: Route agent rule edits from work role to law
+
+> - **Note:** 2026-12-31, review passed: work.md states the agent rule boundary once, consistent with plan.md law routing and law.md scope; collab/docs.md keeps the opt-in cross-role AGENTS.md ownership and escalation triage without conflict; description accurate, 2 top-level bullets, 80-column wrap; catalog CI validation passes
+
+Problem: `agents/role/work.md` has no explicit constraint that `role=work` must not edit agent rules, bundles, or project agent instructions and must record a `role=law` task instead. The explicit "only law edits" rule exists only for `AGENTS.md` in the opt-in `agents/collab/docs.md`, and the `L` prefix routing in `agents/adapters/todo-md/backlog.md` is not loaded for `role=work`. Delegation currently relies on the planner splitting tasks upfront (`agents/role/plan.md`) and on review catching drift (`agents/role/review.md`). Impact: low; a work session on a task that did not pass through the planner may edit a rule or bundle next to the code instead of escalating it.
+
+Scope: add one constraint to `agents/role/work.md` that work never edits agent rules, bundles, bundle composition, or project agent instructions (local or shipped) and records a `role=law` backlog task instead; check whether the `AGENTS.md` escalation in `agents/collab/docs.md` then duplicates it and resolve any duplication; the exact wording is left to the law session.
+
+Acceptance criteria:
+- `agents/role/work.md` states the constraint once, consistent with the law routing in `agents/role/plan.md` and the law scope in `agents/role/law.md`, without naming tools, OS, or VCS.
+- No duplicated or conflicting delegation text remains between `agents/role/work.md` and `agents/collab/docs.md`; the `AGENTS.md` escalation triage (escalate only / never escalate) stays intact.
+- `# Description:` headers stay accurate, `agents/role/work.md` keeps at most 4 top-level bullets, and prose stays wrapped at ~80 columns.
+- Catalog CI validation passes.
+
+- Bump: PATCH
+
+---
+
 ### ✅ [DONE] L64: Move law doc-sync duty from core/edit into role/law
 
 > - **Note:** 2026-12-31, Review passed: core/edit doc-sync bullet names no role; role/law is the single source of law doc-sync duty over rules, bundles, and project agent instructions incl. shipped ones; catalog CI validation passes
@@ -367,24 +385,7 @@ Acceptance criteria:
 
 ---
 
-### ✅ [DONE] L45: Export handoff mode variables to the session header
-
-> - **Note:** 2026-12-25, Review passed: adapters export Done-Target, Vcs-Mode, Review-Mode; verified derived values for work/law/review, explicit overrides, empty for plan; README documents; CI checks pass
-
-- Bump: `PATCH`
-- Affected files: `agents/adapters/todo-md.bundle`, `agents/adapters/todo-md-lite.bundle`, `README.md` (variable and header reference), and the rule catalog checks of this repository if they list these bundles.
-- Problem: `done_target` and the derived `vcs_mode` (and `review_mode`) decide which handoff rule is loaded (commit, push, or tree; auto or confirm review) but are never exported, so the session header omits them. An agent has to infer the effective mode from the rule texts or guess it; a session acted against its own `vcs_mode=commit` handoff rule and asked the user for values the bundle already determines.
-- Change (bundles and docs only):
-  1. Export `done_target` and `vcs_mode` from both todo-md adapter bundles, after the point where `vcs_mode` is derived, so the session header shows `Done-Target` and `Vcs-Mode` with the effective values; export `review_mode` from `todo-md.bundle` when it applies to the active role.
-  2. Verify with `context` that the exported values are the derived ones (explicit parameter, default, and role/VCS-derived cases) and that nothing is exported when the variable is empty.
-  3. Document the new header lines in `README.md` next to the variable descriptions, without duplicating the derivation rules.
-- Out of scope: any change to the derivation logic itself or to the handoff rules.
-- Acceptance criteria:
-  - The session header of each adapter shows the effective handoff variables for `role=work|law|review` and `.vcs=git|cvs`.
-  - `README.md` documents the headers; the repository's own verification checks (including the 80-column and rule catalog checks) pass.
-
----
-
+- ✅ [DONE] L45: Export handoff mode variables to the session header — *2026-12-25, Review passed: adapters export Done-Target, Vcs-Mode, Review-Mode; verified derived values for work/law/review, explicit overrides, empty for plan; README documents; CI checks pass*
 - ✅ [DONE] L44: Gate release and irreversible publishing on the resulting task status and explicit consent — *2026-12-25, Reviewed: closure gating, consent and release-on-DONE wording consistent, CI validation passes; released in v0.32.4*
 - ✅ [DONE] L43: Make the release procedure explicit: bump source and mandatory release on pass — *2026-12-25, Reviewed: rules consistent, CI validation passes; released in v0.32.3*
 - ✅ [DONE] L42: Remove synchronous post-push CI and release verification rules — *2026-12-22, Verified removal of synchronous post-push CI and release verification rules across release/github-ci and adapters/todo-md; CI catalog validation, context --list, and todo --check pass* · depends: `L40`, `L41`
