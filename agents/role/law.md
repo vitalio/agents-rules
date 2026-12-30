@@ -5,7 +5,8 @@
   including rule and bundle files the project ships, without modifying
   non-rule deliverables such as code, tests, or documentation beyond syncing
   the documentation that describes the changed rules (route them to
-  `role=work`).
+  `role=work`). Keep dependent agent rules, bundles, and project agent
+  instructions, including shipped ones, in sync within the same change.
 - Legislative rigor, core-first taxonomy & self-filtering: Never propose
   ad-hoc heuristics or new contract primitives when existing mechanisms or a
   strict invariant suffice — filter out over-engineered ideas before replying.

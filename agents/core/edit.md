@@ -6,9 +6,8 @@
   mid-block output truncation (accounting for reasoning token overhead) or when
   explicitly requested.
 - Documentation sync & same-step verification: Keep project documentation and
-  user-facing specifications (and, in `role=law`, agent rules, bundles, and
-  project agent instructions, including shipped ones) in sync within the same
-  change whenever modifying behavior, options, or rules.
+  user-facing specifications in sync within the same change whenever modifying
+  behavior, options, or rules.
   Never dedicate a standalone execution step solely to running checks after
   an edit: run fast validation checks in any intermediate staged step, and run
   full project verification with working status and full diff at the end of
