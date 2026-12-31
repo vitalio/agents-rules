@@ -1,3 +1,34 @@
+### ✅ [DONE] L67: Load the crystallization audit in the review role for rule and AGENTS.md changes
+
+> - **Depends on:** `L66`
+> - **Note:** 2026-12-31, review passed: core/crystallization loads for role=review only alongside law/bootstrap, agents-md gating and rule order intact, read-only single-pass wording verified, catalog CI passes
+
+Problem: `agents/core.bundle` loads `core/crystallization` only under
+`if role=law|bootstrap`, so a reviewer auditing a change to rules, bundles, or
+`AGENTS.md` is not required to read the vertical hierarchy or check it for
+duplication and contradiction; `agents/role/review.md` Stage 1 only asks for
+generic cross-layer consistency.
+
+Change: load `core/crystallization` for `role=review` in `agents/core.bundle`
+and adjust the trigger wording of `agents/core/crystallization.md` (currently
+"After every edit step on rules, bundles, or `AGENTS.md`") so it also applies,
+read-only, when reviewing such changes, without duplicating the audit text in
+`agents/role/review.md`.
+
+Acceptance criteria:
+- `agents/core.bundle` loads `core/crystallization` when `role=review`, keeping
+  `core/agents-md` gating and the role-invariant-first rule order intact.
+- `agents/core/crystallization.md` states when the audit runs in review (on the
+  delivered diff of rule, bundle, or `AGENTS.md` changes) and its edit-loop
+  bullets stay valid for a read-only role.
+- `agents/role/review.md` and `README.md` stay consistent with the new gating
+  (update only where they describe which roles run the audit).
+- Catalog CI validation passes.
+
+- Bump: PATCH
+
+---
+
 ### ✅ [DONE] L66: Include full text of touched files in the crystallization vertical hierarchy
 
 > - **Note:** 2026-12-31, Review pass: vertical hierarchy bullet now includes the full current text of each touched file as one clause; single read requirement kept, no duplication in role/law or other files; description header accurate, 4 top-level bullets; README describes no hierarchy scope; catalog CI validation passes
@@ -374,28 +405,7 @@ Acceptance criteria:
 
 ---
 
-### ✅ [DONE] L47: Strengthen AGENTS.md authoring rules: no implementation details
-
-> - **Note:** 2026-12-27, Pass: authoring checklist in law role audit, docs split rule tightened without duplication; catalog CI checks pass
-
-Problem: project AGENTS.md files grew implementation details (source module and file names, function and class names, per-module responsibilities, step-by-step behavior). They go stale on refactors and duplicate code and README content. The existing documentation split rule forbids per-file inventories, but is too weak to prevent this.
-
-Required (targets: agents/collab/docs.md and the AGENTS.md audit points in agents/role/law.md; keep rules at the highest valid level):
-- Allowed in AGENTS.md: product and architectural philosophy, cross-file invariants, negative constraints, boundaries between components, and verification commands.
-- Forbidden: names of source files, modules, functions, classes or private helpers; per-module responsibilities; algorithm or protocol walk-throughs; copies of README or --help content. Such detail belongs in code docstrings, README, or a docs/adr record.
-- State the test: an invariant must stay true after any internal refactor that keeps behavior.
-- Add AGENTS.md review criteria to the law role audit so every AGENTS.md edit is checked against the list.
-
-Acceptance criteria:
-- Rule text in the 1-4 imperative bullets format; catalog CI checks pass.
-- No duplication with the existing documentation split rule (replace or tighten it).
-
-Additional required:
-- Forbid restating in AGENTS.md rules that the session already loads from bundles; AGENTS.md carries only the delta specific to the project.
-- The detailed authoring criteria live in guidance loaded for the legislative role; the other roles see only a short escalation rule (recorded in a separate task), not the full criteria.
-
----
-
+- ✅ [DONE] L47: Strengthen AGENTS.md authoring rules: no implementation details — *2026-12-27, Pass: authoring checklist in law role audit, docs split rule tightened without duplication; catalog CI checks pass*
 - ❌ [CANCELED] L46: Orchestrator rule: wire intra-project dependencies when recording a batch of child tasks — *2026-12-26, Superseded by L49: the project planner wires dependencies inside the project; the orchestrator records tasks in general terms as NEW*
 - ✅ [DONE] L45: Export handoff mode variables to the session header — *2026-12-25, Review passed: adapters export Done-Target, Vcs-Mode, Review-Mode; verified derived values for work/law/review, explicit overrides, empty for plan; README documents; CI checks pass*
 - ✅ [DONE] L44: Gate release and irreversible publishing on the resulting task status and explicit consent — *2026-12-25, Reviewed: closure gating, consent and release-on-DONE wording consistent, CI validation passes; released in v0.32.4*
