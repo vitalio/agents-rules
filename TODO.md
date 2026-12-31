@@ -1,6 +1,7 @@
-### 🎯 [NEXT] L67: Load the crystallization audit in the review role for rule and AGENTS.md changes
+### 🔎 [REVIEW] L67: Load the crystallization audit in the review role for rule and AGENTS.md changes
 
 > - **Depends on:** `L66`
+> - **Note:** core/crystallization now loads for role=review; trigger and audit loop cover a read-only pass on the delivered diff before the review disposition
 
 Problem: `agents/core.bundle` loads `core/crystallization` only under
 `if role=law|bootstrap`, so a reviewer auditing a change to rules, bundles, or

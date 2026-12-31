@@ -46,8 +46,10 @@ if role=work|law|bootstrap
     rule core/edit
     rule core/diff-review
 
-if role=law|bootstrap
+if role=law|bootstrap|review
     rule core/crystallization
+
+if role=law|bootstrap
     rule core/agents-md
 
 if role=law
